@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第6章 营运资本管理 · 交互版复习笔记</title>
+<style>
+/* ============================================================================
+ * C.F. Note — Warm Paper Editorial Theme (Reusable Skin for Chapters 1–7)
+ * Refined v3:
+ *   - Claude DESIGN.md warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & compound/annuity slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Compound / Annuity Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover {
+  color: var(--ink, #141413);
+}
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links {
+  display: none;
+}
+body.mode-qb #tabPanelNotes {
+  display: none;
+}
+#tabPanelQB {
+  display: none;
+}
+body.mode-qb #tabPanelQB {
+  display: block;
+}
+
+/* QB Main Container (aligned to 820px reading column) */
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle {
+  font-size: 13.5px;
+  color: var(--muted, #6c6a64);
+}
+
+/* Filter & Control Bar */
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-chip.active {
+  background: var(--ink, #141413);
+  border-color: var(--ink, #141413);
+  color: var(--canvas, #faf9f5);
+}
+.qb-chip.chip-accent.active {
+  background: var(--primary, #cc785c);
+  border-color: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-chip.chip-rev.active {
+  background: var(--accent-success, #467353);
+  border-color: var(--accent-success, #467353);
+  color: #ffffff;
+}
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active {
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-stats-line {
+  font-size: 13px;
+  color: var(--body, #3d3d3a);
+  font-variant-numeric: tabular-nums;
+}
+.qb-stats-line strong {
+  color: var(--ink, #141413);
+  font-weight: 600;
+}
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover {
+  border-color: var(--accent-error, #9c4242);
+  color: var(--accent-error, #9c4242);
+}
+
+/* Question Cards */
+.qb-card {
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+  padding: 22px 0 24px;
+}
+.qb-card:last-child {
+  border-bottom: none;
+}
+.qb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.qb-qid {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem {
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong, #252523);
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+/* Dynamic Options List */
+.qb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.06));
+}
+.qb-opt-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #6c6a64);
+  min-width: 18px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.qb-opt.selected {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.08));
+  color: var(--ink, #141413);
+}
+.qb-opt.selected .qb-opt-key {
+  color: var(--primary-active, #a9583e);
+}
+.qb-opt.correct {
+  border-color: #467353;
+  background: #f2f7f3;
+  color: #1f3d28;
+}
+.qb-opt.correct .qb-opt-key {
+  color: #467353;
+}
+.qb-opt.wrong {
+  border-color: #9c4242;
+  background: #fbf3f3;
+  color: #5e2222;
+}
+.qb-opt.wrong .qb-opt-key {
+  color: #9c4242;
+}
+.qb-opt:disabled {
+  cursor: default;
+}
+
+/* Multi & Subjective Actions */
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover {
+  background: var(--primary-active, #a9583e);
+  border-color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub.active-ok {
+  background: #f2f7f3;
+  border-color: #467353;
+  color: #2c5238;
+}
+.qb-btn-sub.active-bad {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+
+/* Feedback & Analysis Panel */
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show {
+  display: block;
+}
+.qb-feedback.ok {
+  border-left-color: #467353;
+}
+.qb-feedback.bad {
+  border-left-color: #9c4242;
+}
+.qb-ans-line {
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 5px;
+}
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+}
+/* === QB-INJECT-STYLE-END === */
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.cf-sig-colophon {
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.85;
+}
+@media print {
+  footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-colophon {
+    display: inline !important;
+    opacity: 1 !important;
+    color: #666666 !important;
+  }
+}
+</style>
+<meta name="author" content="Beria">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">C.F. Note · <span>第 6 章 交互版</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(139)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">鸟瞰图</a>
+      <a href="#stats">考点分布</a>
+      <a href="#concepts">核心概念</a>
+      <a href="#flowchart">解题导航</a>
+      <a href="#formulas">公式速查</a>
+      <a href="#pitfalls">避坑指南</a>
+      <a href="#practice">真题实战</a>
+      <a href="#appendix">勘误附录</a>
+    </nav>
+  </div>
+</header>
+
+<div id="tabPanelNotes">
+<main class="container">
+
+  <section class="hero">
+    <h1>第 6 章 营运资本管理</h1>
+    <div class="hero-meta">财务管理 · 第 6 章 · 139 题统计 / 15 条公式可点击练题</div>
+    <p>本页以 财务管理第六章题库（修订版）.md（139 题，含 3 处 <strong>【修订】</strong>）为考点与公式主要依据，以课件 6 营运资本管理.md 为概念框架补充。因原课件缺失或错位补齐的内容标 <strong>[补全]</strong>；弹窗演示题标 <strong>[自编演示题]</strong>。</p>
+  </section>
+
+
+  <section class="section-card section-wide" id="mindmap">
+    <h2><span class="sec-num">00</span>章节鸟瞰（知识思维导图）</h2>
+    <div class="mindmap-grid">
+      <div class="mm-root">第 6 章 营运资本管理（共 139 题 · 含 3 处修订）</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>营运资本策略与现金管理</span><span class="mm-count">46 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">1. 概述与政策配合（22 题）</div>
+          <ul class="mm-list">
+            <li>广义（流动资产） vs 狭义（净营运资本）</li>
+            <li>紧缩资产配稳健筹资；宽松资产配激进筹资</li>
+            <li>流动资产科目识别（Q40 修订补入存货）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">2. 现金管理（24 题）</div>
+          <ul class="mm-list">
+            <li>四大动机：交易 / 预防 / 补偿 / 投机（可共用）</li>
+            <li>三大成本：机会 / 管理 / 短缺（转换费属鲍曼）</li>
+            <li>成本分析模型（已修复恒远表）</li>
+            <li>鲍曼存货模型 [补全] &amp; 米勒-奥尔模型 [补全]</li>
+            <li>现金周转期 CCC = 存货期 + 应收期 − 应付期</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>应收 · 存货 · 短期筹资</span><span class="mm-count">93 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">3. 应收账款与商业信用（46 题）</div>
+          <ul class="mm-list">
+            <li>三大成本：机会 / 管理 / 坏账（不含短缺）</li>
+            <li>信用政策：标准 / 条件 / 收账；5C 品德首位</li>
+            <li>放弃现金折扣成本率（2/10, n/30 = 36.73%）</li>
+            <li>有/无追索权保理风险归属（Q124）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">4. 存货管理与短期筹资（47 题）</div>
+          <ul class="mm-list">
+            <li>EOQ [补全]、订货次数与周期、ROP 与保险储备</li>
+            <li>ABC 分类管理与 JIT 适时制</li>
+            <li>银行借款（抵押=不动产 / 质押=动产或权利）</li>
+            <li>短期融资券 &amp; 票据贴现（Q23 / Q102 修订）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="stats">
+    <h2><span class="sec-num">01</span>高频考点与题型分布</h2>
+    <h3>1.1 题库题型分布（共 139 题，无独立计算大题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题型</th><th class="center">题号范围</th><th class="center">题量</th><th class="center">占比</th><th>考查特征</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单选题</strong></td><td class="center">1–38</td><td class="center">38 题</td><td class="center">27.3%</td><td>放弃现金折扣成本、EOQ 与订货次数、保险储备与再订货点、5C 评估</td></tr>
+          <tr><td><strong>多选题</strong></td><td class="center">39–81</td><td class="center">43 题</td><td class="center">30.9%</td><td>流动资产范围（含 Q40 11 项多选）、成本分类、政策配合、融资券</td></tr>
+          <tr><td><strong>判断题</strong></td><td class="center">82–131</td><td class="center">50 题</td><td class="center">36.0%</td><td>概念正反陷阱、贴现口径、浮存、质押 vs 抵押、保险储备不影响 EOQ</td></tr>
+          <tr><td><strong>简答题</strong></td><td class="center">132–139</td><td class="center">8 题</td><td class="center">5.8%</td><td>存货规划、应收政策、营运资本与 CCC、现金动机与日常控制</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.2 核心考点频次与星级（基于 ch6.json 全部 139 题统计）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核心考点</th><th class="center">题量</th><th class="center">占比</th><th class="center">重要星级</th><th>常考方向</th></tr></thead>
+        <tbody>
+          <tr><td>应收账款与信用政策</td><td class="center">24 题</td><td class="center">17.3%</td><td class="center stars">★★★★★</td><td>三大成本、5C 品德首位、信用条件、保理风险</td></tr>
+          <tr><td>现金管理（动机/模型/预算/日常）</td><td class="center">24 题</td><td class="center">17.3%</td><td class="center stars">★★★★★</td><td>动机调剂共用、成本分析 vs 鲍曼、浮存与 CCC</td></tr>
+          <tr><td>商业信用与放弃现金折扣</td><td class="center">22 题</td><td class="center">15.8%</td><td class="center stars">★★★★★</td><td>赊购与预收（非预付）、2/10,n/30 = 36.73%</td></tr>
+          <tr><td>营运资本概念与政策配合</td><td class="center">22 题</td><td class="center">15.8%</td><td class="center stars">★★★★★</td><td>净营运资本、中和配合、Q40 流动资产科目</td></tr>
+          <tr><td>短期筹资（银行借款与担保）</td><td class="center">17 题</td><td class="center">12.2%</td><td class="center stars">★★★★</td><td>信用额度 vs 循环协议、抵押 vs 质押</td></tr>
+          <tr><td>存货管理（EOQ/ROP/ABC/JIT）</td><td class="center">16 题</td><td class="center">11.5%</td><td class="center stars">★★★★★</td><td>EOQ 影响因素、订货次数、保险储备不影响 EOQ</td></tr>
+          <tr><td>短期筹资（短期融资券）</td><td class="center">11 题</td><td class="center">7.9%</td><td class="center stars">★★★</td><td>直接/代销、筹资额大但弹性小、发行风险大</td></tr>
+          <tr><td>短期筹资（票据贴现）</td><td class="center">3 题</td><td class="center">2.2%</td><td class="center stars">★★★★</td><td>年贴现率含期限因素、贴现息本质（修订 Q23/Q102）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span>第 6 章是全书题量最大（<strong>139 题</strong>）的一章，计算集中在三大模型——<strong>鲍曼/EOQ 开方公式、放弃现金折扣成本、保险储备与再订货点</strong>；判断题占 36%，看清正反词（质押/抵押、预收/预付、次数/数量）就能稳拿高分。</p>
+    </div>
+
+    <h3>1.3 本章题库 <span class="badge badge-rev">【修订】</span> 题目速览（3 题 / 3 处）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="center">题号</th><th>修订内容</th><th>修正后正确结论</th></tr></thead>
+        <tbody>
+          <tr><td class="center"><strong>Q23</strong></td><td>B 原写“手续费”不准确</td><td>改为“<strong>预扣的贴现利息</strong>”；D 漏期限因素为错项</td></tr>
+          <tr><td class="center"><strong>Q40</strong></td><td>原答案漏选 D 存货</td><td>补入存货，答案为 <strong>A、B、C、D、E、F、G、J、K</strong></td></tr>
+          <tr><td class="center"><strong>Q102</strong></td><td>原“对”与 Q23 口径冲突</td><td>改为 <strong>B（错）</strong>：年贴现率 = 贴现息÷票面金额×360÷贴现天数</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-card" id="concepts">
+    <h2><span class="sec-num">02</span>核心概念与框架（加厚对比 + 修复表格）</h2>
+
+    <h3>2.1 营运资本政策与筹资配合</h3>
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>营运资本就像一家餐厅的“备菜现金和食材周转池”——池子太满（宽松），钱全压着吃灰不生钱（安全但收益低）；池子太浅（紧缩），周末客一多就断货断粮（收益高但风险大）。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>短期资产持有政策</th><th class="center">持有水平</th><th>风险收益特征</th><th>中和配合的短期筹资政策（Q42）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>紧缩型</strong></td><td class="center">较少</td><td>高报酬、高风险</td><td>配 <strong>稳健型</strong> 筹资（低风险、低报酬）</td></tr>
+          <tr><td><strong>宽松型</strong></td><td class="center">较多</td><td>低报酬、低风险</td><td>配 <strong>激进型</strong> 筹资（高风险、高报酬）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 现金持有三大模型对比 &amp; 修复原课件成本分析表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>对比维度</th><th>成本分析模型</th><th>鲍曼存货模型 <span class="badge badge-sup">[补全]</span></th><th>米勒-奥尔随机模型 <span class="badge badge-sup">[补全]</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>适用场景</strong></td><td>离散备选方案比较</td><td>现金流出稳定可预测</td><td>现金收支随机剧烈波动</td></tr>
+          <tr><td><strong>相关成本</strong></td><td>机会 + 管理 + 短缺（Q45）</td><td>机会 + 转换（交易）成本</td><td>机会 + 转换 + 安全下限</td></tr>
+          <tr><td><strong>核心决策</strong></td><td>选总成本最低方案</td><td>C* = √(2Tb / K)</td><td>设下限 L、回归点 R、上限 U</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-warn">
+      <p><span class="callout-title">修复说明 · </span>原课件 L383–399“恒远公司成本分析模型表”表头重复写了两个“方案C”，缺失“机会成本”“总成本”行标签且数值错位（62/54/48/46）。核算修正如下（单位：万元）：</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th class="center">方案 A</th><th class="center">方案 B</th><th class="center"><strong>方案 C（最优）</strong></th><th class="center">方案 D（原误标 C）</th></tr></thead>
+        <tbody>
+          <tr><td>现金持有量</td><td class="center">100</td><td class="center">200</td><td class="center"><strong>300</strong></td><td class="center">400</td></tr>
+          <tr><td>机会成本率</td><td class="center">12%</td><td class="center">12%</td><td class="center"><strong>12%</strong></td><td class="center">12%</td></tr>
+          <tr><td>机会成本（持有量 × 12%）</td><td class="center">12</td><td class="center">24</td><td class="center"><strong>36</strong></td><td class="center">48</td></tr>
+          <tr><td>短缺成本</td><td class="center">50</td><td class="center">30</td><td class="center"><strong>10</strong></td><td class="center">0</td></tr>
+          <tr><td><strong>总成本（机会 + 短缺）</strong></td><td class="center"><strong>62</strong></td><td class="center"><strong>54</strong></td><td class="center"><strong>46（最低）</strong></td><td class="center"><strong>48</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 应收账款政策、5C 评估与保理业务</h3>
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>把“放弃现金折扣”想象成借高利贷救急——“2/10, n/30”放弃 2% 折扣相当于借 20 天高息周转款，年化成本高达 <strong>36.73%</strong>！只要银行贷款利率低于它，就应该借钱在 10 天内抢下折扣。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>核心构成 / 类别</th><th>考场必背结论</th></tr></thead>
+        <tbody>
+          <tr><td><strong>功能与成本</strong></td><td>促销售/减存货；机会+管理+坏账</td><td><strong>不含短缺成本</strong>（短缺属现金管理，Q10）</td></tr>
+          <tr><td><strong>信用政策</strong></td><td>信用标准 + 信用条件 + 收账政策</td><td>信用条件含信用期/折扣期/折扣率（不含收账政策）</td></tr>
+          <tr><td><strong>5C 评估法</strong></td><td>品质、能力、资本、抵押、条件</td><td><strong>品质</strong>最重要（Q31）；<strong>资本</strong>是最终偿付保证（Q6）</td></tr>
+          <tr><td><strong>收账与保理</strong></td><td>积极/消极收账；有/无追索权保理</td><td>收账费与坏账非直线；<strong>有追索权</strong>对供应商不利（Q124）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 存货 ABC 分类 &amp; 短期筹资工具对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>分类</th><th class="center">品种占比</th><th class="center">资金占比</th><th>管控策略</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A 类（核心）</strong></td><td class="center">10%–20%</td><td class="center">70%–80%</td><td><strong>重点严格管控</strong>、精确预测、高频盘点（Q18）</td></tr>
+          <tr><td><strong>B 类（一般）</strong></td><td class="center">居中</td><td class="center">约 30%</td><td>常规控制、按大类定期检查</td></tr>
+          <tr><td><strong>C 类（次要）</strong></td><td class="center">50%–60%</td><td class="center">5%–10%</td><td>简化流程、集中大批量采购</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>筹资方式</th><th>典型形式 / 担保</th><th>主要优点</th><th>缺点与高频陷阱</th></tr></thead>
+        <tbody>
+          <tr><td><strong>商业信用</strong></td><td>赊购商品、<strong>预收货款</strong></td><td>方便、限制少、不弃折扣无成本</td><td>期限短；弃折扣成本极高（非预付！）</td></tr>
+          <tr><td><strong>短期借款</strong></td><td>信用/循环协议；抵押/质押</td><td>弹性好、随借随还</td><td>成本较高、限制多；抵押=不动产，质押=动产/权利</td></tr>
+          <tr><td><strong>短期融资券</strong></td><td>直接销售 / 经纪人代销</td><td>数额大、成本低、提信誉</td><td>发行条件严、弹性小、发行风险大</td></tr>
+          <tr><td><strong>票据贴现</strong></td><td>实为<strong>银行信用</strong>（Q91）</td><td>及时变现融通资金</td><td>差额为<strong>预扣贴现利息</strong>；年率含期限（修订）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span>现金周转期 <code>CCC = 存货期 + 应收期 − 应付期</code>——“快收慢付”越强，CCC 越短甚至为负，等于无偿占用上下游资金！</p>
+    </div>
+
+    <!-- INTERACTIVE SANDBOX: EOQ + COST CURVE SVG + DISCOUNT COST -->
+    <div class="sandbox" id="eoqSandbox">
+      <div class="sandbox-head">
+        <div>
+          <div class="sandbox-title">EOQ 经济批量 + 成本交叉曲线 试算器</div>
+          <div class="sandbox-sub">拖动滑块实时观察订货成本（反比例下降）与储存成本（正比例上升）交叉于总成本最低点 EOQ*（默认固定坐标轴，便于直观对比位移）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#6c6a64;white-space:nowrap;">
+          <label for="eoqAutoScale" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="eoqAutoScale" style="accent-color:#cc785c;cursor:pointer;">
+            <span>自适应缩放</span>
+          </label>
+          <button type="button" id="eoqResetBtn" style="padding:3px 10px;border:1px solid #d8d0c5;border-radius:6px;background:#faf9f5;color:#3d3d3a;font-size:12px;cursor:pointer;font-family:inherit;">重置默认</button>
+        </div>
+      </div>
+      <div class="sandbox-controls">
+        <div class="ctrl-item">
+          <label for="eqD"><span>年需求量 D</span><span class="ctrl-val" id="eqDVal">1,200 件</span></label>
+          <input type="range" id="eqD" min="200" max="5000" step="100" value="1200">
+        </div>
+        <div class="ctrl-item">
+          <label for="eqK"><span>单次订货成本 K</span><span class="ctrl-val" id="eqKVal">400 元</span></label>
+          <input type="range" id="eqK" min="50" max="1000" step="50" value="400">
+        </div>
+        <div class="ctrl-item">
+          <label for="eqKc"><span>单位年储存成本 K<sub>c</sub></span><span class="ctrl-val" id="eqKcVal">6 元</span></label>
+          <input type="range" id="eqKc" min="2" max="30" step="1" value="6">
+        </div>
+      </div>
+      <div class="sandbox-results" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="res-box res-accent">
+          <div class="res-label">最优经济批量 EOQ*</div>
+          <div class="res-num" id="resEOQ">—</div>
+          <div class="res-note">订货费 = 储存费</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">年订货次数 N</div>
+          <div class="res-num" id="resOrders">—</div>
+          <div class="res-note">D ÷ EOQ*</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">最小相关总成本 TC*</div>
+          <div class="res-num" id="resTC">—</div>
+          <div class="res-note">√(2 × D × K × K<sub>c</sub>)</div>
+        </div>
+      </div>
+      <div class="svg-wrap" style="margin:16px 0 18px;padding:10px;">
+        <svg id="eoqSvg" viewBox="0 0 700 242" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <defs>
+            <clipPath id="eoqPlotClip">
+              <rect x="65" y="22" width="590" height="173"/>
+            </clipPath>
+          </defs>
+          <rect x="0" y="0" width="700" height="242" fill="#ffffff"/>
+          <g id="eoqGrid"></g>
+          <line x1="65" y1="195" x2="660" y2="195" stroke="#3d3d3a" stroke-width="1.4"/>
+          <line x1="65" y1="195" x2="65" y2="20" stroke="#3d3d3a" stroke-width="1.4"/>
+          <text x="664" y="199" font-size="11" fill="#3d3d3a">批量 Q</text>
+          <text x="60" y="15" font-size="11" fill="#3d3d3a" text-anchor="middle">成本(元)</text>
+          <g id="eoqPlotArea" clip-path="url(#eoqPlotClip)">
+            <path id="eoqBaseTotal" fill="none" stroke="#c8c2b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+            <path id="eoqPathOrder" fill="none" stroke="#6c6a64" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <path id="eoqPathHold" fill="none" stroke="#9b6b2f" stroke-width="1.8"/>
+            <path id="eoqPathTotal" fill="none" stroke="#cc785c" stroke-width="2.4"/>
+            <line id="eoqDropLine" x1="0" y1="0" x2="0" y2="195" stroke="#cc785c" stroke-width="1.2" stroke-dasharray="3,3"/>
+            <circle id="eoqCrossDot" cx="0" cy="0" r="3.6" fill="#141413"/>
+            <circle id="eoqMinDot" cx="0" cy="0" r="4.8" fill="#cc785c" stroke="#ffffff" stroke-width="1.2"/>
+          </g>
+          <text id="eoqXLabel" x="0" y="213" font-size="11" font-weight="600" fill="#a9583e" text-anchor="middle"></text>
+          <text id="eoqMinLabel" x="0" y="0" font-size="10.5" font-weight="600" fill="#a9583e"></text>
+          <text id="eoqClipNotice" x="360" y="36" font-size="10.5" fill="#9b5a42" text-anchor="middle" opacity="0"></text>
+          <g id="eoqLegend" font-size="10.8">
+            <rect x="444" y="16" width="212" height="74" rx="5" fill="#faf9f5" fill-opacity="0.92" stroke="#e6dfd8" stroke-width="1"/>
+            <line x1="454" y1="30" x2="480" y2="30" stroke="#cc785c" stroke-width="2.4"/>
+            <text x="486" y="34" fill="#141413">总成本 TC（当前）</text>
+            <line x1="454" y1="47" x2="480" y2="47" stroke="#c8c2b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+            <text x="486" y="51" fill="#6c6a64">默认基准 TC (1200/400/6)</text>
+            <line x1="454" y1="64" x2="480" y2="64" stroke="#6c6a64" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <text x="486" y="68" fill="#6c6a64">订货成本 (D/Q)·K</text>
+            <line x1="454" y1="81" x2="480" y2="81" stroke="#9b6b2f" stroke-width="1.8"/>
+            <text x="486" y="85" fill="#6c6a64">储存成本 (Q/2)·Kc</text>
+          </g>
+        </svg>
+      </div>
+      <div style="border-top:1px solid var(--hairline);padding-top:14px;">
+        <div class="sandbox-title" style="font-size:13.5px;margin-bottom:8px;">附：放弃现金折扣年化成本速算</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;">
+          <label>折扣率 d <input type="number" id="dcRate" value="2" min="0.5" max="15" step="0.5" style="width:62px;padding:3px 6px;border:1px solid var(--hairline);border-radius:6px;background:var(--canvas);"> %</label>
+          <label>折扣期 n <input type="number" id="dcN" value="10" min="1" max="60" step="1" style="width:62px;padding:3px 6px;border:1px solid var(--hairline);border-radius:6px;background:var(--canvas);"> 天</label>
+          <label>信用期 N <input type="number" id="dcBigN" value="30" min="2" max="180" step="1" style="width:62px;padding:3px 6px;border:1px solid var(--hairline);border-radius:6px;background:var(--canvas);"> 天</label>
+          <span style="margin-left:auto;font-weight:600;color:var(--primary-active);" id="dcResult">放弃成本 = 36.73%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="flowchart">
+    <h2><span class="sec-num">03</span>解题导航（营运资本计算路径）</h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <defs><marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c6a64"/></marker></defs>
+        <rect x="20" y="98" width="150" height="60" rx="10" fill="#181715"/>
+        <text x="95" y="124" font-size="13" font-weight="600" fill="#faf9f5" text-anchor="middle">第 6 章计算题</text>
+        <text x="95" y="144" font-size="11" fill="#d8d0c5" text-anchor="middle">按管理对象分流</text>
+        <path d="M170,115 L235,48 L270,48" fill="none" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <line x1="170" y1="128" x2="270" y2="128" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <path d="M170,141 L235,208 L270,208" fill="none" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <rect x="270" y="18" width="625" height="60" rx="10" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.5"/>
+        <text x="290" y="43" font-size="13" font-weight="600" fill="#141413">现金管理：</text>
+        <text x="374" y="43" font-size="12" fill="#3d3d3a">确定型 → 鲍曼 √(2Tb/K)；波动随机型 → 米勒-奥尔 (R, U)；周转效率 → CCC = 存 + 应 − 应付</text>
+        <text x="290" y="64" font-size="11.2" fill="#6c6a64">表格比较 → 选机会成本 + 短缺成本之和最低方案</text>
+        <rect x="270" y="98" width="625" height="60" rx="10" fill="#faf9f5" stroke="#cc785c" stroke-width="1.6"/>
+        <text x="290" y="123" font-size="13" font-weight="600" fill="#141413">应收与信用：</text>
+        <text x="386" y="123" font-size="12" fill="#3d3d3a">放弃折扣成本 = [d/(1−d)] × [360/(N−n)]；机会成本 = 平均余额 × 变动成本率 × K</text>
+        <text x="290" y="144" font-size="11.2" fill="#a9583e">票据贴现年率 = 贴现息 ÷ 票面金额 × 360 ÷ 天数（切勿漏期限！）</text>
+        <rect x="270" y="178" width="625" height="60" rx="10" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.5"/>
+        <text x="290" y="203" font-size="13" font-weight="600" fill="#141413">存货管理：</text>
+        <text x="374" y="203" font-size="12" fill="#3d3d3a">订多少 → EOQ = √(2DK/Kc)；订几次 → D/EOQ；何时订 → ROP = d×L + B</text>
+        <text x="290" y="224" font-size="11.2" fill="#6c6a64">注意：保险储备 B 只影响 ROP，不影响 EOQ 和年订货次数</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section-card section-wide" id="formulas">
+    <div class="section-head-row">
+      <h2><span class="sec-num">04</span>核心公式速查表（点击任意公式弹例题）</h2>
+      <button type="button" class="btn-mask" id="maskToggleBtn" aria-pressed="false">遮盖公式自测</button>
+    </div>
+    <div class="mask-status">默写模式已开启：单击模糊的公式格可临时揭晓核对，点击公式名称列仍可弹出例题窗口。</div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">提示</span>
+      <span>点击下方任意一条公式行，都会居中弹出一个全新的生活化 <span class="badge badge-demo">[自编演示题]</span> 弹窗，按 <code>ESC</code> 或点击遮罩层可关闭。</span>
+    </div>
+
+    <h3>4.1 营运资本与现金管理（6 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>类别</th><th>标准公式</th><th>系数简写 / 等价变形</th><th>适用场景</th></tr></thead><tbody>
+            <tr class="formula-row" data-fid="nwc" role="button" tabindex="0" aria-label="查看净营运资本 (NWC)例题">
+              <td class="col-name">
+                <div class="fname">净营运资本 (NWC)</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>NWC</i> = 流动资产 − 流动负债</span></td>
+              <td class="col-alt"><span class="m">又称狭义营运资本（Q27、Q80、Q117）</span></td>
+              <td class="col-desc">衡量企业短期偿债能力与日常经营流动性缓冲垫</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="baumol" role="button" tabindex="0" aria-label="查看最佳现金持有量 (鲍曼模型)例题">
+              <td class="col-name">
+                <div class="fname">最佳现金持有量 (鲍曼模型) <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>C</i>* = <span class="sqrt"><span class="sqrt-sym">√</span><span class="radicand"><span class="frac"><span class="num">2<i>T</i> · <i>b</i></span><span class="den"><i>K</i></span></span></span></span></span></td>
+              <td class="col-alt"><span class="m">转换次数 <i>N</i> = <span class="frac"><span class="num"><i>T</i></span><span class="den"><i>C</i>*</span></span></span></td>
+              <td class="col-desc"><i>T</i>=年现金需求，<i>b</i>=每次交易成本，<i>K</i>=证券利率（原课件 L401–414 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="baumol_tc" role="button" tabindex="0" aria-label="查看现金持有最小总成本 (鲍曼)例题">
+              <td class="col-name">
+                <div class="fname">现金持有最小总成本 (鲍曼) <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>TC</i>* = <span class="sqrt"><span class="sqrt-sym">√</span><span class="radicand">2<i>T</i> · <i>b</i> · <i>K</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num"><i>T</i></span><span class="den"><i>C</i>*</span></span>·<i>b</i> + <span class="frac"><span class="num"><i>C</i>*</span><span class="den">2</span></span>·<i>K</i></span></td>
+              <td class="col-desc">机会成本与转换成本之和的最小值（Q85、Q109）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="miller_orr" role="button" tabindex="0" aria-label="查看米勒-奥尔模型 (回归点与上限)例题">
+              <td class="col-name">
+                <div class="fname">米勒-奥尔模型 (回归点与上限) <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>R</i> = <sup>3</sup><span class="sqrt"><span class="sqrt-sym">√</span><span class="radicand"><span class="frac"><span class="num">3<i>bσ</i><sup>2</sup></span><span class="den">4<i>i</i></span></span></span></span> + <i>L</i></span></td>
+              <td class="col-alt"><span class="m">上限 <i>U</i> = 3<i>R</i> − 2<i>L</i></span></td>
+              <td class="col-desc">现金波动随机时用；<i>b</i>=交易费，<i>σ</i>=日标准差，<i>i</i>=日利率（原课件 L415–423 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="miller_avg" role="button" tabindex="0" aria-label="查看米勒-奥尔平均现金余额例题">
+              <td class="col-name">
+                <div class="fname">米勒-奥尔平均现金余额 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>C̄</i> = <span class="frac"><span class="num">4<i>R</i> − <i>L</i></span><span class="den">3</span></span></span></td>
+              <td class="col-alt"><span class="m">等价：<span class="frac"><span class="num"><i>U</i> + 3<i>R</i></span><span class="den">3</span></span> − <span class="frac"><span class="num"><i>L</i></span><span class="den">3</span></span>（或 <i>R</i> + <span class="frac"><span class="num"><i>R</i>−<i>L</i></span><span class="den">3</span></span>）</span></td>
+              <td class="col-desc">估算随机波动模式下长期平均占用的现金水平</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="ccc" role="button" tabindex="0" aria-label="查看现金周转期 (CCC)例题">
+              <td class="col-name">
+                <div class="fname">现金周转期 (CCC)</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>CCC</i> = 存货期 + 应收期 − 应付期</span></td>
+              <td class="col-alt"><span class="m">越短越好；负值 = 无息占款</span></td>
+              <td class="col-desc">从付现买原料到收回客户货款的完整天数（Q134）</td>
+            </tr></tbody></table></div>
+
+    <h3>4.2 应收账款、折扣与贴现（5 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>类别</th><th>标准公式</th><th>系数简写 / 等价变形</th><th>适用场景</th></tr></thead><tbody>
+            <tr class="formula-row" data-fid="ar_avg" role="button" tabindex="0" aria-label="查看应收账款平均余额例题">
+              <td class="col-name">
+                <div class="fname">应收账款平均余额 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">平均余额 = <span class="frac"><span class="num">年赊销收入</span><span class="den">360</span></span> × 收现期</span></td>
+              <td class="col-alt"><span class="m">即：日均赊销额 × 平均收现天数</span></td>
+              <td class="col-desc">测算日常在客户手中占压的应收账款规模</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="ar_opp" role="button" tabindex="0" aria-label="查看应收账款机会成本例题">
+              <td class="col-name">
+                <div class="fname">应收账款机会成本</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">机会成本 = 平均余额 × 变动成本率 × <i>K</i></span></td>
+              <td class="col-alt"><span class="m">占压变动资金 × 资本成本率</span></td>
+              <td class="col-desc">赊销占用资金丧失的潜在投资收益（Q19、Q135）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="disc_cost" role="button" tabindex="0" aria-label="查看放弃现金折扣成本率例题">
+              <td class="col-name">
+                <div class="fname">放弃现金折扣成本率</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">成本率 = <span class="frac"><span class="num"><i>d</i></span><span class="den">1 − <i>d</i></span></span> × <span class="frac"><span class="num">360</span><span class="den"><i>N</i> − <i>n</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>d</i>=折扣率，<i>n</i>=折扣期，<i>N</i>=信用期</span></td>
+              <td class="col-desc">判断该不该提前付款拿折扣的标尺（Q1、Q119）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bill_disc" role="button" tabindex="0" aria-label="查看年票据贴现率例题">
+              <td class="col-name">
+                <div class="fname">年票据贴现率 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">年贴现率 = <span class="frac"><span class="num">贴现息</span><span class="den">票面金额</span></span> × <span class="frac"><span class="num">360</span><span class="den">贴现天数</span></span></span></td>
+              <td class="col-alt"><span class="m">切勿漏掉<strong>贴现期限</strong>（Q23/Q102 修订）</span></td>
+              <td class="col-desc">衡量票据贴现真实年化融资成本（Q23、Q102 修订口径）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bill_proceeds" role="button" tabindex="0" aria-label="查看票据贴现净额例题">
+              <td class="col-name">
+                <div class="fname">票据贴现净额 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">实收贴现款 = 票面金额 − 贴现息</span></td>
+              <td class="col-alt"><span class="m">贴现息 = 票面 × 年贴现率 × <span class="frac"><span class="num">贴现天数</span><span class="den">360</span></span></span></td>
+              <td class="col-desc">计算企业拿票据向银行贴现时实际到手现金（Q23 修订 B 项）</td>
+            </tr></tbody></table></div>
+
+    <h3>4.3 存货规划与控制（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>类别</th><th>标准公式</th><th>系数简写 / 等价变形</th><th>适用场景</th></tr></thead><tbody>
+            <tr class="formula-row" data-fid="eoq" role="button" tabindex="0" aria-label="查看经济订货批量 (EOQ)例题">
+              <td class="col-name">
+                <div class="fname">经济订货批量 (EOQ) <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>Q</i>* = <span class="sqrt"><span class="sqrt-sym">√</span><span class="radicand"><span class="frac"><span class="num">2<i>D</i> · <i>K</i></span><span class="den"><i>K</i><sub><i>c</i></sub></span></span></span></span></span></td>
+              <td class="col-alt"><span class="m">最小总成本 = <span class="sqrt"><span class="sqrt-sym">√</span><span class="radicand">2<i>D</i> · <i>K</i> · <i>K</i><sub><i>c</i></sub></span></span></span></td>
+              <td class="col-desc"><i>D</i>=年需求量，<i>K</i>=单次订货费，<i>K</i><sub><i>c</i></sub>=单位年储存费（原课件 L840–853 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="eoq_ext" role="button" tabindex="0" aria-label="查看最佳订货次数与周期例题">
+              <td class="col-name">
+                <div class="fname">最佳订货次数与周期 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>N</i>* = <span class="frac"><span class="num"><i>D</i></span><span class="den"><i>Q</i>*</span></span></span></td>
+              <td class="col-alt"><span class="m">订货周期 = <span class="frac"><span class="num">360</span><span class="den"><i>N</i>*</span></span> 天</span></td>
+              <td class="col-desc">由经济批量直接衍生，衡量一年下几次单、隔几天订一次（Q8）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="rop" role="button" tabindex="0" aria-label="查看再订货点 (ROP)例题">
+              <td class="col-name">
+                <div class="fname">再订货点 (ROP)</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>R</i> = <i>d</i> × <i>L</i> + <i>B</i></span></td>
+              <td class="col-alt"><span class="m">无保险储备时简化为 <i>d</i> × <i>L</i></span></td>
+              <td class="col-desc"><i>d</i>=平均日耗用量，<i>L</i>=订货提前期，<i>B</i>=保险储备（Q9、Q60、Q86）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="safety_stock" role="button" tabindex="0" aria-label="查看保险储备 (简易测算法)例题">
+              <td class="col-name">
+                <div class="fname">保险储备 (简易测算法) <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>B</i> = <span class="frac"><span class="num"><i>d</i><sub>max</sub><i>L</i><sub>max</sub> − <i>d</i><i>L</i></span><span class="den">2</span></span></span></td>
+              <td class="col-alt"><span class="m">应对需求波动与交货延误（Q9）</span></td>
+              <td class="col-desc">按最大耗用量与最长提前期缺口的一半设定安全库存</td>
+            </tr></tbody></table></div>
+  </section>
+
+  <section class="section-card" id="pitfalls">
+    <h2><span class="sec-num">05</span>高频避坑指南</h2>
+    <div class="callout callout-warn"><p><strong>高频坑 1：保险储备不影响 EOQ 和订货次数！</strong>只抬高再订货点 R（Q86、Q103）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 2：订货成本取决于“次数”，不取决于“数量”！</strong>（Q54、Q84）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 3：质押 vs 抵押别混！</strong>抵押物 = 不动产（不转移占有）；质押物 = 动产或权利（Q29、Q34、Q129）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 4：应收账款成本不含“短缺成本”。</strong>短缺成本属现金持有成本（Q10）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 5：商业信用典型形式是“赊购 + 预收”，不是“预付”！</strong>（Q71、Q99）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 6：现金管理第一目标是“保证经营需要”，第二才是盈利（Q87）；</strong>各动机现金可共用，不能简单相加（Q104）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 7：信用额度不构成强制放款义务；循环协议借款需付协议费且期限可超 1 年（Q32、Q89、Q112）。</strong></p></div>
+  </section>
+
+  <section class="section-card" id="practice">
+    <h2><span class="sec-num">06</span>真题实战（精选 14 题 · 含全部 3 道修订题）</h2>
+    <div class="practice-toolbar">
+      <span style="font-size:13.5px;color:var(--muted);">精选 14 道代表性真题（完整覆盖单选/多选/判断与全部 3 道【修订】题），其余 125 题可在顶栏「全量题库」Tab 刷完。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" type="button" id="expandAllBtn">展开全部解析</button>
+        <button class="btn-sm" type="button" id="collapseAllBtn">收起全部解析</button>
+      </div>
+    </div>
+
+    <div class="q-card"><div class="q-head"><span>例题 1 · Q1</span><span class="badge badge-scene">放弃现金折扣成本</span></div><div class="q-stem">如果某企业的信用条件是“2/10, n/30”，则放弃该现金折扣的资本成本率为（ ）。</div><div class="q-opts">A. 36%　B. 18%　C. 35.29%　D. 36.73%</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><div class="m-block"><span class="frac"><span class="num">2%</span><span class="den">1 − 2%</span></span> × <span class="frac"><span class="num">360</span><span class="den">30 − 10</span></span> ≈ 2.0408% × 18 ≈ <strong>36.73%</strong></div></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 2 · Q8</span><span class="badge badge-scene">EOQ 与订货次数</span></div><div class="q-stem">某企业全年需要甲材料 240 吨，每次进货成本 40 元，每吨年储存成本 12 元，则每年最佳进货次数为（ ）次。</div><div class="q-opts">A. 3　B. 4　C. 6　D. 9</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：C</div><p>EOQ = √(2×240×40÷12) = 40 吨 → 最佳进货次数 = 240 ÷ 40 = <strong>6 次</strong>。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 3 · Q9</span><span class="badge badge-scene">保险储备与再订货点</span></div><div class="q-stem">每天正常耗用甲零件 10 件，提前期 10 天；最大日耗 20 件，最长收货 20 天，保险储备和再订货点分别为（ ）件。</div><div class="q-opts">A. 150; 250　B. 100; 400　C. 200; 250　D. 250; 150</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A</div><p>保险储备 = (20×20 − 10×10)÷2 = <strong>150 件</strong>；再订货点 = 10×10 + 150 = <strong>250 件</strong>。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 4 · Q23</span><span class="badge badge-scene">票据贴现</span><span class="badge badge-rev">【修订】</span></div><div class="q-stem">关于票据贴现，下列说法错误的是（ ）。（B 已修订为“银行预扣的贴现利息”）</div><div class="q-opts">A. 商业信用发展的产物　B. 差额是预扣的贴现利息　C. 既可融通又可及时得资金　D. 贴现息与票面金额之比等于贴现率</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><p>年贴现率 = 贴现息 ÷ 票面金额 × 360 ÷ 贴现天数，D 漏掉了期限因素。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 5 · Q27</span><span class="badge badge-scene">净营运资本</span></div><div class="q-stem">可用于计算营运资金的算式是（ ）。</div><div class="q-opts">A. 资产−负债　B. 流动资产−负债　C. 流动资产−流动负债　D. 速动资产−流动负债</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：C</div><p>营运资本（净营运资本）= 流动资产总额 − 流动负债总额。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 6 · Q31</span><span class="badge badge-scene">5C 评估法</span></div><div class="q-stem">采用 5C 评估法进行信用评估时，最重要的因素是（ ）。</div><div class="q-opts">A. 品德　B. 能力　C. 资本　D. 抵押品</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A</div><p>品德（Character）反映客户履行付款义务的意愿，是最重要因素；资本是最终偿付保证。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 7 · Q40</span><span class="badge badge-scene">11 项流动资产多选</span><span class="badge badge-rev">【修订】</span></div><div class="q-stem">下列会计科目属于流动资产的是？（A 货币资金 / B 应收账款 / C 预付账款 / D 存货 / E 交易性金融资产 / F 衍生金融资产 / G 一年内到期非流动资产 / H 开发支出 / I 债权投资 / J 合同资产 / K 其他应收款）</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A、B、C、D、E、F、G、J、K</div><p>原答案漏选 D 存货，修订版已补入；开发支出与债权投资属非流动资产。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 8 · Q42</span><span class="badge badge-scene">策略配合</span></div><div class="q-stem">风险与报酬都得到中和的短期筹资政策与短期资产政策的配合方式有（ ）。（多选）</div><div class="q-opts">A. 紧缩+稳健　B. 宽松+稳健　C. 宽松+激进　D. 紧缩+激进　E. 紧缩+配合</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A、C</div><p>高风险高报酬与低风险低报酬搭配才能中和（紧缩+稳健；宽松+激进）。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 9 · Q45</span><span class="badge badge-scene">现金成本分析模型</span></div><div class="q-stem">现金管理的成本分析模型下，决策相关成本有（ ）。（多选）</div><div class="q-opts">A. 机会成本　B. 管理成本　C. 转换成本　D. 短缺成本</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A、B、D</div><p>转换成本属于存货（鲍曼）模型，不属于成本分析模型。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 10 · Q54</span><span class="badge badge-scene">订货成本特性</span></div><div class="q-stem">关于订货成本，说法正确的有（ ）。（多选：A 为订购发生的成本 / B 只与次数有关与数量无关 / C 与两者均有关 / D 大批量减少次数 / E 小批量减少储存）</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A、B、D</div><p>订货成本只与订货次数有关、与数量无关，大批量少次采购可降低订货成本。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 11 · Q81</span><span class="badge badge-scene">EOQ 影响因素</span></div><div class="q-stem">经济订货批量（ ）。（多选）</div><div class="q-opts">A. 与年需求量同向　B. 与每次订货成本反向　C. 与单位年储存成本反向　D. 与购置成本同向</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A、C</div><p>EOQ = √(2DK/K<sub>c</sub>)，与 D、K 同向，与 K<sub>c</sub> 反向，与购置单价无关。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 12 · Q102</span><span class="badge badge-scene">票据贴现率口径</span><span class="badge badge-rev">【修订】</span></div><div class="q-stem">贴现率是指贴现息与贴现金额的比率。（判断）</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>年贴现率 = 贴现息 ÷ 票面金额 × 360 ÷ 贴现天数；修订版已统一与 Q23 口径一致。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 13 · Q103</span><span class="badge badge-scene">保险储备与 EOQ</span></div><div class="q-stem">保险储备的存在会影响经济订货批量的计算，同时会影响再订货点的确定。（判断）</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>保险储备只影响再订货点，不影响经济订货批量的计算。</p></div></details></div>
+
+    <div class="q-card"><div class="q-head"><span>例题 14 · Q124</span><span class="badge badge-scene">应收账款保理</span></div><div class="q-stem">有追索权的保理相对于无追索权的保理对供应商更有利，对保理商更不利。（判断）</div><details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>有追索权保理风险仍由供应商承担，对供应商不利、对保理商有利。</p></div></details></div>
+  </section>
+
+  <section class="section-card" id="appendix">
+    <h2><span class="sec-num">附</span>原课件缺失例题补全与勘误记录 <span class="badge badge-sup">[补全]</span></h2>
+    <div class="q-card"><div class="q-head"><span>1. 鲍曼存货模型空白例题（原课件 L410–413）</span><span class="badge badge-sup">[补全]</span></div><p class="q-stem">T = 150,000 元，b = 200 元，K = 15% → C* = √(2×150,000×200 ÷ 0.15) = <strong>20,000 元</strong>。</p></div>
+    <div class="q-card"><div class="q-head"><span>2. 米勒-奥尔模型空白例题（原课件 L420–422）</span><span class="badge badge-sup">[补全]</span></div><p class="q-stem">σ = 5,000 元，b = 500 元，i = 0.06%，L = 0 → R ≈ <strong>25,000 元</strong>，U ≈ <strong>75,000 元</strong>。</p></div>
+    <div class="q-card"><div class="q-head"><span>3. 经济批量 EOQ 空白例题（原课件 L850–852）</span><span class="badge badge-sup">[补全]</span></div><p class="q-stem">A = 1,200 件，F = 400 元，C = 6 元 → Q* = √(2×1,200×400 ÷ 6) = <strong>400 件</strong>（年订 3 次，最小总成本 2,400 元）。</p></div>
+    <div class="q-card"><div class="q-head"><span>4. 成本分析模型表勘误（原课件 L383–399）</span><span class="badge badge-sup">[补全]</span></div><p class="q-stem">修复重复列名“方案C”、补齐“机会成本”“总成本”行标题，纠正 48 / 46 错位（最优为方案 C <strong>46 万元</strong>）。</p></div>
+  </section>
+
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：标注 <span class="badge badge-sup">[补全]</span> 的公式/表格由题库及教材补齐原课件缺失或错位处；标注 <span class="badge badge-rev">【修订】</span> 的结论优先采用修订版题库；弹窗演示题统一标注 <span class="badge badge-demo">[自编演示题]</span> 且数值已由 Python 验算。本文件为纯本地离线单文件 HTML。</div>
+    <span class="cf-sig cf-sig-colophon" data-cf-sig="beria">— Beria</span>
+  </footer>
+
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 6 章 · 全量题库（共 139 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 139</strong></span>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qbList"></div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="关闭窗口">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-formula"><span class="m" id="modalFormula"></span></div>
+      <div class="modal-q" id="modalQuestion"></div>
+      <div class="modal-givens" id="modalGivens"></div>
+      <button class="btn-toggle-sol" type="button" id="toggleSolBtn">显示分步解析</button>
+      <div class="modal-solution" id="modalSolution">
+        <div id="modalSteps"></div>
+        <div class="final-ans" id="modalAnswer"></div>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="nav-fbtn" type="button" id="prevFormulaBtn">← 上一条公式</button>
+      <span class="modal-hint-kbd">按 ESC 或点击空白处关闭</span>
+      <button class="nav-fbtn" type="button" id="nextFormulaBtn">下一条公式 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FORMULAS = [{"id": "nwc", "group": "cash", "name": "净营运资本 (NWC)", "supplemented": false, "table_formula_html": "<i>NWC<\/i> = 流动资产 − 流动负债", "alt_html": "又称狭义营运资本（Q27、Q80、Q117）", "desc": "衡量企业短期偿债能力与日常经营流动性缓冲垫", "scene": "日常经营 · 流动性体检", "question": "一家连锁奶茶店期末有现金、应收款和原材料（流动资产）合计 500 万元，应付供应商货款与短期借款（流动负债）合计 300 万元。它的净营运资本是多少？", "givens": ["流动资产 = 500 万元", "流动负债 = 300 万元"], "steps_html": "<div class=\"step-item\"><i>NWC<\/i> = 500 − 300 = <strong>200 万元<\/strong><\/div>", "answer": "200 万元", "tip": "NWC 越高短期偿债越稳当，但闲置资金过多会拉低收益率，核心是“流动性与盈利性平衡”。"}, {"id": "baumol", "group": "cash", "name": "最佳现金持有量 (鲍曼模型)", "supplemented": true, "table_formula_html": "<i>C<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\"><span class=\"frac\"><span class=\"num\">2<i>T<\/i> · <i>b<\/i><\/span><span class=\"den\"><i>K<\/i><\/span><\/span><\/span><\/span>", "alt_html": "转换次数 <i>N<\/i> = <span class=\"frac\"><span class=\"num\"><i>T<\/i><\/span><span class=\"den\"><i>C<\/i>*<\/span><\/span>", "desc": "<i>T<\/i>=年现金需求，<i>b<\/i>=每次交易成本，<i>K<\/i>=证券利率（原课件 L401–414 缺）", "scene": "现金管理 · 取现批量", "question": "某工作室预计全年需支出 120,000 元现金，每次卖货币基金转活期的手续费 <i>b<\/i> = 100 元，货币基金年化收益率 <i>K<\/i> = 6%。每次转出多少现金总成本最低？", "givens": ["年现金需求 T = 120,000 元", "每次转换成本 b = 100 元", "机会成本率 K = 6%"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong>计算根号内数值：<br><span class=\"frac\"><span class=\"num\">2 × 120,000 × 100<\/span><span class=\"den\">0.06<\/span><\/span> = 400,000,000<\/div><div class=\"step-item\"><strong>第 2 步：<\/strong>开平方根：<br><i>C<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">400,000,000<\/span><\/span> = <strong>20,000 元<\/strong>（全年转换 6 次）<\/div>", "answer": "20,000 元/次（全年转换 6 次）", "tip": "最佳点刚好满足：全年交易成本 = 全年机会成本（都是 600 元，见下一条总成本公式）。"}, {"id": "baumol_tc", "group": "cash", "name": "现金持有最小总成本 (鲍曼)", "supplemented": true, "table_formula_html": "<i>TC<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">2<i>T<\/i> · <i>b<\/i> · <i>K<\/i><\/span><\/span>", "alt_html": "<span class=\"frac\"><span class=\"num\"><i>T<\/i><\/span><span class=\"den\"><i>C<\/i>*<\/span><\/span>·<i>b<\/i> + <span class=\"frac\"><span class=\"num\"><i>C<\/i>*<\/span><span class=\"den\">2<\/span><\/span>·<i>K<\/i>", "desc": "机会成本与转换成本之和的最小值（Q85、Q109）", "scene": "现金成本 · 最优账单", "question": "接上题某工作室（全年需现 120,000 元，每次手续费 100 元，证券年化 6%），按最佳持有量 20,000 元执行，全年相关的最小总成本是多少？", "givens": ["T = 120,000 元", "b = 100 元", "K = 6%", "C* = 20,000 元"], "steps_html": "<div class=\"step-item\"><strong>方法一（公式直算）：<\/strong><i>TC<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">2 × 120,000 × 100 × 0.06<\/span><\/span> = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">1,440,000<\/span><\/span> = <strong>1,200 元<\/strong><\/div><div class=\"step-item\"><strong>方法二（拆项验算）：<\/strong>转换费 (120,000÷20,000)×100 = 600 元 + 机会成本 (20,000÷2)×6% = 600 元 = <strong>1,200 元<\/strong><\/div>", "answer": "1,200 元/年", "tip": "只有当“转换成本 = 机会成本”时，总成本才降到最低谷底！"}, {"id": "miller_orr", "group": "cash", "name": "米勒-奥尔模型 (回归点与上限)", "supplemented": true, "table_formula_html": "<i>R<\/i> = <sup>3<\/sup><span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\"><span class=\"frac\"><span class=\"num\">3<i>bσ<\/i><sup>2<\/sup><\/span><span class=\"den\">4<i>i<\/i><\/span><\/span><\/span><\/span> + <i>L<\/i>", "alt_html": "上限 <i>U<\/i> = 3<i>R<\/i> − 2<i>L<\/i>", "desc": "现金波动随机时用；<i>b<\/i>=交易费，<i>σ<\/i>=日标准差，<i>i<\/i>=日利率（原课件 L415–423 缺）", "scene": "现金波动 · 动态上下轨", "question": "某电商账户设定最低安全现金下限 <i>L<\/i> = 10,000 元，日现金变动标准差 <i>σ<\/i> = 4,000 元，每次证券买卖成本 <i>b<\/i> = 400 元，日收益率 <i>i<\/i> = 0.04%。求最优回归点 <i>R<\/i> 与上限 <i>U<\/i>。", "givens": ["下限 L = 10,000 元", "日标准差 σ = 4,000 元", "交易费 b = 400 元", "日利率 i = 0.0004"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong>先算回归点与下限的间距：<br><span class=\"frac\"><span class=\"num\">3 × 400 × 4,000<sup>2<\/sup><\/span><span class=\"den\">4 × 0.0004<\/span><\/span> = 1.2 × 10<sup>13<\/sup>，开立方 ≈ <strong>22,894.28 元<\/strong><\/div><div class=\"step-item\"><strong>第 2 步：<\/strong>加下限得回归点：<br><i>R<\/i> = 22,894.28 + 10,000 = <strong>32,894.28 元<\/strong><\/div><div class=\"step-item\"><strong>第 3 步：<\/strong>求控制上限 <i>U<\/i>：<br><i>U<\/i> = 3 × 32,894.28 − 2 × 10,000 ≈ <strong>78,682.85 元<\/strong><\/div>", "answer": "回归点 R ≈ 32,894.28 元；上限 U ≈ 78,682.85 元", "tip": "记住几何比例：“<i>U<\/i> − <i>R<\/i> = 2(<i>R<\/i> − <i>L<\/i>)”——上限不是正中间，而是偏向高侧！"}, {"id": "miller_avg", "group": "cash", "name": "米勒-奥尔平均现金余额", "supplemented": true, "table_formula_html": "<i>C̄<\/i> = <span class=\"frac\"><span class=\"num\">4<i>R<\/i> − <i>L<\/i><\/span><span class=\"den\">3<\/span><\/span>", "alt_html": "等价：<span class=\"frac\"><span class=\"num\"><i>U<\/i> + 3<i>R<\/i><\/span><span class=\"den\">3<\/span><\/span> − <span class=\"frac\"><span class=\"num\"><i>L<\/i><\/span><span class=\"den\">3<\/span><\/span>（或 <i>R<\/i> + <span class=\"frac\"><span class=\"num\"><i>R<\/i>−<i>L<\/i><\/span><span class=\"den\">3<\/span><\/span>）", "desc": "估算随机波动模式下长期平均占用的现金水平", "scene": "现金预算 · 平均沉淀", "question": "延续上题电商账户（下限 <i>L<\/i> = 10,000 元，回归点 <i>R<\/i> = 32,894.28 元），估算该账户长期平均每天沉淀多少现金？", "givens": ["L = 10,000 元", "R = 32,894.28 元"], "steps_html": "<div class=\"step-item\"><i>C̄<\/i> = <span class=\"frac\"><span class=\"num\">4 × 32,894.28 − 10,000<\/span><span class=\"den\">3<\/span><\/span> ≈ <strong>40,525.71 元<\/strong><\/div>", "answer": "约 40,525.71 元", "tip": "平均余额位于回归点 <i>R<\/i> 上方 1/3 间距处，用来估算全年持有现金的机会成本。"}, {"id": "ccc", "group": "cash", "name": "现金周转期 (CCC)", "supplemented": false, "table_formula_html": "<i>CCC<\/i> = 存货期 + 应收期 − 应付期", "alt_html": "越短越好；负值 = 无息占款", "desc": "从付现买原料到收回客户货款的完整天数（Q134）", "scene": "周转效率 · 快收慢付", "question": "某零食连锁的存货周转期 45 天，应收账款周转期 30 天，应付供应商账款周转期 50 天。计算它的现金周转期 CCC。", "givens": ["存货周转期 = 45 天", "应收账款周转期 = 30 天", "应付账款周转期 = 50 天"], "steps_html": "<div class=\"step-item\"><i>CCC<\/i> = 45 + 30 − 50 = <strong>25 天<\/strong><\/div>", "answer": "25 天", "tip": "如果应付账期拉长到 90 天，CCC 变成 −15 天，代表收到客户钱后还能白用供应商 15 天资金！"}, {"id": "ar_avg", "group": "ar", "name": "应收账款平均余额", "supplemented": true, "table_formula_html": "平均余额 = <span class=\"frac\"><span class=\"num\">年赊销收入<\/span><span class=\"den\">360<\/span><\/span> × 收现期", "alt_html": "即：日均赊销额 × 平均收现天数", "desc": "测算日常在客户手中占压的应收账款规模", "scene": "信用管理 · 占款测算", "question": "一家服装批发商年赊销额 720 万元，平均 30 天能收回货款。它账上常年压着多少应收账款？", "givens": ["年赊销额 = 720 万元", "平均收现期 = 30 天", "按 360 天/年计算"], "steps_html": "<div class=\"step-item\">日均赊销 = <span class=\"frac\"><span class=\"num\">720<\/span><span class=\"den\">360<\/span><\/span> = 2 万元/天 → 平均余额 = 2 × 30 = <strong>60 万元<\/strong><\/div>", "answer": "60 万元", "tip": "一年通常按 <strong>360 天<\/strong> 算（和放弃现金折扣公式口径一致）。"}, {"id": "ar_opp", "group": "ar", "name": "应收账款机会成本", "supplemented": false, "table_formula_html": "机会成本 = 平均余额 × 变动成本率 × <i>K<\/i>", "alt_html": "占压变动资金 × 资本成本率", "desc": "赊销占用资金丧失的潜在投资收益（Q19、Q135）", "scene": "信用政策 · 赊销代价", "question": "某建材厂年赊销收入 1,000 万元，平均收现期 36 天，变动成本率 60%，资金机会成本率 8%。计算应收账款的机会成本。", "givens": ["年赊销 = 1,000 万", "收现期 = 36 天", "变动成本率 = 60%", "资本成本 K = 8%"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong>平均余额 = <span class=\"frac\"><span class=\"num\">1,000<\/span><span class=\"den\">360<\/span><\/span> × 36 = <strong>100 万元<\/strong><\/div><div class=\"step-item\"><strong>第 2 步：<\/strong>变动资金占用 = 100 × 60% = <strong>60 万元<\/strong><\/div><div class=\"step-item\"><strong>第 3 步：<\/strong>机会成本 = 60 × 8% = <strong>4.8 万元<\/strong><\/div>", "answer": "4.8 万元", "tip": "固定成本本来就要花，真正因赊销多垫出去的钱只按<strong>变动成本率<\/strong>计算！"}, {"id": "disc_cost", "group": "ar", "name": "放弃现金折扣成本率", "supplemented": false, "table_formula_html": "成本率 = <span class=\"frac\"><span class=\"num\"><i>d<\/i><\/span><span class=\"den\">1 − <i>d<\/i><\/span><\/span> × <span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\"><i>N<\/i> − <i>n<\/i><\/span><\/span>", "alt_html": "<i>d<\/i>=折扣率，<i>n<\/i>=折扣期，<i>N<\/i>=信用期", "desc": "判断该不该提前付款拿折扣的标尺（Q1、Q119）", "scene": "信用条件 · 2/10, n/40", "question": "供应商开出信用条件“2/10, n/40”（10 天内付款打 98 折，最晚 40 天付全款）。若企业拖到第 40 天付全款，放弃折扣的年化成本是多少？", "givens": ["折扣率 d = 2%", "折扣期 n = 10 天", "信用期 N = 40 天"], "steps_html": "<div class=\"step-item\"><span class=\"frac\"><span class=\"num\">2%<\/span><span class=\"den\">1 − 2%<\/span><\/span> × <span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\">40 − 10<\/span><\/span> ≈ 2.0408% × 12 = <strong>24.49%<\/strong><\/div>", "answer": "约 24.49%", "tip": "只要银行短期贷款利率低于 24.49%，宁可借银行钱也得在 10 天内拿下 2% 折扣！"}, {"id": "bill_disc", "group": "ar", "name": "年票据贴现率", "supplemented": true, "table_formula_html": "年贴现率 = <span class=\"frac\"><span class=\"num\">贴现息<\/span><span class=\"den\">票面金额<\/span><\/span> × <span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\">贴现天数<\/span><\/span>", "alt_html": "切勿漏掉<strong>贴现期限<\/strong>（Q23/Q102 修订）", "desc": "衡量票据贴现真实年化融资成本（Q23、Q102 修订口径）", "scene": "短期融资 · 票据贴现", "question": "一张面值 100,000 元、还有 90 天到期的商业承兑汇票拿去银行贴现，银行扣除贴现息 1,500 元。求该笔贴现的<strong>年贴现率<\/strong>。", "givens": ["票面金额 = 100,000 元", "贴现息 = 1,500 元", "剩余贴现天数 = 90 天"], "steps_html": "<div class=\"step-item\"><strong>期间贴现率：<\/strong><span class=\"frac\"><span class=\"num\">1,500<\/span><span class=\"den\">100,000<\/span><\/span> = 1.5%（90 天）<\/div><div class=\"step-item\"><strong>年化贴现率：<\/strong>1.5% × <span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\">90<\/span><\/span> = <strong>6.00%<\/strong><\/div>", "answer": "6.00%", "tip": "Q23/Q102 修订强调：年贴现率分母是“票面金额 × 贴现期”，不能拿贴现息直接除以实收贴现金额！"}, {"id": "bill_proceeds", "group": "ar", "name": "票据贴现净额", "supplemented": true, "table_formula_html": "实收贴现款 = 票面金额 − 贴现息", "alt_html": "贴现息 = 票面 × 年贴现率 × <span class=\"frac\"><span class=\"num\">贴现天数<\/span><span class=\"den\">360<\/span><\/span>", "desc": "计算企业拿票据向银行贴现时实际到手现金（Q23 修订 B 项）", "scene": "票据变现 · 实际到手", "question": "延续上题：面值 100,000 元的汇票，按年贴现率 6%、提前 90 天贴现，银行预扣贴现利息后企业实际能拿到多少钱？", "givens": ["票面金额 = 100,000 元", "年贴现率 = 6%", "贴现天数 = 90 天"], "steps_html": "<div class=\"step-item\"><strong>贴现息：<\/strong>100,000 × 6% × <span class=\"frac\"><span class=\"num\">90<\/span><span class=\"den\">360<\/span><\/span> = <strong>1,500 元<\/strong><\/div><div class=\"step-item\"><strong>实收贴现款：<\/strong>100,000 − 1,500 = <strong>98,500 元<\/strong><\/div>", "answer": "98,500 元", "tip": "记住修订版 Q23 口径：差额叫<strong>“预扣的贴现利息”<\/strong>，而不是“手续费”。"}, {"id": "eoq", "group": "inv", "name": "经济订货批量 (EOQ)", "supplemented": true, "table_formula_html": "<i>Q<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\"><span class=\"frac\"><span class=\"num\">2<i>D<\/i> · <i>K<\/i><\/span><span class=\"den\"><i>K<\/i><sub><i>c<\/i><\/sub><\/span><\/span><\/span><\/span>", "alt_html": "最小总成本 = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">2<i>D<\/i> · <i>K<\/i> · <i>K<\/i><sub><i>c<\/i><\/sub><\/span><\/span>", "desc": "<i>D<\/i>=年需求量，<i>K<\/i>=单次订货费，<i>K<\/i><sub><i>c<\/i><\/sub>=单位年储存费（原课件 L840–853 缺）", "scene": "存货规划 · 进货批量", "question": "某咖啡馆全年需要咖啡豆 3,600 袋，每次下单物流费 <i>K<\/i> = 200 元，每袋储存一年成本 <i>K<\/i><sub><i>c<\/i><\/sub> = 16 元。每次进多少袋总成本最低？", "givens": ["年需求量 D = 3,600 袋", "单次订货成本 K = 200 元", "单位储存成本 K_c = 16 元"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong><i>Q<\/i>* = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\"><span class=\"frac\"><span class=\"num\">2 × 3,600 × 200<\/span><span class=\"den\">16<\/span><\/span><\/span><\/span> = <span class=\"sqrt\"><span class=\"sqrt-sym\">√<\/span><span class=\"radicand\">90,000<\/span><\/span> = <strong>300 袋<\/strong><\/div><div class=\"step-item\"><strong>第 2 步：<\/strong>最小相关总成本 = √(2×3,600×200×16) = <strong>4,800 元<\/strong><\/div>", "answer": "每次 300 袋（最小总成本 4,800 元）", "tip": "与购置单价无关，也不受保险储备影响（Q81、Q103）！"}, {"id": "eoq_ext", "group": "inv", "name": "最佳订货次数与周期", "supplemented": true, "table_formula_html": "<i>N<\/i>* = <span class=\"frac\"><span class=\"num\"><i>D<\/i><\/span><span class=\"den\"><i>Q<\/i>*<\/span><\/span>", "alt_html": "订货周期 = <span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\"><i>N<\/i>*<\/span><\/span> 天", "desc": "由经济批量直接衍生，衡量一年下几次单、隔几天订一次（Q8）", "scene": "采购排期 · 订货节奏", "question": "接上题咖啡馆（全年需 3,600 袋，最优批量 <i>Q<\/i>* = 300 袋），一年应该下单几次？每隔多少天补一次货？", "givens": ["年需求量 D = 3,600 袋", "EOQ* = 300 袋", "按 360 天/年"], "steps_html": "<div class=\"step-item\"><strong>年订货次数：<\/strong><i>N<\/i>* = <span class=\"frac\"><span class=\"num\">3,600<\/span><span class=\"den\">300<\/span><\/span> = <strong>12 次<\/strong><\/div><div class=\"step-item\"><strong>订货间隔周期：<\/strong><span class=\"frac\"><span class=\"num\">360<\/span><span class=\"den\">12<\/span><\/span> = <strong>30 天/次<\/strong><\/div>", "answer": "每年 12 次，每 30 天订一次货", "tip": "Q8 真题直接考的就是这一步：算出 EOQ=40 吨后别忘了再用 240÷40 = 6 次！"}, {"id": "rop", "group": "inv", "name": "再订货点 (ROP)", "supplemented": false, "table_formula_html": "<i>R<\/i> = <i>d<\/i> × <i>L<\/i> + <i>B<\/i>", "alt_html": "无保险储备时简化为 <i>d<\/i> × <i>L<\/i>", "desc": "<i>d<\/i>=平均日耗用量，<i>L<\/i>=订货提前期，<i>B<\/i>=保险储备（Q9、Q60、Q86）", "scene": "存货控制 · 下单提醒线", "question": "某工厂平均每天耗用螺丝 20 盒，下单后通常 10 天送达，另外常备保险储备 60 盒。库存降到多少盒必须立刻下单补货？", "givens": ["平均日耗 d = 20 盒", "提前期 L = 10 天", "保险储备 B = 60 盒"], "steps_html": "<div class=\"step-item\"><i>R<\/i> = 20 × 10 + 60 = <strong>260 盒<\/strong><\/div>", "answer": "260 盒", "tip": "再订货点只管“什么时候下单”，完全不影响 EOQ 每次订多少（Q86）。"}, {"id": "safety_stock", "group": "inv", "name": "保险储备 (简易测算法)", "supplemented": true, "table_formula_html": "<i>B<\/i> = <span class=\"frac\"><span class=\"num\"><i>d<\/i><sub>max<\/sub><i>L<\/i><sub>max<\/sub> − <i>d<\/i><i>L<\/i><\/span><span class=\"den\">2<\/span><\/span>", "alt_html": "应对需求波动与交货延误（Q9）", "desc": "按最大耗用量与最长提前期缺口的一半设定安全库存", "scene": "存货安全 · 防断货垫", "question": "某面包店平时每天用面粉 20 袋、送货 10 天；旺季最多每天用 25 袋、最长堵车晚送到 12 天。按题库简易法算保险储备 <i>B<\/i>。", "givens": ["最大 d_max=25, L_max=12", "正常 d=20, L=10"], "steps_html": "<div class=\"step-item\"><i>B<\/i> = <span class=\"frac\"><span class=\"num\">25 × 12 − 20 × 10<\/span><span class=\"den\">2<\/span><\/span> = <span class=\"frac\"><span class=\"num\">300 − 200<\/span><span class=\"den\">2<\/span><\/span> = <strong>50 袋<\/strong><\/div>", "answer": "50 袋", "tip": "保险储备只抬高再订货点（从 200 升至 250 袋），不影响 EOQ 经济批量（Q103）！"}];
+  const modal = document.getElementById("formulaModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBadges = document.getElementById("modalBadges");
+  const modalFormula = document.getElementById("modalFormula");
+  const modalQuestion = document.getElementById("modalQuestion");
+  const modalGivens = document.getElementById("modalGivens");
+  const toggleSolBtn = document.getElementById("toggleSolBtn");
+  const modalSolution = document.getElementById("modalSolution");
+  const modalSteps = document.getElementById("modalSteps");
+  const modalAnswer = document.getElementById("modalAnswer");
+  const modalTip = document.getElementById("modalTip");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const prevBtn = document.getElementById("prevFormulaBtn");
+  const nextBtn = document.getElementById("nextFormulaBtn");
+
+  let currentIdx = -1;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    const f = FORMULAS[idx];
+    if (!f) return;
+    currentIdx = idx;
+
+    const badges = [
+      `<span class="badge badge-demo">[自编演示题]</span>`,
+      `<span class="badge badge-scene">${f.scene}</span>`
+    ];
+    if (f.supplemented) {
+      badges.unshift(`<span class="badge badge-sup">[补全]</span>`);
+    }
+    modalBadges.innerHTML = badges.join("");
+    modalTitle.textContent = f.name;
+    modalFormula.innerHTML = f.modal_formula_html || f.table_formula_html;
+    modalQuestion.innerHTML = f.question;
+    modalGivens.innerHTML = f.givens.map(g => `<span class="given-chip">${g}</span>`).join("");
+
+    modalSolution.classList.remove("show");
+    toggleSolBtn.textContent = "显示分步解析";
+
+    modalSteps.innerHTML = f.steps_html;
+    modalAnswer.innerHTML = "最终答案：" + f.answer;
+    modalTip.innerHTML = "直觉提示：" + f.tip;
+
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= FORMULAS.length - 1;
+  }
+
+  function openModalById(fid, triggerEl) {
+    const idx = FORMULAS.findIndex(item => item.id === fid);
+    if (idx === -1) return;
+    lastTrigger = triggerEl || null;
+    renderModal(idx);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", () => openModalById(row.dataset.fid, row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModalById(row.dataset.fid, row);
+      }
+    });
+  });
+
+  toggleSolBtn.addEventListener("click", () => {
+    const opened = modalSolution.classList.toggle("show");
+    toggleSolBtn.textContent = opened ? "收起分步解析" : "显示分步解析";
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIdx > 0) renderModal(currentIdx - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft" && currentIdx > 0) renderModal(currentIdx - 1);
+    if (e.key === "ArrowRight" && currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  const allDetails = () => document.querySelectorAll("details.ans-box");
+  const expandBtn = document.getElementById("expandAllBtn");
+  const collapseBtn = document.getElementById("collapseAllBtn");
+  if (expandBtn) expandBtn.addEventListener("click", () => allDetails().forEach(d => d.open = true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => allDetails().forEach(d => d.open = false));
+
+  // Mask Formula Recall Toggle
+  const formulasSec = document.getElementById("formulas");
+  const maskToggleBtn = document.getElementById("maskToggleBtn");
+  if (formulasSec && maskToggleBtn) {
+    const maskCells = () => formulasSec.querySelectorAll(".formula-row td.col-formula, .formula-row td.col-alt");
+    maskToggleBtn.addEventListener("click", () => {
+      const on = formulasSec.classList.toggle("mask-on");
+      maskToggleBtn.classList.toggle("active", on);
+      maskToggleBtn.setAttribute("aria-pressed", String(on));
+      maskToggleBtn.textContent = on ? "退出遮盖自测" : "遮盖公式自测";
+      maskCells().forEach(td => td.classList.remove("revealed"));
+    });
+    maskCells().forEach(td => {
+      td.addEventListener("click", e => {
+        if (!formulasSec.classList.contains("mask-on")) return;
+        e.stopPropagation();
+        td.classList.toggle("revealed");
+      });
+    });
+  }
+
+  // EOQ Cost Cross Curve + Discount Cost Sandbox
+  const eqD = document.getElementById("eqD");
+  const eqK = document.getElementById("eqK");
+  const eqKc = document.getElementById("eqKc");
+  const eqDVal = document.getElementById("eqDVal");
+  const eqKVal = document.getElementById("eqKVal");
+  const eqKcVal = document.getElementById("eqKcVal");
+  const resEOQ = document.getElementById("resEOQ");
+  const resOrders = document.getElementById("resOrders");
+  const resTC = document.getElementById("resTC");
+  const eoqAutoScale = document.getElementById("eoqAutoScale");
+  const eoqResetBtn = document.getElementById("eoqResetBtn");
+  const eoqGrid = document.getElementById("eoqGrid");
+  const eoqBaseTotal = document.getElementById("eoqBaseTotal");
+  const eoqPathOrder = document.getElementById("eoqPathOrder");
+  const eoqPathHold = document.getElementById("eoqPathHold");
+  const eoqPathTotal = document.getElementById("eoqPathTotal");
+  const eoqDropLine = document.getElementById("eoqDropLine");
+  const eoqCrossDot = document.getElementById("eoqCrossDot");
+  const eoqMinDot = document.getElementById("eoqMinDot");
+  const eoqXLabel = document.getElementById("eoqXLabel");
+  const eoqMinLabel = document.getElementById("eoqMinLabel");
+  const eoqClipNotice = document.getElementById("eoqClipNotice");
+
+  const EOQ_DEFAULTS = { D: 1200, K: 400, Kc: 6 };
+  const EOQ_FIXED = { qMax: 1200, yMax: 8000 };
+  const EOQ_PLOT = { x0: 65, x1: 655, y0: 22, y1: 195 };
+
+  function buildEoqPath(fn, qMin, qMax, maxCost, steps) {
+    const { x0, x1, y0, y1 } = EOQ_PLOT;
+    const px = q => x0 + ((q - qMin) / (qMax - qMin)) * (x1 - x0);
+    const py = c => y1 - (Math.min(c, maxCost * 4) / maxCost) * (y1 - y0);
+    const cmds = [];
+    const qStart = Math.max(qMin, (qMax - qMin) * 0.006);
+    for (let s = 0; s <= steps; s++) {
+      const q = qStart + (s / steps) * (qMax - qStart);
+      const x = px(q).toFixed(1);
+      const y = py(fn(q)).toFixed(1);
+      cmds.push((s === 0 ? "M" : "L") + x + "," + y);
+    }
+    return cmds.join(" ");
+  }
+
+  function renderEoqGrid(qMin, qMax, yMax) {
+    const { x0, x1, y0, y1 } = EOQ_PLOT;
+    const px = q => x0 + ((q - qMin) / (qMax - qMin)) * (x1 - x0);
+    const py = c => y1 - (c / yMax) * (y1 - y0);
+    const parts = [];
+    const xTicks = 4;
+    for (let i = 1; i <= xTicks; i++) {
+      const qv = qMin + (i / xTicks) * (qMax - qMin);
+      const gx = px(qv).toFixed(1);
+      parts.push(`<line x1="${gx}" y1="${y0}" x2="${gx}" y2="${y1}" stroke="#efeae2" stroke-width="1"/>`);
+      parts.push(`<text x="${gx}" y="229" font-size="10" fill="#8b877f" text-anchor="middle">${Math.round(qv)}</text>`);
+    }
+    const yTicks = 4;
+    for (let i = 0; i <= yTicks; i++) {
+      const cv = (i / yTicks) * yMax;
+      const gy = py(cv).toFixed(1);
+      if (i > 0) {
+        parts.push(`<line x1="${x0}" y1="${gy}" x2="${x1}" y2="${gy}" stroke="#efeae2" stroke-width="1"/>`);
+      }
+      parts.push(`<text x="58" y="${(Number(gy) + 3.5).toFixed(1)}" font-size="10" fill="#8b877f" text-anchor="end">${Math.round(cv)}</text>`);
+    }
+    parts.push(`<text x="${x0}" y="229" font-size="10" fill="#8b877f" text-anchor="middle">${Math.round(qMin)}</text>`);
+    eoqGrid.innerHTML = parts.join("");
+  }
+
+  function updateEOQ() {
+    const D = Number(eqD.value);
+    const K = Number(eqK.value);
+    const Kc = Number(eqKc.value);
+    const eoq = Math.sqrt((2 * D * K) / Kc);
+    const orders = D / eoq;
+    const tcMin = orders * K + (eoq / 2) * Kc;
+
+    eqDVal.textContent = D.toLocaleString("zh-CN") + " 件";
+    eqKVal.textContent = K.toLocaleString("zh-CN") + " 元";
+    eqKcVal.textContent = Kc + " 元";
+    resEOQ.textContent = eoq.toFixed(1) + " 件";
+    resOrders.textContent = orders.toFixed(2) + " 次";
+    resTC.textContent = tcMin.toLocaleString("zh-CN", { maximumFractionDigits: 0 }) + " 元";
+
+    const autoScale = Boolean(eoqAutoScale && eoqAutoScale.checked);
+    const qMin = autoScale ? Math.max(0, Math.floor((eoq * 0.2) / 10) * 10) : 0;
+    const qMax = autoScale ? Math.ceil((eoq * 2.4) / 100) * 100 : EOQ_FIXED.qMax;
+    const yMax = autoScale ? Math.ceil((tcMin * 2.4) / 500) * 500 : EOQ_FIXED.yMax;
+
+    const { x0, x1, y0, y1 } = EOQ_PLOT;
+    const px = q => x0 + ((q - qMin) / (qMax - qMin)) * (x1 - x0);
+    const py = c => y1 - (c / yMax) * (y1 - y0);
+
+    renderEoqGrid(qMin, qMax, yMax);
+
+    const steps = 160;
+    eoqBaseTotal.setAttribute("d", buildEoqPath(
+      q => (EOQ_DEFAULTS.D / q) * EOQ_DEFAULTS.K + (q / 2) * EOQ_DEFAULTS.Kc,
+      qMin, qMax, yMax, steps
+    ));
+    eoqPathOrder.setAttribute("d", buildEoqPath(q => (D / q) * K, qMin, qMax, yMax, steps));
+    eoqPathHold.setAttribute("d", buildEoqPath(q => (q / 2) * Kc, qMin, qMax, yMax, steps));
+    eoqPathTotal.setAttribute("d", buildEoqPath(q => (D / q) * K + (q / 2) * Kc, qMin, qMax, yMax, steps));
+
+    const exNum = px(eoq);
+    const eyMinNum = py(tcMin);
+    const eyCrossNum = py(tcMin / 2);
+    const outOfRange = eoq < qMin || eoq > qMax || tcMin > yMax;
+
+    eoqDropLine.setAttribute("x1", exNum.toFixed(1));
+    eoqDropLine.setAttribute("x2", exNum.toFixed(1));
+    eoqDropLine.setAttribute("y1", eyMinNum.toFixed(1));
+    eoqDropLine.setAttribute("y2", String(y1));
+    eoqDropLine.setAttribute("opacity", outOfRange ? "0" : "1");
+
+    eoqMinDot.setAttribute("cx", exNum.toFixed(1));
+    eoqMinDot.setAttribute("cy", eyMinNum.toFixed(1));
+    eoqMinDot.setAttribute("opacity", outOfRange ? "0" : "1");
+
+    eoqCrossDot.setAttribute("cx", exNum.toFixed(1));
+    eoqCrossDot.setAttribute("cy", eyCrossNum.toFixed(1));
+    eoqCrossDot.setAttribute("opacity", (eoq < qMin || eoq > qMax || tcMin / 2 > yMax) ? "0" : "1");
+
+    if (outOfRange) {
+      eoqXLabel.setAttribute("opacity", "0");
+      eoqMinLabel.setAttribute("opacity", "0");
+      eoqClipNotice.setAttribute("opacity", "1");
+      eoqClipNotice.textContent = `最低点 (EOQ*=${eoq.toFixed(0)}, TC*=${tcMin.toFixed(0)}) 超出固定坐标，可勾选“自适应缩放”查看`;
+    } else {
+      const xLabelPos = Math.max(x0 + 34, Math.min(x1 - 34, exNum));
+      eoqXLabel.setAttribute("x", xLabelPos.toFixed(1));
+      eoqXLabel.setAttribute("opacity", "1");
+      eoqXLabel.textContent = `EOQ*=${eoq.toFixed(0)}`;
+
+      const nearRight = exNum > 420;
+      const nearLegend = exNum > 405 && eyMinNum < 112;
+      eoqMinLabel.setAttribute("x", (nearRight ? exNum - 10 : exNum + 10).toFixed(1));
+      eoqMinLabel.setAttribute("text-anchor", nearRight ? "end" : "start");
+      eoqMinLabel.setAttribute("y", (nearLegend ? eyMinNum + 17 : Math.max(y0 + 14, eyMinNum - 10)).toFixed(1));
+      eoqMinLabel.setAttribute("opacity", "1");
+      eoqMinLabel.textContent = `最低 TC*=${tcMin.toFixed(0)}`;
+      eoqClipNotice.setAttribute("opacity", "0");
+    }
+  }
+  [eqD, eqK, eqKc].forEach(el => el.addEventListener("input", updateEOQ));
+  if (eoqAutoScale) eoqAutoScale.addEventListener("change", updateEOQ);
+  if (eoqResetBtn) {
+    eoqResetBtn.addEventListener("click", () => {
+      eqD.value = String(EOQ_DEFAULTS.D);
+      eqK.value = String(EOQ_DEFAULTS.K);
+      eqKc.value = String(EOQ_DEFAULTS.Kc);
+      if (eoqAutoScale) eoqAutoScale.checked = false;
+      updateEOQ();
+    });
+  }
+  updateEOQ();
+
+  // Cash Discount Cost Quick Calc
+  const dcRate = document.getElementById("dcRate");
+  const dcN = document.getElementById("dcN");
+  const dcBigN = document.getElementById("dcBigN");
+  const dcResult = document.getElementById("dcResult");
+  function updateDC() {
+    const d = Number(dcRate.value) / 100;
+    const n = Number(dcN.value);
+    const N = Number(dcBigN.value);
+    if (d <= 0 || d >= 1 || N <= n) {
+      dcResult.textContent = "请输入有效参数（信用期 N > 折扣期 n）";
+      return;
+    }
+    const cost = (d / (1 - d)) * (360 / (N - n)) * 100;
+    dcResult.textContent = "放弃成本 = " + cost.toFixed(2) + "%";
+  }
+  [dcRate, dcN, dcBigN].forEach(el => el.addEventListener("input", updateDC));
+  updateDC();
+
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 6;
+  const QB_STORAGE_KEY = "cfnote_qb_ch6";
+  const QB_REV_TAGS = 3;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "如果某企业的信用条件是“2/10,n/30”，则放弃该现金折扣的资本成本率为（ ）。", "options": {"A": "36%", "B": "18%", "C": "35.29%", "D": "36.73%"}, "answer": "D", "analysis": "放弃折扣成本率=[2%÷(1−2%)]×[360÷(30−10)]≈2.04%×18≈36.73%。", "is_revised": false}, {"id": 2, "type": "单选", "stem": "下列关于银行短期借款的说法中，错误的是（ ）。", "options": {"A": "银行资金充足，实力雄厚，能随时为企业提供比较多的短期贷款", "B": "银行短期借款的限制条件比较多，会构成对企业的限制", "C": "银行短期借款的弹性较差", "D": "银行短期借款的资本成本比较高"}, "answer": "C", "analysis": "银行短期借款弹性好、随借随还，C说“弹性较差”错误。", "is_revised": false}, {"id": 3, "type": "单选", "stem": "下列关于信用期限的描述中，正确的是（ ）。", "options": {"A": "缩短信用期限，有利于销售收入的扩大", "B": "信用期限越短，企业坏账风险越大", "C": "信用期限越长，表明客户享受的信用条件越优越", "D": "信用期限越短，应收账款的机会成本越高"}, "answer": "C", "analysis": "信用期限越长，客户享受的信用条件越优越；但过长会增加坏账和机会成本。", "is_revised": false}, {"id": 4, "type": "单选", "stem": "企业如果采用较积极的收账政策，可能会（ ）应收账款投资，（ ）坏账损失，（ ）收账成本。", "options": {"A": "增加，增加，减少", "B": "减少，减少，增加", "C": "增加，减少，减少", "D": "减少，增加，增加"}, "answer": "B", "analysis": "积极收账政策会减少应收账款投资和坏账损失，但收账费用增加。", "is_revised": false}, {"id": 5, "type": "单选", "stem": "下列关于应付费用的说法中，错误的是（ ）。", "options": {"A": "应付费用是指企业生产经营过程中发生的应付而未付的费用", "B": "应付费用可称为定额负债", "C": "应付费用的资本成本通常为零", "D": "应付费用可以被企业自由利用"}, "answer": "D", "analysis": "应付费用可视为定额负债、通常无资本成本，但其数额受法规和惯例限制，不能由企业自由利用。", "is_revised": false}, {"id": 6, "type": "单选", "stem": "（ ）反映了客户的经济实力与财务状况的优劣，是客户偿付债务的最终保证。", "options": {"A": "信用品质", "B": "偿付能力", "C": "资本", "D": "抵押品"}, "answer": "C", "analysis": "资本反映客户的经济实力与财务状况，是客户偿付债务的最终保证。", "is_revised": false}, {"id": 7, "type": "单选", "stem": "在资产总额和筹资组合都保持不变的情况下，如果固定资产增加，则短期资产减少，而企业的风险和盈利（）", "options": {"A": "不变", "B": "增加", "C": "一个增加，另一个减少", "D": "不确定"}, "answer": "B", "analysis": "固定资产增加、短期资产减少，流动性下降使风险增加，同时收益能力提高使盈利增加。", "is_revised": false}, {"id": 8, "type": "单选", "stem": "某企业全年需要甲材料240吨，每次进货成本40元，每吨材料年储存成本12元，则每年最佳进货次数为（）次。", "options": {"A": "3", "B": "4", "C": "6", "D": "9"}, "answer": "C", "analysis": "EOQ=√(2×240×40÷12)=40吨，最佳进货次数=240÷40=6次。", "is_revised": false}, {"id": 9, "type": "单选", "stem": "某公司每天正常耗用甲零件10件，订货提前期为10天，预计最大日耗用量为20件，预计最长收货时间为20天，则该公司的保险储备和再订货点分别为（ ）件。", "options": {"A": "150;250", "B": "100;400", "C": "200;250", "D": "250;150"}, "answer": "A", "analysis": "保险储备=(20×20−10×10)÷2=150件；再订货点=10×10+150=250件。", "is_revised": false}, {"id": 10, "type": "单选", "stem": "根据营运资金管理理论，下列各项中，不属于企业应收账款成本内容的是（）。", "options": {"A": "机会成本", "B": "管理成本", "C": "短缺成本", "D": "坏账成本"}, "answer": "C", "analysis": "应收账款成本包括机会成本、管理成本和坏账成本；短缺成本属于现金持有成本。", "is_revised": false}, {"id": 11, "type": "单选", "stem": "下列关于短期融资券的说法中，错误的是（ ）。", "options": {"A": "短期融资券筹资数额比较大，适合需要巨额资金的企业", "B": "短期融资券筹资的成本比较低", "C": "发行短期融资券的条件比较严格", "D": "短期融资券筹资的弹性比较大，但一般不能提前偿还"}, "answer": "D", "analysis": "短期融资券筹资弹性较小、一般不能提前偿还，D说“弹性比较大”错误。", "is_revised": false}, {"id": 12, "type": "单选", "stem": "下列关于信用借款的说法中，正确的是（ ）", "options": {"A": "信用借款是指信用额度借款", "B": "信用借款一般都是由贷款人给予借款人一定的信用额度或双方签订循环贷款协议", "C": "信用额度的期限，一般半年签订一次", "D": "信用额度具有法律的约束力，构成法律责任"}, "answer": "B", "analysis": "信用借款一般由贷款人给予借款人一定信用额度或双方签订循环贷款协议；单纯说“信用借款就是信用额度借款”不全面。", "is_revised": false}, {"id": 13, "type": "单选", "stem": "下列各项中，与企业为应付紧急情况而需要保持的现金余额无关的是( )", "options": {"A": "企业愿意承担风险的程度", "B": "企业临时举债能力的强弱", "C": "企业销售水平", "D": "企业对现金流量预测的可靠程度"}, "answer": "C", "analysis": "预防动机现金余额与企业愿意承担风险程度、临时举债能力和现金流预测可靠性有关，与销售水平无关。", "is_revised": false}, {"id": 14, "type": "单选", "stem": "一般来说，如果公司对营运资本的使用能够达到游刃有余的程度，则最有利的短期筹资政策是（ ）。", "options": {"A": "配合型", "B": "激进型", "C": "稳健型", "D": "自发型"}, "answer": "B", "analysis": "营运资本使用游刃有余时，采用激进型短期筹资政策可用低成本短期负债提高收益。", "is_revised": false}, {"id": 15, "type": "单选", "stem": "信用条件“2/10,n/30”表示（ ）。", "options": {"A": "信用期限为10天，折扣期限为30天", "B": "如果在开票后10~30天内付款可享受2%的折扣", "C": "信用期限为30天，现金折扣为20%", "D": "如果在10天内付款，可享受2%的现金折扣"}, "answer": "D", "analysis": "“2/10,n/30”表示10天内付款可享2%折扣，信用期限30天。", "is_revised": false}, {"id": 16, "type": "单选", "stem": "经济批量是指（ ）。", "options": {"A": "采购成本最低的采购批量", "B": "订货成本最低的采购批量", "C": "储存成本最低的采购批量", "D": "储存成本和订货成本总和最低的采购批量"}, "answer": "D", "analysis": "经济批量是使储存成本和订货成本总和最低的采购批量。", "is_revised": false}, {"id": 17, "type": "单选", "stem": "企业如果采用较积极的收账政策，可能会()应收账款投资，()坏账损失，()收账成本。（）", "options": {"A": "增加，增加，减少", "B": "减少，减少，增加", "C": "增加，减少，减少", "D": "减少，增加，增加"}, "answer": "B", "analysis": "与第4题同一考点：积极收账政策使应收账款投资和坏账损失减少、收账成本增加。", "is_revised": false}, {"id": 18, "type": "单选", "stem": "在对存货采用ABC法进行控制时，应当重点控制的是（ ）。", "options": {"A": "数量较大的存货", "B": "占用资金较多的存货", "C": "品种多的存货", "D": "价格昂贵的存货"}, "answer": "B", "analysis": "ABC法按金额大小分类，A类存货占用资金最多，应重点控制。", "is_revised": false}, {"id": 19, "type": "单选", "stem": "下列各项中属于应收账款机会成本的是()", "options": {"A": "坏账损失", "B": "收账费用", "C": "对客户信用进行调查的费用", "D": "应收账款占用资金的应计利息"}, "answer": "D", "analysis": "机会成本是应收账款占用资金而丧失的应计利息（投资收益），坏账、收账、调查费用属其他成本。", "is_revised": false}, {"id": 20, "type": "单选", "stem": "下列等式中，符合稳健型短期筹资政策的是（ ）。", "options": {"A": "临时性短期资产=临时性短期负债", "B": "临时性短期资产+部分永久性短期资产=临时性短期负债", "C": "部分临时性短期资产=临时性短期负债", "D": "临时性短期资产+固定资产=临时性短期负债"}, "answer": "C", "analysis": "稳健型筹资政策下，短期负债只满足部分临时性短期资产，即部分临时性短期资产=临时性短期负债。", "is_revised": false}, {"id": 21, "type": "单选", "stem": "企业评价客户等级，决定给予或拒绝客户信用的依据是()", "options": {"A": "信用标准", "B": "收账政策", "C": "信用条件", "D": "信用政策"}, "answer": "A", "analysis": "信用标准是企业评价客户等级、决定给予或拒绝信用的依据。", "is_revised": false}, {"id": 22, "type": "单选", "stem": "现金余缺是（ ）指与最佳现金余额相比之后的差额。", "options": {"A": "预计现金收入", "B": "预计现金支出", "C": "计划期现金期末余额", "D": "计划期现金期初余额"}, "answer": "C", "analysis": "现金余缺=计划期现金期末余额−最佳现金余额。", "is_revised": false}, {"id": 23, "type": "单选", "stem": "关于票据贴现，下列说法中错误的是（ ）。", "options": {"A": "票据贴现是商业信用发展的产物", "B": "银行在贴现商业票据时，所付金额与票面金额的差额是银行预扣的贴现利息", "C": "采用票据贴现方式，企业既可以给购买单位提供临时资金融通，又可以在自身需要资金时及时得到资金", "D": "贴现息与票面金额之比，等于贴现率"}, "answer": "D", "analysis": "票据贴现差额是银行预扣的贴现利息；年贴现率=贴现息÷票面金额÷贴现期（或×360÷贴现天数），D漏了期限因素，错误。【修订】B原写“手续费”不准确，已改为“预扣的贴现利息”。", "is_revised": true}, {"id": 24, "type": "单选", "stem": "紧缩的短期资产持有政策要求企业在一定的销售水平上保持（ ）的短期资产，这种政策的特点是（ ）", "options": {"A": "较多;报酬高，风险大", "B": "较少;报酬高，风险大", "C": "较多;报酬低，风险小", "D": "较少;报酬低，风险小"}, "answer": "B", "analysis": "紧缩的短期资产持有政策保持较少短期资产，特点是报酬高、风险大。", "is_revised": false}, {"id": 25, "type": "单选", "stem": "借款数额、借款方式和还款期限应在借款合同的（ ）中规定。", "options": {"A": "保证条款", "B": "违约条款", "C": "其他附属条款", "D": "基本条款"}, "answer": "D", "analysis": "借款数额、方式和还款期限等属于借款合同的基本条款。", "is_revised": false}, {"id": 26, "type": "单选", "stem": "下列关于信用标准的说法中，不正确的是（ ）。", "options": {"A": "信用标准是企业同意向顾客提供商业信用而提出的基本要求", "B": "信用标准主要是规定企业只能对信誉很好、坏账损失率很低的顾客给予赊销", "C": "如果企业的信用标准较严，则会减少坏账损失，减少应收账款的机会成本", "D": "如果信用标准较宽，虽然会增加销售，但会相应增加坏账损失和应收账款的机会成本"}, "answer": "B", "analysis": "信用标准是客户获得商业信用应具备的最低条件，并非“只能对信誉很好、坏账率很低”的客户赊销，B过于绝对。", "is_revised": false}, {"id": 27, "type": "单选", "stem": "下列各项中，可用于计算营运资金的算式是()。", "options": {"A": "资产总额-负债总额", "B": "流动资产总额-负债总额", "C": "流动资产总额-流动负债总额", "D": "速冻资产总额-流动负债总额"}, "answer": "C", "analysis": "营运资本（净营运资本）=流动资产总额−流动负债总额。", "is_revised": false}, {"id": 28, "type": "单选", "stem": "下列各项中属于短期资产的特点的是()", "options": {"A": "周转速度慢、变现能力强、财务风险小", "B": "周转速度快、变现能力弱、财务风险小", "C": "周转速度快、变现能力强、财务风险小", "D": "周转速度快、变现能力强、财务风险大"}, "answer": "C", "analysis": "短期资产周转速度快、变现能力强、财务风险小，但收益性较低。", "is_revised": false}, {"id": 29, "type": "单选", "stem": "质押借款中的质押物一般是指借款人或第三人的( )或权利。", "options": {"A": "动产", "B": "不动产", "C": "权利", "D": "财产"}, "answer": "A", "analysis": "质押物一般是借款人或第三人的动产或权利；不动产一般作为抵押物。", "is_revised": false}, {"id": 30, "type": "单选", "stem": "现金折扣一般为发票金额的（ ）。", "options": {"A": "2%~6%", "B": "2%~4%", "C": "1%~5%", "D": "1%~7%"}, "answer": "A", "analysis": "现金折扣幅度通常为发票金额的2%~6%（常见如2/10、1/20等）。", "is_revised": false}, {"id": 31, "type": "单选", "stem": "在采用5C评估法进行信用评估时，最重要的因素是()。", "options": {"A": "品德", "B": "能力", "C": "资本", "D": "抵押品"}, "answer": "A", "analysis": "5C评估法中品德（Character）是最重要的因素，反映客户履行付款义务的意愿。", "is_revised": false}, {"id": 32, "type": "单选", "stem": "下列关于循环协议借款的说法中，错误的是（ ）", "options": {"A": "循环协议借款的持续时间可以超过一年", "B": "循环协议借款具有法律约束力", "C": "采用循环协议借款，一般不需要支付协议费", "D": "企业和银行之间要协定借款的最高限额"}, "answer": "C", "analysis": "循环协议借款需支付协议费，银行承担了放款义务，C说“不需要支付协议费”错误。", "is_revised": false}, {"id": 33, "type": "单选", "stem": "下列关于现金的说法中，不正确的是()。", "options": {"A": "现金是指可以立即用来购买物品、支付各项费用或用来偿还债务的交换媒介或支付手段", "B": "现金主要包括库存现金和银行活期及定期存款", "C": "现金是流动资产中流动性最强的资产，可直接支用，也可立即投入流通", "D": "拥有现金较多的企业具有较强的偿债能力和承担风险的能力"}, "answer": "B", "analysis": "现金包括库存现金、银行活期存款和其他货币资金，不包括银行定期存款。", "is_revised": false}, {"id": 34, "type": "单选", "stem": "抵押借款中的抵押物一般是指借款人或第三人的( )。", "options": {"A": "动产", "B": "不动产", "C": "权利", "D": "财产"}, "answer": "B", "analysis": "抵押借款的抵押物一般是不动产（也可包括部分动产），不转移财产占有。", "is_revised": false}, {"id": 35, "type": "单选", "stem": "下列关于商业信用的说法中，错误的是（ ）。", "options": {"A": "商业信用产生于银行信用之后", "B": "利用商业信用筹资，主要有赊购商品和预收货款等两种形式", "C": "企业利用商业信用筹资的限制条件较少", "D": "商业信用属于一种自然性筹资，不用作非常正式的安排"}, "answer": "A", "analysis": "商业信用产生于商品交易，早于银行信用，A说“产生于银行信用之后”错误。", "is_revised": false}, {"id": 36, "type": "单选", "stem": "经济批量是指()", "options": {"A": "采购成本最低的采购批量", "B": "订货成本最低的采购批量", "C": "储存成本最低的采购批量", "D": "储存成本和订货成本综合最低的采购批量"}, "answer": "D", "analysis": "经济批量使储存成本与订货成本之和（综合）最低，D表述最完整。", "is_revised": false}, {"id": 37, "type": "单选", "stem": "当公司采用宽松的短期资产持有政策时，采用（ ）短期筹资政策，可以在一定程度上平衡公司持有过多短期资产带来的低风险、低报酬。", "options": {"A": "配合型", "B": "激进型", "C": "稳健型", "D": "任意一种"}, "answer": "B", "analysis": "宽松的短期资产政策低风险低报酬，配合激进型短期筹资政策可在一定程度上平衡风险与报酬。", "is_revised": false}, {"id": 38, "type": "单选", "stem": "企业持有短期有价证券，主要是为了维持企业资产的流动性和（ ）", "options": {"A": "企业良好的信用地位", "B": "企业资产的收益性", "C": "正常情况下的现金需要", "D": "非正常情况下的现金需要"}, "answer": "B", "analysis": "企业持有短期有价证券既保持流动性，又能获得一定收益，即维持资产的收益性。", "is_revised": false}, {"id": 39, "type": "多选", "stem": "下列筹资方式中，机会成本为零的是（ ）", "options": {"A": "应付账款", "B": "预收账款", "C": "不带息应付票据", "D": "不带现金折扣的赊购"}, "answer": "ABCD", "analysis": "应付账款、预收账款、不带息应付票据、不带现金折扣的赊购在正常信用期内均不付出利息，机会成本为零（或无实际成本）。", "is_revised": false}, {"id": 40, "type": "多选", "stem": "下列会计科目，哪些属于流动资产？", "options": {"A": "货币资金", "B": "应收账款", "C": "预付账款", "D": "存货", "E": "交易性金融资产", "F": "衍生金融资产", "G": "一年内到期的非流动资产", "H": "开发支出", "I": "债权投资", "J": "合同资产", "K": "其他应收款"}, "answer": "ABCDEFGJK", "analysis": "货币资金、应收账款、预付账款、存货、交易性金融资产、衍生金融资产、一年内到期的非流动资产、合同资产、其他应收款属于流动资产；开发支出、债权投资属于非流动资产。【修订】原答案漏选D存货，已补入。", "is_revised": true}, {"id": 41, "type": "多选", "stem": "不适当地延长信用期限给企业带来的后果包括()。", "options": {"A": "应收账款机会成本增加", "B": "坏账损失减少", "C": "坏账损失增加", "D": "收账费用增加"}, "answer": "ACD", "analysis": "延长信用期限会刺激销售，但会增加应收账款机会成本、坏账损失和收账费用，不一定减少坏账。", "is_revised": false}, {"id": 42, "type": "多选", "stem": "风险与报酬都得到中和的短期筹资政策与短期资产政策的配合方式有( )。", "options": {"A": "紧缩的持有政策与稳健型筹资政策", "B": "宽松的持有政策与稳健型筹资政策", "C": "宽松的持有政策与激进型筹资政策", "D": "紧缩的持有政策与激进型筹资政策", "E": "紧缩的持有政策与配合型筹资政策"}, "answer": "AC", "analysis": "风险和报酬中和的配合：紧缩的短期资产政策配稳健型筹资政策（高风险高报酬+低风险低报酬）；宽松政策配激进型筹资政策。", "is_revised": false}, {"id": 43, "type": "多选", "stem": "下列关于收账费用与坏账损失关系的说法中，正确的有（ ）", "options": {"A": "收账费用支出越多，坏账损失越少，两者成反比例的线性关系", "B": "收账费用支出越多，坏账损失越少，但两者不一定存在线性关系", "C": "在一定范围内，坏账损失随着收账费用的增加而明显减少，但当收账费用增加到一定限度后，坏账损失的减少就不再明显了", "D": "在制定信用政策时，要权衡增加收账费用和减少应收账款机会成本和坏账损失之间的得失", "E": "为了减少坏账损失，可以不断增加收账费用"}, "answer": "BCD", "analysis": "收账费用与坏账损失非线性；一定范围内增加收账费用可明显减少坏账，超过限度效果减弱；决策要权衡得失，E错。", "is_revised": false}, {"id": 44, "type": "多选", "stem": "关于储存成本，下列说法中正确的有（ ）。", "options": {"A": "储存成本包括仓储费、搬运费、保险费、占用资金支付的利息费等", "B": "一定时期的储存成本总额，等于该期内平均存货量与单位储存成本之积", "C": "要降低储存成本，需要小批量采购", "D": "要降低储存成本，需要大批量采购", "E": "为了降低存货总成本，订货的数量越少越好"}, "answer": "ABC", "analysis": "储存成本包括仓储、搬运、保险、利息等，总额=平均存货量×单位储存成本；降低储存成本需小批量采购，E、D说法片面。", "is_revised": false}, {"id": 45, "type": "多选", "stem": "在现金管理的成本分析模型下，决策相关成本有()", "options": {"A": "机会成本", "B": "管理成本", "C": "转换成本", "D": "短缺成本"}, "answer": "ABD", "analysis": "成本分析模型下相关成本是机会成本、管理成本和短缺成本；转换成本属于存货模式。", "is_revised": false}, {"id": 46, "type": "多选", "stem": "利用短期融资券筹资的缺点有（ ）。", "options": {"A": "发行风险较大", "B": "发行成本较高", "C": "筹资数额不大", "D": "筹资弹性较小", "E": "发行条件比较严格"}, "answer": "ADE", "analysis": "短期融资券缺点是发行风险较大、发行条件严格、筹资弹性较小；其筹资数额大、成本较低、能提高信誉。", "is_revised": false}, {"id": 47, "type": "多选", "stem": "下列各项中，属于应收账款管理成本的有()。", "options": {"A": "资金因投资应收账款而丧失的其他收入", "B": "应收账款无法收回带来的损失", "C": "客户资信调查费用", "D": "应收账款收账费用"}, "answer": "CD", "analysis": "应收账款管理成本包括客户资信调查费用、收账费用、账簿记录费等；A是机会成本，B是坏账成本。", "is_revised": false}, {"id": 48, "type": "多选", "stem": "企业进行营运资本管理，应该遵循的原则有()。", "options": {"A": "认真分析生产经营状况，合理确定营运资本的需要数量", "B": "在保证生产经营需要的前提下，节约使用资金", "C": "企业应准确确认短期资产和短期负债的数量，以正确确认营运资本的数量", "D": "加速营运资本周转，提高资金的利用效率", "E": "合理安排短期资产与短期负债的比例关系，保证企业有足够的短期偿债能力"}, "answer": "ABCDE", "analysis": "营运资本管理原则：合理确定需要量、节约使用资金、准确确认短期资产负债数量、加速周转、合理安排比例关系。", "is_revised": false}, {"id": 49, "type": "多选", "stem": "企业运用存货模式确定最佳现金持有量所依据的假设包括（ ）", "options": {"A": "所需现金只能通过银行借款取得", "B": "预算期内现金需要总量可以预测", "C": "现金支出过程比较稳定", "D": "证券利率及交易成本可以知道"}, "answer": "BCD", "analysis": "存货模式假设现金需要总量可预测、现金支出稳定、证券利率和交易成本已知；现金通过出售有价证券获得而非只能银行借款。", "is_revised": false}, {"id": 50, "type": "多选", "stem": "应收账款的功能包括()。", "options": {"A": "促进销售", "B": "减少存货", "C": "增加现金", "D": "减少借款"}, "answer": "AB", "analysis": "应收账款功能是促进销售和减少存货。", "is_revised": false}, {"id": 51, "type": "多选", "stem": "存货包括的项目有（ ）", "options": {"A": "在产品", "B": "低值易耗品", "C": "机器设备", "D": "委托加工商品"}, "answer": "ABD", "analysis": "存货包括原材料、在产品、产成品、低值易耗品、委托加工物资等；机器设备属于固定资产。", "is_revised": false}, {"id": 52, "type": "多选", "stem": "短期融资券票面一般要载明的内容包括（ ）。", "options": {"A": "企业名称、地址", "B": "收款人名称、地址", "C": "融资券票面金额", "D": "票面利率", "E": "还本期限和方式"}, "answer": "ACDE", "analysis": "短期融资券票面载明企业名称地址、票面金额、票面利率、还本期限和方式等；不载明收款人名称地址。", "is_revised": false}, {"id": 53, "type": "多选", "stem": "下列各项中，属于企业为满足交易动机所持有现金的有()。", "options": {"A": "偿还到期债务", "B": "派发现金股利", "C": "在银行维持补偿性余额", "D": "缴纳税款"}, "answer": "ABD", "analysis": "交易动机现金用于偿还到期债务、派发现金股利、缴纳税款等日常支付；补偿性余额属于补偿动机。", "is_revised": false}, {"id": 54, "type": "多选", "stem": "关于订货成本，下列说法中正确的有（ ）。", "options": {"A": "订货成本是指为订购材料、商品而发生的成本", "B": "订货成本一般与订货数量无关，而与订货次数有关", "C": "订货成本与订货数量和订货次数均有关", "D": "要降低订货成本，需要大批量采购，以减少订货次数", "E": "要降低订货成本，需要小批量采购，以减少储存数量"}, "answer": "ABD", "analysis": "订货成本与订货次数有关、与订货数量无关；要降低订货成本应大批量采购减少订货次数，C、E错。", "is_revised": false}, {"id": 55, "type": "多选", "stem": "信用条件是指企业要求顾客支付赊销款项的条件，包括（ ）", "options": {"A": "信用期限", "B": "现金折扣", "C": "折扣期限", "D": "机会成本", "E": "坏账成本"}, "answer": "ABC", "analysis": "信用条件包括信用期限、现金折扣和折扣期限。", "is_revised": false}, {"id": 56, "type": "多选", "stem": "评估顾客信用的5C评估法中的“5C”包括()。", "options": {"A": "品质", "B": "能力", "C": "利润", "D": "资本"}, "answer": "ABD", "analysis": "5C评估法为品质、能力、资本、抵押、情况；C利润不属于5C。", "is_revised": false}, {"id": 57, "type": "多选", "stem": "企业在权衡确定短期资产的最优持有水平时，应综合考虑的因素有( )", "options": {"A": "风险与报酬", "B": "企业所处的行业", "C": "企业净利润", "D": "外部筹资环境", "E": "企业规模"}, "answer": "ABDE", "analysis": "确定短期资产最优持有水平要综合考虑风险与报酬、行业特点、外部筹资环境和企业规模等，净利润不是主要因素。", "is_revised": false}, {"id": 58, "type": "多选", "stem": "适时制的成功因素包括（ ）。", "options": {"A": "计划要求", "B": "与供应商的关系", "C": "准备成本", "D": "其他的成本因素", "E": "信息化"}, "answer": "ABCDE", "analysis": "适时制成功因素包括计划要求、与供应商关系、准备成本、其他成本因素和信息化。", "is_revised": false}, {"id": 59, "type": "多选", "stem": "短期金融资产的种类有（ ）", "options": {"A": "短期国库券", "B": "大额可转让定期存单", "C": "货币市场基金", "D": "商业票据", "E": "证券化资产"}, "answer": "ABCDE", "analysis": "短期金融资产包括短期国库券、大额可转让定期存单、货币市场基金、商业票据、证券化资产等。", "is_revised": false}, {"id": 60, "type": "多选", "stem": "确定再订货点，需要考虑的因素有( )。", "options": {"A": "平均每天的正常耗用量", "B": "预计每天的最大耗用量", "C": "提前时间", "D": "预计最长收货时间", "E": "保险储备"}, "answer": "ABCDE", "analysis": "再订货点=平均日耗量×提前期+保险储备，保险储备又由最大日耗量、最长收货时间等决定，五项都需考虑。", "is_revised": false}, {"id": 61, "type": "多选", "stem": "现金预算的编制方法有（ ）。", "options": {"A": "收支预算法", "B": "直接法", "C": "调整净收益法", "D": "间接法", "E": "成本分析法"}, "answer": "AC", "analysis": "现金预算编制方法主要有收支预算法和调整净收益法；直接法、间接法是现金流量表编制方法。", "is_revised": false}, {"id": 62, "type": "多选", "stem": "利用短期融资券筹集资金的优点有（ ）。", "options": {"A": "资本成本较低", "B": "发行风险较小", "C": "筹资数额较大", "D": "能提高企业信誉", "E": "筹资弹性较大"}, "answer": "ACD", "analysis": "短期融资券优点：资本成本较低、筹资数额较大、能提高企业信誉；其发行风险较大、弹性较小。", "is_revised": false}, {"id": 63, "type": "多选", "stem": "评估顾客信用的5C评估法中的“5C”包括（ ）", "options": {"A": "品德", "B": "能力", "C": "利润", "D": "资本", "E": "情况"}, "answer": "ABDE", "analysis": "5C评估法包括品德、能力、资本、抵押品和情况，C利润不是。", "is_revised": false}, {"id": 64, "type": "多选", "stem": "信用标准过高的可能结果包括()", "options": {"A": "丧失很多销售机会", "B": "降低违约风险", "C": "扩大市场占有率", "D": "减少坏账费用"}, "answer": "ABD", "analysis": "信用标准过高会失去销售机会，但能降低违约风险和坏账费用；不会扩大市场占有率。", "is_revised": false}, {"id": 65, "type": "多选", "stem": "应收账款的信用条件包括()。", "options": {"A": "信用期限", "B": "折扣期限", "C": "现金折扣", "D": "收账政策"}, "answer": "ABC", "analysis": "应收账款信用条件包括信用期限、折扣期限和现金折扣；收账政策不属于信用条件。", "is_revised": false}, {"id": 66, "type": "多选", "stem": "现金折扣是在顾客提前付款时给予的优惠，“2/10,n/30”的含义包括（ ）。", "options": {"A": "如果在发票开出10天内付款，可以享受2%的折扣", "B": "如果在发票开出10天内付款，可以享受20%的折扣", "C": "信用期限为30天，这笔货款必须在30天内付清", "D": "信用期限为10天，这笔货款必须在10天内付清", "E": "折扣期限为10天，这笔货款必须在10天内付清"}, "answer": "ACE", "analysis": "2/10,n/30表示折扣期限10天、10天内付款享2%折扣、信用期限30天。", "is_revised": false}, {"id": 67, "type": "多选", "stem": "提供比较优惠的信用条件，可增加销售量，但可能会付出一定的代价，包括（ ）。", "options": {"A": "应收账款机会成本", "B": "坏账成本", "C": "收账费用", "D": "现金折扣成本", "E": "账簿的记录费用"}, "answer": "ABCDE", "analysis": "优惠信用条件代价包括机会成本、坏账成本、收账费用、现金折扣成本和管理成本（账簿记录费用）。", "is_revised": false}, {"id": 68, "type": "多选", "stem": "与长期负债筹资相比，流动负债筹资的特点包括()", "options": {"A": "速度快", "B": "弹性大", "C": "成本低", "D": "风险小"}, "answer": "ABC", "analysis": "流动负债筹资速度快、弹性大、成本低，但风险较大，D错。", "is_revised": false}, {"id": 69, "type": "多选", "stem": "企业发生应收账款的主要原因是（ ）", "options": {"A": "市场竞争的需要", "B": "结算的需要", "C": "减少存货，加速资金周转的需要", "D": "满足客户的需要"}, "answer": "ABC", "analysis": "发生应收账款主要原因：商业竞争、销售与收款时间差（结算需要）、减少存货加速周转。", "is_revised": false}, {"id": 70, "type": "多选", "stem": "在承销发行方式下，短期融资券的主要发行步骤包括（ ）。", "options": {"A": "发行融资券的企业与经纪人协商融资券的有关事项，并签订委托发行协议", "B": "企业的财务部门按协议中的有关条件和承销方式发布公告并进行其他宣传活动", "C": "投资者购买融资券，资金存入企业的账户", "D": "经纪人将资金划转到发行融资券的企业的账户中", "E": "经纪人按协议中的规定处理未售完的融资券"}, "answer": "ADE", "analysis": "承销发行步骤：与经纪人协商签协议(A)、经纪人将资金划转企业账户(D)、经纪人处理未售完融资券(E)；B应由经纪人发布公告，C资金先存入经纪人账户再划转。", "is_revised": false}, {"id": 71, "type": "多选", "stem": "下列各项中属于商业信用筹资形式的有（ ）。", "options": {"A": "分期收款售货", "B": "赊购商品", "C": "委托代销商品", "D": "预收货款", "E": "预付货款"}, "answer": "ABD", "analysis": "商业信用形式主要有赊购商品、预收货款、分期收款售货等；委托代销、预付货款不属于企业商业信用筹资典型形式。", "is_revised": false}, {"id": 72, "type": "多选", "stem": "关于短期借款的归还，下列说法中正确的有（ ）。", "options": {"A": "借款企业应按借款合同的规定按时、足额支付借款本息", "B": "不能按期归还借款的，借款人应该在借款到期日向贷款人申请贷款展期", "C": "只要借款人申请贷款展期，银行一般都会同意", "D": "贷款银行在短期贷款到期一个星期之前，应当向借款企业发送还本付息通知单", "E": "申请保证借款、抵押借款、质押借款展期的，应当由保证人、抵押人、出质人出具同意的书面证明"}, "answer": "ADE", "analysis": "借款企业应按时还本付息(A)、贷款到期前一周银行发还本付息通知(D)、展期需担保人出具书面证明(E)；展期应在到期日前申请，银行也不一定同意，B、C错。", "is_revised": false}, {"id": 73, "type": "多选", "stem": "关于商业信用筹资的优缺点，下列说法中正确的有（ ）。", "options": {"A": "商业信用筹资使用方便", "B": "商业信用筹资限制少且具有弹性", "C": "商业信用筹资成本较高", "D": "商业信用可以占用资金的时间一般较长", "E": "如果没有现金折扣，或公司不放弃现金折扣，则利用商业信用筹资没有实际成本"}, "answer": "ABE", "analysis": "商业信用优点使用方便、限制少弹性好，无折扣或不放弃折扣时无实际成本；放弃折扣时成本很高，且占用时间一般较短，C、D错。", "is_revised": false}, {"id": 74, "type": "多选", "stem": "下列各项中属于担保借款的有（ ）。", "options": {"A": "保证借款", "B": "信用额度借款", "C": "抵押借款", "D": "循环协议借款", "E": "质押借款"}, "answer": "ACE", "analysis": "担保借款包括保证借款、抵押借款和质押借款；信用额度借款、循环协议借款属于信用借款。", "is_revised": false}, {"id": 75, "type": "多选", "stem": "下列关于商业信用的叙述中，正确的有（ ）。", "options": {"A": "商业信用有赊购商品和预收货款两种形式", "B": "商业信用与商品买卖同时进行，属自然性筹资", "C": "无论企业是否放弃现金折扣，商业信用的资本成本都较低", "D": "商业信用是企业之间的一种间接信用关系", "E": "信用条件“1/10,n/30”表明企业如在10天内付款，则可享受到10%的现金折扣"}, "answer": "AB", "analysis": "商业信用有赊购和预收两种形式，与商品买卖同时进行属自然性筹资；D应为直接信用关系，E中“1/10”表示10天内付款享1%折扣。", "is_revised": false}, {"id": 76, "type": "多选", "stem": "按发行方式，可将短期融资券分为（ ）。", "options": {"A": "国内融资券", "B": "经纪人代销融资券", "C": "国际融资券", "D": "金融企业融资券", "E": "直接销售融资券"}, "answer": "BE", "analysis": "按发行方式分为经纪人代销融资券和直接销售融资券；按发行区域分国内、国际融资券。", "is_revised": false}, {"id": 77, "type": "多选", "stem": "关于短期借款的优缺点，下列说法中正确的有（ ）。", "options": {"A": "银行短期借款具有较好的弹性，可以根据需要增加或减少借款", "B": "短期借款的资本成本较高", "C": "向银行借款的限制较少", "D": "与商业信用筹资相比，短期借款的资本成本较低", "E": "当企业需要资金时，随时都能得到银行的短期借款"}, "answer": "AB", "analysis": "短期借款优点是弹性好、可根据需要增减，缺点是资本成本较高、限制较多；C、D、E错误。", "is_revised": false}, {"id": 78, "type": "多选", "stem": "应收账款的管理成本主要包括（ ）", "options": {"A": "调查顾客信用情况的费用", "B": "收集各种信息的费用", "C": "账簿的记录费用", "D": "应收账款的坏账损失", "E": "收账费用"}, "answer": "ABCE", "analysis": "应收账款管理成本包括调查费用、信息费用、账簿记录费用和收账费用；坏账损失属于坏账成本。", "is_revised": false}, {"id": 79, "type": "多选", "stem": "在收支预算法下，现金预算的步骤有（ ）", "options": {"A": "编制预计利润表，求出预算期的净收益", "B": "计算预算期内现金收入", "C": "计算预算期内现金支出", "D": "计算现金不足或结余", "E": "现金融通"}, "answer": "BCDE", "analysis": "收支预算法步骤：计算现金收入、计算现金支出、计算现金余缺、现金融通；A属于调整净收益法。", "is_revised": false}, {"id": 80, "type": "多选", "stem": "下列关于营运资本的说法中正确的有()。", "options": {"A": "营运资本有广义和狭义之分", "B": "通常所说的营运资本多指广义营运资本", "C": "广义的营运资本是指在生产经营活动中的短期资产", "D": "狭义的营运资本是指短期资产减去短期负债后的余额", "E": "营运资本的管理既包括短期资产的管理，又包括短期负债的管理"}, "answer": "ACDE", "analysis": "营运资本有广义狭义之分，通常所说的是狭义（净）营运资本，B错；广义指短期资产，狭义=短期资产−短期负债，管理涵盖短期资产和短期负债。", "is_revised": false}, {"id": 81, "type": "多选", "stem": "经济订货批量()。", "options": {"A": "与存货的年度总需求量同向变动", "B": "与每次订货的变动成本反向变动", "C": "与单位存货的年储存成本反向变动", "D": "与存货的购置成本同向变动"}, "answer": "AC", "analysis": "EOQ=√(2×年需求量×每次订货成本÷单位储存成本)，与年需求量同向、与每次订货成本同向、与单位储存成本反向；B错在“反向”，D与购置成本无关。", "is_revised": false}, {"id": 82, "type": "判断", "stem": "商业信用是指商品交易中的延期付款或延期交货形式的借贷关系，是企业之间的一种直接信用关系。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "商业信用是企业之间在商品交易中延期付款或延期交货形成的直接信用关系。", "is_revised": false}, {"id": 83, "type": "判断", "stem": "直接销售的融资券是指发行人直接销售给最终投资者的融资券。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "直接销售融资券是发行人直接销售给最终投资者的融资券。", "is_revised": false}, {"id": 84, "type": "判断", "stem": "订货成本的高低取决于订货的数量。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "订货成本高低取决于订货次数，与订货数量无关。", "is_revised": false}, {"id": 85, "type": "判断", "stem": "在存货模型中，使现金持有成本和现金转换成本之和最小的现金余额即为最佳现金余额。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "存货模式下最佳现金余额是持有成本与转换成本之和最小时的余额。", "is_revised": false}, {"id": 86, "type": "判断", "stem": "再订货点的高低对经济订货批量不产生影响，对订货次数也没有影响。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "再订货点只是确定订货时点，不影响经济订货批量，也不影响年订货次数。", "is_revised": false}, {"id": 87, "type": "判断", "stem": "企业现金管理的目的首先是使现金获得最大的收益，其次是保证日常生产经营业务的现金需求。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "现金管理目的首先是保证日常生产经营的现金需求，其次是提高现金使用效率、获得最大收益。", "is_revised": false}, {"id": 88, "type": "判断", "stem": "应付费用所筹集的资金不用支付任何代价，是一项免费的短期资金来源，因此可以无限制地加以利用。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "应付费用虽通常无资本成本，但数额受法律、结算制度限制，不能无限制利用。", "is_revised": false}, {"id": 89, "type": "判断", "stem": "信用额度借款和循环协议借款的有效期一般为1年。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "信用额度借款有效期一般为1年，但循环协议借款持续时间可以超过1年。", "is_revised": false}, {"id": 90, "type": "判断", "stem": "循环协议借款是一种特殊的信用额度借款，企业和银行要写上确定贷款的最高限额，在最高限额内，企业可以借款、还款，再借款、再还款，不停地周转使用。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "循环协议借款是特殊的信用额度借款，在最高限额内可反复借款还款循环使用。", "is_revised": false}, {"id": 91, "type": "判断", "stem": "票据贴现是银行信用发展的产物，实为一种商业信用。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "票据贴现是商业信用发展的产物，实为一种银行信用。", "is_revised": false}, {"id": 92, "type": "判断", "stem": "当企业实际的现金余额与最佳的现金余额不一致时，可采用短期筹资策略或采用归还借款投资于有价证券等策略来达到理想状况。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "现金余额与最佳余额不一致时，可通过短期筹资、归还借款或投资有价证券调整。", "is_revised": false}, {"id": 93, "type": "判断", "stem": "商业信用筹资的优点是使用方便、成本低、限制少，缺点是时间短。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "商业信用使用方便、成本低（不放弃折扣时）、限制少，缺点是资金使用时间短。", "is_revised": false}, {"id": 94, "type": "判断", "stem": "在资产总额和筹资组合都保持不变的情况下，如果长期资产减少而短期资产增加，就会减少企业的风险，但也会减少企业的盈利。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "长期资产减少、短期资产增加会降低风险，同时降低盈利。", "is_revised": false}, {"id": 95, "type": "判断", "stem": "“浮存”是指企业账簿中的现金余额与银行记录中的现金余额之差。这个差异是由于企业支付、收款与银行转账业务之间存在时滞，在判断企业现金持有情况时可以不用考虑。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "浮存是账簿余额与银行记录余额之差，因收付时滞产生，企业现金管理必须考虑。", "is_revised": false}, {"id": 96, "type": "判断", "stem": "银行短期借款的优点是具有较好的弹性，缺点是资本成本较高，限制较多。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "银行短期借款弹性好，但资本成本较高、限制条件较多。", "is_revised": false}, {"id": 97, "type": "判断", "stem": "通过对营运资本的分析，可以了解公司短期资产的流动性、变现能力和短期偿债能力。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "通过营运资本分析可以了解企业短期资产的流动性、变现能力和短期偿债能力。", "is_revised": false}, {"id": 98, "type": "判断", "stem": "企业营运资金越多，则企业的风险越大，收益率越高。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "营运资金越多说明短期偿债能力越强、风险越小，但收益性可能越低。", "is_revised": false}, {"id": 99, "type": "判断", "stem": "赊购商品和预付货款是商业信用筹资的两种典型形式。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "商业信用筹资两种典型形式是赊购商品和预收货款，不是预付货款。", "is_revised": false}, {"id": 100, "type": "判断", "stem": "企业加速收款的任务不仅是尽量使顾客早付款，而且要尽快地使这些付款转化为可用现金。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "加速收款既要让顾客早付款，又要尽快使付款转化为可用现金。", "is_revised": false}, {"id": 101, "type": "判断", "stem": "宽松的短期资产持有政策要求企业在一定的销售水平上保持较多的短期资产，这种政策的特点是报酬高、风险大。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "宽松的短期资产持有政策保持较多短期资产，特点是报酬低、风险小。", "is_revised": false}, {"id": 102, "type": "判断", "stem": "贴现率是指贴现息与贴现金额的比率。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "贴现率通常指年贴现率，应为贴现息÷票面金额÷贴现期（或贴现息÷票面金额×360÷贴现天数）。若仅指贴现期间率，应注明“贴现期”。【修订】原答案“对”与第23题口径冲突，改为“错”。", "is_revised": true}, {"id": 103, "type": "判断", "stem": "在进行存货规划时，保险储备的存在会影响经济订货批量的计算，同时会影响再订货点的确定。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "保险储备影响再订货点，不影响经济订货批量的计算。", "is_revised": false}, {"id": 104, "type": "判断", "stem": "企业持有的现金总额就是各种动机所需的现金余额之和。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "各种动机所需现金可以相互调剂共用，持有现金总额并非简单相加。", "is_revised": false}, {"id": 105, "type": "判断", "stem": "企业通过信用调查和严格信用审批制度，可以解决账款遭到拖欠甚至拒付的问题。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "信用调查和严格审批能降低拖欠拒付风险，但不能完全解决。", "is_revised": false}, {"id": 106, "type": "判断", "stem": "拥有大量现金的企业具有较强的偿债能力和承担风险的能力，因此，企业单位应该尽量多地拥有现金。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "现金过多会降低收益，企业应保持最佳现金余额而非尽量多持有。", "is_revised": false}, {"id": 107, "type": "判断", "stem": "短期融资券筹资的优点之一是风险比较小。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "短期融资券的缺点之一就是发行风险较大。", "is_revised": false}, {"id": 108, "type": "判断", "stem": "存货管理的目标是在保证生产和销售需要的前提下，最大限度地降低存货成本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "存货管理目标是在保证生产经营需要的前提下尽量降低存货成本。", "is_revised": false}, {"id": 109, "type": "判断", "stem": "现金持有成本与现金余额成正比例变化，而现金转换成本与现金余额成反比例变化。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "持有成本随现金余额成正比增加，转换成本随余额成反比减少。", "is_revised": false}, {"id": 110, "type": "判断", "stem": "持有短期金融资产主要基于两个目的:以短期金融资产作为现金的替代品;以短期金融资产取得一定的收益。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "持有短期金融资产既是现金替代品，又能取得一定投资收益。", "is_revised": false}, {"id": 111, "type": "判断", "stem": "如果一个企业的短期资产比较多，短期负债比较少，说明短期偿债能力较弱。()", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "短期资产多、短期负债少，说明短期偿债能力强，题目说反了。", "is_revised": false}, {"id": 112, "type": "判断", "stem": "信用额度是指商业银行和企业之间商定的在未来一段时间内银行必须向企业提供的无担保贷款。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "信用额度是银行给予企业的授信额度，不构成银行必须提供贷款的法律义务。", "is_revised": false}, {"id": 113, "type": "判断", "stem": "企业控制应收账款的最好方法是拒绝向具有潜在风险的客户赊销商品，或将赊销的商品作为附属担保品进行有担保销售。()", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "控制应收账款风险可拒绝向高风险客户赊销或要求有担保销售。", "is_revised": false}, {"id": 114, "type": "判断", "stem": "营运资金具有流动性强的特点，但是流动性越强的资产其收益性就越差。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "营运资金流动性强，但流动性越强的资产收益性越差。", "is_revised": false}, {"id": 115, "type": "判断", "stem": "要制定最优的信用政策，应把信用标准、信用条件、收账政策结合起来，考虑其综合变化对销售额、应收账款机会成本、坏账成本和收账成本的影响。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "最优信用政策要综合权衡信用标准、信用条件和收账政策对销售、机会成本、坏账和收账成本的影响。", "is_revised": false}, {"id": 116, "type": "判断", "stem": "现金预算管理是现金管理的核心环节和方法。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "现金预算管理是现金管理的核心环节和基本方法。", "is_revised": false}, {"id": 117, "type": "判断", "stem": "营运资本有广义和狭义之分，狭义的营运资本又称净营运资本，指短期资产减去短期负债后的余额。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "狭义营运资本即净营运资本，等于短期资产减短期负债。", "is_revised": false}, {"id": 118, "type": "判断", "stem": "金融企业的融资券一般都采用间接发行的形式。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "金融企业融资券信用度高、发行量大，一般采用间接发行（承销）方式。", "is_revised": false}, {"id": 119, "type": "判断", "stem": "由于放弃现金折扣的机会成本很高，因此购买单位应该尽量争取获得此项折扣。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "放弃现金折扣的机会成本很高，购货单位应尽量在折扣期内付款争取折扣。", "is_revised": false}, {"id": 120, "type": "判断", "stem": "赊销是扩大销售的有力手段之一，企业应尽可能放宽信用条件，增加赊销量。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "赊销应适度，过度放宽信用条件会增加坏账和机会成本。", "is_revised": false}, {"id": 121, "type": "判断", "stem": "企业持有现金的动机包括交易动机、补偿动机、预防动机、投机动机。一笔现金余额只能服务于一个动机。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "同一笔现金可以同时服务于多个动机，不是一笔只服务一个动机。", "is_revised": false}, {"id": 122, "type": "判断", "stem": "短期融资券筹资数额比较大，而银行一般不会向企业发放巨额的流动资金借款，因此对于需要巨额资金的企业而言，短期融资券更适用。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "短期融资券适合需要巨额资金的企业，筹资数额大是其优点。", "is_revised": false}, {"id": 123, "type": "判断", "stem": "收账费用支出越多，坏账损失越少，两者是线性关系。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "收账费用与坏账损失并非线性关系，超过一定限度后效果递减。", "is_revised": false}, {"id": 124, "type": "判断", "stem": "应收账款保理，从风险角度看，有追索权的保理相对于无追索权的保理对供应商更有利，对保理商更不利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "有追索权保理风险由供应商承担，对供应商不利、对保理商有利，题目说反了。", "is_revised": false}, {"id": 125, "type": "判断", "stem": "应付账款是供应商给企业的一种商业信用，采用这种融资方式是没有成本的。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "若放弃现金折扣，应付账款就有很高的机会成本；只有不放弃折扣或不提供折扣时才无成本。", "is_revised": false}, {"id": 126, "type": "判断", "stem": "营运资金具有多样性、波动性、短期性、变动性和不易变现等特点。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "营运资金流动性强、易于变现，题目说“不易变现”错误。", "is_revised": false}, {"id": 127, "type": "判断", "stem": "应收账款管理的基本目标，就是尽量减少应收账款的数量，降低应收账款投资的成本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "应收账款管理目标是在收益与成本之间权衡，不是尽量少持有应收账款。", "is_revised": false}, {"id": 128, "type": "判断", "stem": "利用商业信用筹资的限制较多，而利用银行信用筹资的限制较少。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "利用商业信用筹资限制较少，银行信用限制较多，题目说反了。", "is_revised": false}, {"id": 129, "type": "判断", "stem": "质押借款是指按照《中华人民共和国担保法》规定的质押方式，以借款人活第三人的不动产或权利作为质押物而取得的借款。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "质押物应为动产或权利，不动产不能质押只能抵押，题目说法错误。", "is_revised": false}, {"id": 130, "type": "判断", "stem": "我国非金融企业短期融资券的发行必须由符合条件的金融机构承销，企业自身不具有销售融资券的资格。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "我国非金融企业短期融资券须由符合条件的金融机构承销，企业不能自行销售。", "is_revised": false}, {"id": 131, "type": "判断", "stem": "加速收款是企业提高现金使用效率的重要策略之一，因此，企业要努力把应收账款降低到最低水平。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "加速收款是加快现金回收，并非把应收账款压到最低，还要权衡信用政策。", "is_revised": false}, {"id": 132, "type": "简答", "stem": "说明存货规划需要考虑的主要问题。", "options": {}, "answer": "存货规划需考虑：确定存货需要量（订货批量、保险储备）；选择订货方式与进货时间；权衡订货成本与储存成本，确定经济订货批量；设置再订货点；考虑库存管理方法（ABC分类法、适时制等）。", "analysis": "围绕“订多少（EOQ）、何时订（再订货点）、留多少保险（保险储备）、怎么管（ABC/JIT）”作答。", "is_revised": false}, {"id": 133, "type": "简答", "stem": "应收账款的管理目标有哪些？应收账款政策包括哪些主要内容？", "options": {}, "answer": "管理目标：在保证生产经营需要的前提下，权衡应收账款收益与成本，使其净收益最大（或总成本最低）。应收账款政策（信用政策）包括：信用标准、信用条件和收账政策三部分。", "analysis": "目标一句话“收益成本权衡”，政策三项：信用标准、信用条件、收账政策。", "is_revised": false}, {"id": 134, "type": "简答", "stem": "什么是营运资本？它与现金周转之间的关系是怎样的？", "options": {}, "answer": "营运资本有广义和狭义之分：广义指短期资产（流动资产）；狭义指短期资产减短期负债后的净额（净营运资本）。与现金周转的关系：营业周期=存货周转期+应收账款周转期；现金周转期=营业周期−应付账款周转期，现金周转期越短，所需营运资本越少；营运资本管理核心是加速现金周转、缩短现金周转期。", "analysis": "记住现金周转期=存货周转期+应收账款周转期−应付账款周转期。", "is_revised": false}, {"id": 135, "type": "简答", "stem": "简述应收账款的功能和成本。", "options": {}, "answer": "功能：促进销售、减少存货。成本：①机会成本（应收账款占用资金的应计利息）；②管理成本（资信调查费、信息费、账簿记录费、收账费用）；③坏账成本（无法收回形成的损失）。", "analysis": "功能两项，成本三项，加总就是应收账款的总成本。", "is_revised": false}, {"id": 136, "type": "简答", "stem": "简述营运资本管理的原则。", "options": {}, "answer": "原则：①认真分析生产经营状况，合理确定营运资本需要量；②在保证生产经营需要的前提下节约使用资金；③准确确认短期资产和短期负债数量，正确确认营运资本数量；④加速营运资本周转，提高资金利用效率；⑤合理安排短期资产与短期负债比例，保证足够的短期偿债能力。", "analysis": "五条：定额、节约、准确、加速、比例。", "is_revised": false}, {"id": 137, "type": "简答", "stem": "简述现金日常管理控制的主要方法。", "options": {}, "answer": "现金日常管理控制方法：①力争现金流量同步（使现金流入与流出发生时间趋于一致）；②使用现金浮游量；③加速收款（邮递、银行集中收款、电子划转）；④推迟应付款的支付；⑤合理利用信用条件与短期投资。", "analysis": "五个办法：同步、浮游量、加速收款、推迟付款、合理利用。", "is_revised": false}, {"id": 138, "type": "简答", "stem": "企业为什么要持有现金？现金管理的内容包括哪些？", "options": {}, "answer": "持有现金的动机：交易动机、预防动机、补偿动机、投机动机。现金管理内容包括：编制现金预算（收支预算法/调整净收益法）；确定最佳现金余额（成本分析模型、存货模型、随机模型）；加强现金日常管理控制（加速收款、推迟付款、现金流量同步、使用浮游量）。", "analysis": "为什么持有=四个动机；管理内容=预算+最佳余额+日常控制。", "is_revised": false}, {"id": 139, "type": "简答", "stem": "简述现金管理的目标和内容。", "options": {}, "answer": "目标：在保证企业生产经营所需现金的同时，尽量提高现金使用效率、减少闲置现金，在流动性与盈利性之间取得平衡，使企业价值最大化。内容：现金预算、最佳现金余额确定、现金日常收支管理与控制（含短期有价证券投资）。", "analysis": "目标一句话“流动性与盈利性平衡”，内容三块：预算、最佳余额、日常控制。", "is_revised": false}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+
+  let state = {
+    answers: {},     // qid -> { chosen: "A" | "AD" | "self", correct: true|false }
+    flagged: {},     // qid -> true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {
+      // Ignore offline file:// localStorage restrictions gracefully
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz"; // "quiz" | "memo"
+  const multiDraft = {};  // qid -> Set of chosen option keys
+  const subjOpen = {};    // qid -> true
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtText(str) {
+    return escHtml(str).replace(/\r?\n/g, "<br>");
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") {
+      return chosen === getJudgeLetter(q);
+    }
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    const done = ansKeys.length;
+    let objDone = 0, objOk = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++;
+        if (rec.correct) objOk++;
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML =
+      `已做 <strong>${done} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) {
+        typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+      }
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterType = btn.dataset.type;
+        renderAll();
+      });
+    });
+    document.getElementById("qbRevBtn").addEventListener("click", () => {
+      onlyRevised = !onlyRevised;
+      renderAll();
+    });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => {
+      onlyFlagged = !onlyFlagged;
+      renderAll();
+    });
+
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) {
+      badges += `<span class="badge badge-rev">【修订】</span>`;
+    }
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded
+        ? new Set(String(rec.chosen || "").toUpperCase().split(""))
+        : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) {
+          if (correctLetters.has(k)) cls += " correct";
+        } else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) {
+          cls += " selected";
+        }
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span>` +
+          `</div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button>` +
+          `</div>`;
+      }
+    } else {
+      // Subjective: 简答 / 计算
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) {
+        bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      }
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button>` +
+        `</div>`;
+    }
+
+    // Feedback / Analysis
+    let fbCls = "qb-feedback";
+    if (showAns) fbCls += " show";
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const fbHtml = `<div class="${fbCls}">` +
+      `<div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div>` +
+      `<div>${fmtText(q.analysis || "暂无解析")}</div>` +
+      `</div>`;
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head">` +
+      `<div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button>` +
+      `</div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      bodyHtml + fbHtml + `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    // Bind option clicks
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    // Bind multi submit
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) {
+          alert("请先至少勾选一个选项再提交核对。");
+          return;
+        }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind redo
+    listEl.querySelectorAll("[data-redo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.redo);
+        delete state.answers[qid];
+        delete multiDraft[qid];
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind subjective toggle
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.toggleSubj);
+        subjOpen[qid] = !subjOpen[qid];
+        renderAll();
+      });
+    });
+
+    // Bind self-rating (已掌握 / 待二刷)
+    listEl.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.rate);
+        const ok = btn.dataset.val === "ok";
+        state.answers[qid] = { chosen: "self", correct: ok };
+        if (ok) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind manual flag button
+    listEl.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.flag);
+        if (state.flagged[qid]) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+  }
+
+  // Mode toggle
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+
+  // Reset progress with confirmation
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Dual tab switch
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  // Init
+  loadState();
+  updateStats();
+  renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+</body>
+</html>

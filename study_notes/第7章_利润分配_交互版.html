@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7章 利润分配 · 交互版复习笔记</title>
+<style>
+/* ============================================================================
+ * C.F. Note — Warm Paper Editorial Theme (Reusable Skin for Chapters 1–7)
+ * Refined v3:
+ *   - Claude DESIGN.md warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & compound/annuity slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Compound / Annuity Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover {
+  color: var(--ink, #141413);
+}
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links {
+  display: none;
+}
+body.mode-qb #tabPanelNotes {
+  display: none;
+}
+#tabPanelQB {
+  display: none;
+}
+body.mode-qb #tabPanelQB {
+  display: block;
+}
+
+/* QB Main Container (aligned to 820px reading column) */
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle {
+  font-size: 13.5px;
+  color: var(--muted, #6c6a64);
+}
+
+/* Filter & Control Bar */
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-chip.active {
+  background: var(--ink, #141413);
+  border-color: var(--ink, #141413);
+  color: var(--canvas, #faf9f5);
+}
+.qb-chip.chip-accent.active {
+  background: var(--primary, #cc785c);
+  border-color: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-chip.chip-rev.active {
+  background: var(--accent-success, #467353);
+  border-color: var(--accent-success, #467353);
+  color: #ffffff;
+}
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active {
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-stats-line {
+  font-size: 13px;
+  color: var(--body, #3d3d3a);
+  font-variant-numeric: tabular-nums;
+}
+.qb-stats-line strong {
+  color: var(--ink, #141413);
+  font-weight: 600;
+}
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover {
+  border-color: var(--accent-error, #9c4242);
+  color: var(--accent-error, #9c4242);
+}
+
+/* Question Cards */
+.qb-card {
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+  padding: 22px 0 24px;
+}
+.qb-card:last-child {
+  border-bottom: none;
+}
+.qb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.qb-qid {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem {
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong, #252523);
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+/* Dynamic Options List */
+.qb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.06));
+}
+.qb-opt-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #6c6a64);
+  min-width: 18px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.qb-opt.selected {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.08));
+  color: var(--ink, #141413);
+}
+.qb-opt.selected .qb-opt-key {
+  color: var(--primary-active, #a9583e);
+}
+.qb-opt.correct {
+  border-color: #467353;
+  background: #f2f7f3;
+  color: #1f3d28;
+}
+.qb-opt.correct .qb-opt-key {
+  color: #467353;
+}
+.qb-opt.wrong {
+  border-color: #9c4242;
+  background: #fbf3f3;
+  color: #5e2222;
+}
+.qb-opt.wrong .qb-opt-key {
+  color: #9c4242;
+}
+.qb-opt:disabled {
+  cursor: default;
+}
+
+/* Multi & Subjective Actions */
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover {
+  background: var(--primary-active, #a9583e);
+  border-color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub.active-ok {
+  background: #f2f7f3;
+  border-color: #467353;
+  color: #2c5238;
+}
+.qb-btn-sub.active-bad {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+
+/* Feedback & Analysis Panel */
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show {
+  display: block;
+}
+.qb-feedback.ok {
+  border-left-color: #467353;
+}
+.qb-feedback.bad {
+  border-left-color: #9c4242;
+}
+.qb-ans-line {
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 5px;
+}
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+}
+/* === QB-INJECT-STYLE-END === */
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.cf-sig-colophon {
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.85;
+}
+@media print {
+  footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-colophon {
+    display: inline !important;
+    opacity: 1 !important;
+    color: #666666 !important;
+  }
+}
+</style>
+<meta name="author" content="Beria">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">C.F. Note · <span>第 7 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(71)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">鸟瞰</a>
+      <a href="#stats">考情</a>
+      <a href="#concepts">概念与模拟</a>
+      <a href="#flowchart">顺序与日期</a>
+      <a href="#formulas">公式规则</a>
+      <a href="#pitfalls">避坑</a>
+      <a href="#practice">真题</a>
+      <a href="#appendix">附录</a>
+    </nav>
+  </div>
+</header>
+
+<div id="tabPanelNotes">
+<main class="container">
+
+  <section class="hero">
+    <h1>第 7 章　利润分配</h1>
+    <div class="hero-meta">财务管理 · 第 7 章 · 71 题统计 / 14 条公式与规则可点击练题 / 4 处【修订】（3 题）</div>
+    <p>本页以修订版题库 <strong>财务管理第七章题库（修订版）</strong> 为主要依据，结合课件《7 利润分配》整理利润分配法定顺序、五大股利政策、四大关键日期与股份变动对比；内置固定坐标轴的「股票股利 vs 股票分割」权益结构堆叠柱模拟器，并完整收录 Q5、Q35、Q70 三道【修订】题（共 4 处标记）。</p>
+  </section>
+
+
+  <section class="section-card section-wide" id="mindmap">
+    <h2><span class="sec-num">00</span>章节鸟瞰（知识框架）</h2>
+    <div class="mindmap-grid">
+      <div class="mm-root">第 7 章 利润分配 — 71 题 · 4 处【修订】（3 题） · 14 条公式与规则可点击练题</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>分配程序与股利理论</span><span class="mm-count">29 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">1. 利润分配程序与公积金规则（15 题）</div>
+          <ul class="mm-list">
+            <li>补亏（5 年税前）→ 法定公积 10%（50% 停提）→ 任意公积 → 分配</li>
+            <li>转增股本后留存法定公积 ≥ 转增前注册资本 25%（Q41）</li>
+            <li>基数是补亏后税后净利，任意公积非强制（Q33、Q60）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">2. 股利理论与效应（14 题）</div>
+          <ul class="mm-list">
+            <li>MM 无关论（完全市场 5 条件，Q23、Q62）</li>
+            <li>相关论：一鸟在手 / 税收差别 / 信号传递 / 代理 / 顾客效应</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>股利政策与股份变动</span><span class="mm-count">42 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">3. 股利政策、形式与关键日期（20 题）</div>
+          <ul class="mm-list">
+            <li>五大政策：剩余 / 固定 / 稳定增长（茅台）/ 固定支付率（双汇）/ 低正常+额外（万科）</li>
+            <li>四大日期：宣告日 / 股权登记日 / 除息日 / 发放日</li>
+            <li>法定股利形式：现金股利、股票股利（Q29）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">4. 股票股利、转增、分割与回购（22 题）</div>
+          <ul class="mm-list">
+            <li>股票股利 vs 股票分割（Q70 修订：面值/科目/审批）</li>
+            <li>股票股利 vs 资本公积转增（Q13、Q31）</li>
+            <li>回购动机（Q5 修订）与库藏股持有（Q35 修订、Q47）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="stats">
+    <h2><span class="sec-num">01</span>高频考点与题型分布（71 题统计）</h2>
+    <h3>1.1 题库题型分布（共 71 题，无独立计算大题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题型</th><th class="center">题号范围</th><th class="center">题量</th><th class="center">占比</th><th>备考重心</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单选题</strong></td><td class="center">1–16</td><td class="center">16</td><td class="center">22.5%</td><td>日期识别、利润分配计算（Q6/Q10）、50% 上限、Q5 修订</td></tr>
+          <tr><td><strong>多选题</strong></td><td class="center">17–32</td><td class="center">16</td><td class="center">22.5%</td><td><strong>含 14 道 5 项多选</strong>；理论、五大政策、股票股利特征</td></tr>
+          <tr><td><strong>判断题</strong></td><td class="center">33–64</td><td class="center">32</td><td class="center">45.1%</td><td><strong>占比最高！</strong> 计提基数、除息日陷阱、库藏股（Q35 修订）</td></tr>
+          <tr><td><strong>简答题</strong></td><td class="center">65–71</td><td class="center">7</td><td class="center">9.9%</td><td>分配程序、回购用途/方式/动机、分割 vs 送股（Q70 修订）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.2 核心考点频次与星级</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核心考点</th><th class="center">题数</th><th class="center">占比</th><th class="center">星级</th><th>代表题号</th></tr></thead>
+        <tbody>
+          <tr><td>股票股利、转增、分割与回购</td><td class="center">22</td><td class="center">31.0%</td><td class="center stars">★★★★★</td><td>Q5（修订）、Q13、Q31、Q32、Q35（修订）、Q47、Q70（修订）</td></tr>
+          <tr><td>股利政策类型、形式与发放日期</td><td class="center">20</td><td class="center">28.2%</td><td class="center stars">★★★★★</td><td>Q1、Q4、Q15、Q29、Q30、Q34、Q52、Q58、Q64</td></tr>
+          <tr><td>利润分配程序与公积金规则</td><td class="center">15</td><td class="center">21.1%</td><td class="center stars">★★★★☆</td><td>Q6、Q8、Q10、Q11、Q14、Q33、Q41、Q60、Q67</td></tr>
+          <tr><td>股利理论与代理 / 税收 / 信号效应</td><td class="center">14</td><td class="center">19.7%</td><td class="center stars">★★★★☆</td><td>Q2、Q16、Q23、Q26、Q37、Q38、Q48、Q57、Q62</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.3 本章题库 <span class="badge badge-rev">【修订】</span> 速览（4 处标记 / 3 道题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="center">题号</th><th class="center">题型</th><th class="center">标记数</th><th>修正后正确口径</th></tr></thead>
+        <tbody>
+          <tr><td class="center"><strong>Q5</strong></td><td class="center">单选</td><td class="center">1 处</td><td>回购动机不包括 <strong>增加公司注册资本（选 B）</strong>；原 B“提高 EPS”属动机已替换</td></tr>
+          <tr><td class="center"><strong>Q35</strong></td><td class="center">判断</td><td class="center">1 处</td><td>回购股票既可注销也可作库藏股持有 → 改为 <strong>正确</strong>（不分红无表决）</td></tr>
+          <tr><td class="center"><strong>Q70</strong></td><td class="center">简答</td><td class="center"><strong>2 处</strong></td><td>答案与解析均重写为 <strong>股票分割 vs 股票股利</strong>（不再混作资本公积转增）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-card" id="concepts">
+    <h2><span class="sec-num">02</span>核心概念与框架</h2>
+
+    <h3>2.1 五大股利政策对比（结合课件标杆案例）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>股利政策</th><th>核心做法</th><th>主要优缺点</th><th>适用 / 案例</th></tr></thead>
+        <tbody>
+          <tr><td><strong>剩余股利政策</strong></td><td>先留足目标权重下投资权益，剩余再分</td><td>降 WACC；但各年股利波动极不均衡（Q59）</td><td>高成长期企业</td></tr>
+          <tr><td><strong>固定股利政策</strong></td><td>每年派发固定金额</td><td>传递稳定信号（Q40）；但易与盈利脱节</td><td>成熟稳健企业</td></tr>
+          <tr><td><strong>稳定增长股利</strong></td><td>按固定增长率逐年递增</td><td>增强信心；但刚性现金压力大</td><td><strong>贵州茅台</strong></td></tr>
+          <tr><td><strong>固定股利支付率</strong></td><td>股利 = 净利润 × 固定比率</td><td>多盈多分（Q15）；但年度波动较大（Q45）</td><td><strong>双汇发展</strong></td></tr>
+          <tr><td><strong>低正常 + 额外</strong></td><td>低固定保底 + 盈利好时加发额外</td><td>兼顾稳定性与灵活性</td><td><strong>万科 A</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>把公司净利润想成“家庭年终奖”——剩余股利是“先扣完买房钱，剩多少再旅游”；固定股利是“不管赚多赚少每年发 1 万”；固定支付率是“固定拿出 30% 分掉”；低正常+额外是“保底 1,000，赚嗨了再发大红包”。</p>
+    </div>
+
+    <h3>2.2 现金股利 vs 股票股利 vs 转增 vs 分割 vs 回购（变与不变）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th class="center">现金股利</th><th class="center">股票股利</th><th class="center">资本公积转增</th><th class="center">股票分割</th><th class="center">股票回购</th></tr></thead>
+        <tbody>
+          <tr><td><strong>现金 / 资产</strong></td><td class="center">减少</td><td class="center">不变</td><td class="center">不变</td><td class="center">不变</td><td class="center">减少*</td></tr>
+          <tr><td><strong>股东权益总额</strong></td><td class="center">减少</td><td class="center"><strong>不变</strong></td><td class="center"><strong>不变</strong></td><td class="center"><strong>不变</strong></td><td class="center">减少</td></tr>
+          <tr><td><strong>股本金额</strong></td><td class="center">不变</td><td class="center"><strong>增加</strong></td><td class="center"><strong>增加</strong></td><td class="center">不变</td><td class="center">减少</td></tr>
+          <tr><td><strong>资本公积</strong></td><td class="center">不变</td><td class="center">面值不变/市价增</td><td class="center"><strong>减少</strong></td><td class="center">不变</td><td class="center">差额调</td></tr>
+          <tr><td><strong>未分配利润</strong></td><td class="center">减少</td><td class="center"><strong>减少</strong></td><td class="center">不变</td><td class="center">不变</td><td class="center">一般不变</td></tr>
+          <tr><td><strong>股数 / 面值</strong></td><td class="center">不变 / 不变</td><td class="center">增 / 不变</td><td class="center">增 / 不变</td><td class="center">增 / <strong>降低</strong></td><td class="center">减 / 不变</td></tr>
+          <tr><td><strong>EPS / 审批</strong></td><td class="center">不变 / 股东会</td><td class="center">降 / 股东会</td><td class="center">降 / 股东会</td><td class="center">降 / <strong>董事会</strong></td><td class="center"><strong>升</strong> / 依用途</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--muted-soft);margin:-16px 0 12px;">*注：股票回购中“转换回购”不需支付大量现金（Q3、Q63）。</p>
+
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span>一句话分辨三大“不花钱”操作：<strong>送红股</strong>扣未分配利润进股本（股东大会）；<strong>转增</strong>扣资本公积进股本（股东大会）；<strong>拆股</strong>谁都不扣，只把面值切小、股数翻倍（董事会）。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><span class="callout-title">高频坑 · </span>股票股利、转增和股票分割<strong>都不增加公司资产，也不增加股东财富</strong>（Q32、Q53、Q55）；依法回购的库藏股<strong>不参与分红与表决</strong>（Q35 修订、Q47）。</p>
+    </div>
+
+    <!-- INTERACTIVE SANDBOX: STOCK DIVIDEND VS STOCK SPLIT STACKED BAR SVG -->
+    <div class="sandbox" id="divSandbox">
+      <div class="sandbox-head">
+        <div>
+          <div class="sandbox-title">股票股利 vs 股票分割 权益结构与每股指标模拟器</div>
+          <div class="sandbox-sub">固定纵轴 0–7,000 万元，对比基准总权益 6,000 万元（虚线）——直观验证“总额不变、内部搬家 vs 面值拆分”</div>
+        </div>
+        <div class="seg-toggle" id="divModeToggle">
+          <button type="button" class="seg-btn active" data-mode="base">基准状态</button>
+          <button type="button" class="seg-btn" data-mode="stock">股票股利</button>
+          <button type="button" class="seg-btn" data-mode="split">股票分割</button>
+        </div>
+      </div>
+      <div class="sandbox-controls" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="ctrl-item" id="divCtrlRate">
+          <label for="dvRate"><span>送股比例 r</span><span class="ctrl-val" id="dvRateVal">20%</span></label>
+          <input type="range" id="dvRate" min="10" max="30" step="5" value="20">
+        </div>
+        <div class="ctrl-item" id="divCtrlSplit" style="display:none;">
+          <label for="dvSplit"><span>拆股倍数 k（1 拆 k）</span><span class="ctrl-val" id="dvSplitVal">1 拆 2</span></label>
+          <input type="range" id="dvSplit" min="2" max="4" step="1" value="2">
+        </div>
+        <div class="ctrl-item">
+          <label for="dvPrice"><span>除权前市价 P</span><span class="ctrl-val" id="dvPriceVal">10 元</span></label>
+          <input type="range" id="dvPrice" min="5" max="15" step="1" value="10">
+        </div>
+        <div class="ctrl-item">
+          <label for="dvNI"><span>年度净利润 NI</span><span class="ctrl-val" id="dvNIVal">600 万</span></label>
+          <input type="range" id="dvNI" min="300" max="1200" step="100" value="600">
+        </div>
+      </div>
+      <div id="divBasisRow" style="display:none;margin:-6px 0 14px;font-size:12.5px;color:#6c6a64;align-items:center;gap:12px;">
+        <span>股票股利记账口径：</span>
+        <label style="cursor:pointer;"><input type="radio" name="dvBasis" value="par" checked style="accent-color:#cc785c;"> 按面值（1 元，国内常见）</label>
+        <label style="cursor:pointer;"><input type="radio" name="dvBasis" value="mkt" style="accent-color:#cc785c;"> 按市价（溢价进资本公积）</label>
+      </div>
+      <div class="sandbox-results" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="res-box"><div class="res-label">总股数</div><div class="res-num" id="dvShares">—</div><div class="res-note" id="dvPar">每股面值 —</div></div>
+        <div class="res-box"><div class="res-label">每股收益 EPS</div><div class="res-num" id="dvEPS">—</div><div class="res-note">净利润 ÷ 总股数</div></div>
+        <div class="res-box"><div class="res-label">理论除权价</div><div class="res-num" id="dvExP">—</div><div class="res-note">持股比例始终不变</div></div>
+        <div class="res-box res-accent"><div class="res-label">所有者权益总额</div><div class="res-num" id="dvEqTot">6,000 万</div><div class="res-note" id="dvEqNote">总权益锁定不变</div></div>
+      </div>
+      <div class="svg-wrap" style="margin:14px 0 6px;padding:10px;">
+        <svg id="eqSvg" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <defs><clipPath id="eqBarClip"><rect x="74" y="22" width="440" height="162"/></clipPath></defs>
+          <rect x="0" y="0" width="680" height="220" fill="#ffffff"/>
+          <g id="eqGrid"></g>
+          <g clip-path="url(#eqBarClip)">
+            <!-- Baseline bar (left) -->
+            <rect id="eqBaseCap" x="148" y="160.9" width="110" height="23.1" fill="#181715"/>
+            <rect id="eqBaseRes" x="148" y="114.6" width="110" height="46.3" fill="#6c6a64"/>
+            <rect id="eqBaseRet" x="148" y="45.1" width="110" height="69.4" fill="#cc785c"/>
+            <!-- Current bar (right) -->
+            <rect id="eqCurCap" x="336" y="160.9" width="110" height="23.1" fill="#181715"/>
+            <rect id="eqCurRes" x="336" y="114.6" width="110" height="46.3" fill="#6c6a64"/>
+            <rect id="eqCurRet" x="336" y="45.1" width="110" height="69.4" fill="#cc785c"/>
+            <line x1="74" y1="45.1" x2="514" y2="45.1" stroke="#3d3d3a" stroke-width="1.2" stroke-dasharray="4,3"/>
+          </g>
+          <line x1="74" y1="184" x2="514" y2="184" stroke="#3d3d3a" stroke-width="1.3"/>
+          <line x1="74" y1="22" x2="74" y2="184" stroke="#3d3d3a" stroke-width="1.3"/>
+          <text x="74" y="15" font-size="10.5" fill="#3d3d3a" text-anchor="middle">权益(万元)</text>
+          <text x="203" y="202" font-size="11.2" font-weight="600" fill="#6c6a64" text-anchor="middle">基准方案（6,000）</text>
+          <text id="eqCurTitle" x="391" y="202" font-size="11.2" font-weight="600" fill="#a9583e" text-anchor="middle">当前方案（6,000）</text>
+          <!-- Legend -->
+          <g font-size="10.8">
+            <rect x="530" y="54" width="136" height="96" rx="6" fill="#faf9f5" stroke="#e6dfd8"/>
+            <rect x="542" y="69" width="12" height="12" rx="2" fill="#cc785c"/>
+            <text x="560" y="79" fill="#141413">未分配利润</text>
+            <text id="eqLegRet" x="656" y="79" fill="#a9583e" text-anchor="end">3,000</text>
+            <rect x="542" y="96" width="12" height="12" rx="2" fill="#6c6a64"/>
+            <text x="560" y="106" fill="#141413">资本公积</text>
+            <text id="eqLegRes" x="656" y="106" fill="#6c6a64" text-anchor="end">2,000</text>
+            <rect x="542" y="123" width="12" height="12" rx="2" fill="#181715"/>
+            <text x="560" y="133" fill="#141413">股本</text>
+            <text id="eqLegCap" x="656" y="133" fill="#141413" text-anchor="end">1,000</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sandbox-footnote" id="dvHint">—</div>
+    </div>
+  </section>
+
+  <section class="section-card" id="flowchart">
+    <h2><span class="sec-num">03</span>分配逻辑与日期导航（两张核心图）</h2>
+    <div class="svg-wrap" style="margin-bottom:20px;">
+      <svg viewBox="0 0 880 132" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <defs><marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c6a64"/></marker></defs>
+        <rect x="0" y="0" width="880" height="132" fill="#ffffff"/>
+        <text x="440" y="22" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">图 1 · 法定利润分配顺序流向图（Q6 / Q8 / Q10 / Q11 / Q67）</text>
+        <rect x="20" y="42" width="182" height="66" rx="8" fill="#181715"/>
+        <text x="111" y="69" font-size="12" font-weight="600" fill="#faf9f5" text-anchor="middle">① 弥补以前年度亏损</text>
+        <text x="111" y="89" font-size="10.2" fill="#d8d0c5" text-anchor="middle">5 年内税前补亏（Q51）</text>
+        <line x1="202" y1="75" x2="238" y2="75" stroke="#6c6a64" stroke-width="1.6" marker-end="url(#arr7)"/>
+        <rect x="238" y="42" width="194" height="66" rx="8" fill="#f5f0e8" stroke="#cc785c" stroke-width="1.5"/>
+        <text x="335" y="69" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">② 提取法定公积金</text>
+        <text x="335" y="89" font-size="10.2" fill="#a9583e" text-anchor="middle">税后净利×10%（50%停提）</text>
+        <line x1="432" y1="75" x2="468" y2="75" stroke="#6c6a64" stroke-width="1.6" marker-end="url(#arr7)"/>
+        <rect x="468" y="42" width="182" height="66" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.4"/>
+        <text x="559" y="69" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">③ 提取任意公积金</text>
+        <text x="559" y="89" font-size="10.2" fill="#6c6a64" text-anchor="middle">股东会自定（非强制 Q60）</text>
+        <line x1="650" y1="75" x2="686" y2="75" stroke="#6c6a64" stroke-width="1.6" marker-end="url(#arr7)"/>
+        <rect x="686" y="42" width="174" height="66" rx="8" fill="#faf9f5" stroke="#cc785c" stroke-width="1.6"/>
+        <text x="773" y="69" font-size="12" font-weight="600" fill="#a9583e" text-anchor="middle">④ 向股东分配利润</text>
+        <text x="773" y="89" font-size="10.2" fill="#6c6a64" text-anchor="middle">含年初未分配利润（Q6）</text>
+      </svg>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 156" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <rect x="0" y="0" width="880" height="156" fill="#ffffff"/>
+        <text x="440" y="22" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">图 2 · 股利发放四大关键日期时间轴（Q1 / Q34 / Q52 / Q64）</text>
+        <!-- Highlighted buy-with-dividend zone -->
+        <rect x="112" y="66" width="234" height="22" rx="4" fill="#cc785c" fill-opacity="0.14"/>
+        <text x="229" y="81" font-size="9.8" font-weight="600" fill="#a9583e" text-anchor="middle">含息期：此时买入仍享本次股利</text>
+        <rect x="526" y="66" width="260" height="22" rx="4" fill="#e6dfd8" fill-opacity="0.6"/>
+        <text x="656" y="81" font-size="9.8" fill="#6c6a64" text-anchor="middle">除息期：此时买入无权领本次股利</text>
+        <line x1="60" y1="98" x2="820" y2="98" stroke="#3d3d3a" stroke-width="2"/>
+        <!-- 4 Milestone Dots -->
+        <circle cx="112" cy="98" r="6" fill="#181715"/>
+        <text x="112" y="56" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">① 股利宣告日</text>
+        <text x="112" y="122" font-size="9.8" fill="#6c6a64" text-anchor="middle">公告方案</text>
+        <text x="112" y="137" font-size="9.5" fill="#8e8b82" text-anchor="middle">确认应付股利</text>
+
+        <circle cx="346" cy="98" r="6.5" fill="#cc785c" stroke="#ffffff" stroke-width="1.4"/>
+        <text x="346" y="56" font-size="11.5" font-weight="600" fill="#a9583e" text-anchor="middle">② 股权登记日</text>
+        <text x="346" y="122" font-size="9.8" fill="#a9583e" text-anchor="middle">收盘在册领息</text>
+        <text x="346" y="137" font-size="9.5" fill="#8e8b82" text-anchor="middle">（Q1 考点）</text>
+
+        <circle cx="526" cy="98" r="6.5" fill="#9b6b2f" stroke="#ffffff" stroke-width="1.4"/>
+        <text x="526" y="56" font-size="11.5" font-weight="600" fill="#9b6b2f" text-anchor="middle">③ 除息除权日</text>
+        <text x="526" y="122" font-size="9.8" fill="#6c6a64" text-anchor="middle">次一交易日除息</text>
+        <text x="526" y="137" font-size="9.5" fill="#8e8b82" text-anchor="middle">（Q34/Q52）</text>
+
+        <circle cx="760" cy="98" r="6" fill="#6c6a64"/>
+        <text x="760" y="56" font-size="11.5" font-weight="600" fill="#141413" text-anchor="middle">④ 股利发放日</text>
+        <text x="760" y="122" font-size="9.8" fill="#6c6a64" text-anchor="middle">现金/红股到账</text>
+        <text x="760" y="137" font-size="9.5" fill="#8e8b82" text-anchor="middle">流程结束</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section-card section-wide" id="formulas">
+    <div class="section-head-row">
+      <h2><span class="sec-num">04</span>核心公式与关键规则速查表（14 条 · 点击弹例题）</h2>
+      <button type="button" class="btn-mask" id="maskToggleBtn" aria-pressed="false">遮盖公式自测</button>
+    </div>
+    <div class="mask-status">默写模式已开启：单击模糊格可临时揭晓核对，点击名称列仍可弹出例题窗口。</div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">提示</span>
+      <span>点击下方任意一条行项，都会弹出生活化 <span class="badge badge-demo">[自编演示题]</span> 弹窗，按 <code>ESC</code> 或点击遮罩层可关闭。</span>
+    </div>
+
+    <h3>4.1 利润分配与法定公积金规则（5 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>标准公式 / 规则</th><th>变形 / 记忆点</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="loss_comp" role="button" tabindex="0" aria-label="查看弥补亏损法定规则例题">
+              <td class="col-name">
+                <div class="fname">弥补亏损法定规则</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">连续 <strong>5 年内</strong>用税前利润弥补</span></td>
+              <td class="col-alt"><span class="m">超 5 年用税后利润或公积</span></td>
+              <td class="col-desc">先补亏，后提公积（Q8、Q10、Q51）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="stat_res" role="button" tabindex="0" aria-label="查看法定公积金计提例题">
+              <td class="col-name">
+                <div class="fname">法定公积金计提</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">(税后净利 − 补亏) × <strong>10%</strong></span></td>
+              <td class="col-alt"><span class="m">累计达注册资本 <strong>50%</strong> 可停提</span></td>
+              <td class="col-desc">基数是税后净利而非利润总额（Q10、Q11、Q14、Q33）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="res_cap_keep" role="button" tabindex="0" aria-label="查看公积金转增留存红线例题">
+              <td class="col-name">
+                <div class="fname">公积金转增留存红线</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">留存法定公积 ≥ <strong>转增前注册资本 × 25%</strong></span></td>
+              <td class="col-alt"><span class="m">转增上限 = 现有法定公积 − 25% × 原股本</span></td>
+              <td class="col-desc">法定强制保护底线（Q41）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="avail_dist" role="button" tabindex="0" aria-label="查看可供投资者分配利润例题">
+              <td class="col-name">
+                <div class="fname">可供投资者分配利润</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">年初未分配 + 本年净利 − 提取公积</span></td>
+              <td class="col-alt"><span class="m">股东大会审议分配预案（Q39）</span></td>
+              <td class="col-desc">对应题库单选 Q6</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="opt_res" role="button" tabindex="0" aria-label="查看任意公积金计提规则例题">
+              <td class="col-name">
+                <div class="fname">任意公积金计提规则</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">由<strong>股东大会</strong>自主决定</span></td>
+              <td class="col-alt"><span class="m"><strong>非法定强制</strong>程序（Q60）</span></td>
+              <td class="col-desc">区分法定强制与公司自治</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.2 股利政策与除权除息计算（6 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>标准公式</th><th>变形 / 记忆点</th><th>适用说明</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="resid_div" role="button" tabindex="0" aria-label="查看剩余股利可发总额例题">
+              <td class="col-name">
+                <div class="fname">剩余股利可发总额 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>D</i> = <i>NI</i> − <i>I</i> × <i>W</i><sub><i>E</i></sub></span></td>
+              <td class="col-alt"><span class="m">投资优先：先留权益再分剩余</span></td>
+              <td class="col-desc">剩余股利政策核心测算（Q4、Q58）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="payout" role="button" tabindex="0" aria-label="查看股利支付率例题">
+              <td class="col-name">
+                <div class="fname">股利支付率 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">支付率 = <span class="frac"><span class="num">现金股利</span><span class="den">净利润</span></span></span></td>
+              <td class="col-alt"><span class="m">= <span class="frac"><span class="num"><i>DPS</i></span><span class="den"><i>EPS</i></span></span></span></td>
+              <td class="col-desc">固定股利支付率政策核心（Q15、Q45）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="ex_cash" role="button" tabindex="0" aria-label="查看现金分红除息参考价例题">
+              <td class="col-name">
+                <div class="fname">现金分红除息参考价 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i><sub>ex</sub> = <i>P</i><sub>cum</sub> − <i>D</i></span></td>
+              <td class="col-alt"><span class="m">除息日开盘参考价自动扣减股息</span></td>
+              <td class="col-desc">说明分红不会凭空制造财富</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="ex_stock" role="button" tabindex="0" aria-label="查看送红股除权参考价例题">
+              <td class="col-name">
+                <div class="fname">送红股除权参考价 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i><sub>ex</sub> = <span class="frac"><span class="num"><i>P</i><sub>cum</sub></span><span class="den">1 + <i>r</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>r</i> = 每 1 股送出股数（如 10 送 2 则 <i>r</i>=0.2）</span></td>
+              <td class="col-desc">股票股利后股价按比例下降（Q32）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="split_price" role="button" tabindex="0" aria-label="查看股票分割后每股指标例题">
+              <td class="col-name">
+                <div class="fname">股票分割后每股指标 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">新面值/新价 = <span class="frac"><span class="num">原值</span><span class="den"><i>k</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>k</i> = 拆股倍数（1 拆 <i>k</i>）；股数 × <i>k</i></span></td>
+              <td class="col-desc">不改权益各项目金额（Q9、Q55、Q70 修订）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="repurch_eps" role="button" tabindex="0" aria-label="查看股票回购后 EPS例题">
+              <td class="col-name">
+                <div class="fname">股票回购后 EPS <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>EPS</i><sub>1</sub> = <span class="frac"><span class="num"><i>NI</i></span><span class="den"><i>N</i><sub>0</sub> − Δ<i>N</i></span></span></span></td>
+              <td class="col-alt"><span class="m">流通股数减少，EPS 通常上升</span></td>
+              <td class="col-desc">对应回购动机“提高 EPS”（Q5 修订）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.3 股份变动与回购判断规则（3 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>核心辨析结论</th><th>易混对比</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="stock_vs_split" role="button" tabindex="0" aria-label="查看股票股利 vs 股票分割例题">
+              <td class="col-name">
+                <div class="fname">股票股利 vs 股票分割</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">同：总权益不变；异：<strong>面值 / 权益科目 / 审批</strong></span></td>
+              <td class="col-alt"><span class="m">分割降面值、董事会；送股结转未分配、股东大会</span></td>
+              <td class="col-desc">Q70【修订】核心简答比较</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="stock_vs_cap" role="button" tabindex="0" aria-label="查看股票股利 vs 资本公积转增例题">
+              <td class="col-name">
+                <div class="fname">股票股利 vs 资本公积转增</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">同：股本增；异：减<strong>未分配利润</strong> vs 减<strong>资本公积</strong></span></td>
+              <td class="col-alt"><span class="m">均不改变资产、负债与股东持股比例</span></td>
+              <td class="col-desc">区分两者资金结转源头（Q13、Q31）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="treasury_rule" role="button" tabindex="0" aria-label="查看回购库藏股规则与动机例题">
+              <td class="col-name">
+                <div class="fname">回购库藏股规则与动机</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">可注销或作<strong>库藏股</strong>持有（不分红、无表决）</span></td>
+              <td class="col-alt"><span class="m">动机<strong>不含</strong>“增加公司注册资本”</span></td>
+              <td class="col-desc">Q5 &amp; Q35【修订】双考点（Q47）</td>
+            </tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="section-card" id="pitfalls">
+    <h2><span class="sec-num">05</span>高频避坑指南（10 条判断偷换陷阱）</h2>
+    <div class="callout callout-warn"><p><strong>高频坑 1（股利发放日期）：</strong>宣告日后、<strong>除息日前</strong>买入仍能领股利（Q64 错）；除息日当天买才无权领（Q34、Q52）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 2（法定公积基数）：</strong>按补亏后<strong>税后净利润</strong>的 10% 提，不是按利润总额（Q33 错、Q10）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 3（任意公积非强制）：</strong>由股东大会自行决定，不是法律强制程序（Q60 错）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 4（Q5 修订 · 回购动机）：</strong>“增加公司注册资本”不属于股票回购动机。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 5（Q35 修订 · 库藏股）：</strong>回购股票既可注销也可作库藏股持有，但<strong>不参与分红与表决</strong>（Q47 错）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 6（转换回购不耗现金）：</strong>唯有转换回购不需要支付大量现金（Q3、Q63）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 7（不增财富）：</strong>股票股利与股票分割均不增现金流出、不减总权益、不增股东财富（Q50、Q53、Q55）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 8（Q70 修订 · 分割 vs 送股）：</strong>分割降面值/董事会/非分配；送股不降面值/股东会/属分配。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 9（代理理论方向）：</strong>代理理论主张<strong>提高</strong>现金股利来降低代理成本（Q61 错）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 10（宣告股利科目）：</strong>宣告现金股利冲减<strong>未分配利润</strong>而非股本（Q42 错）。</p></div>
+  </section>
+
+  <section class="section-card" id="practice">
+    <h2><span class="sec-num">06</span>真题实战精选（14 题：含全部 3 道【修订】题）</h2>
+    <div class="practice-toolbar">
+      <span style="font-size:13.5px;color:var(--muted);">建议先独立判断再展开核对，全量 71 题请切换顶栏「全量题库」。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" type="button" id="expandAllBtn">展开全部解析</button>
+        <button class="btn-sm" type="button" id="collapseAllBtn">收起全部解析</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>1 · Q5（单选）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">公司进行股票回购的动机不包括（ ）。A. 为股东避税　B. 增加公司注册资本　C. 传递股价被低估的信号　D. 减少公司自由现金流量</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：B</div><p>【修订】原 B“提高每股收益”属回购动机，已替换为“增加公司注册资本”。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>2 · Q35（判断）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">根据我国有关法规的规定，上市公司回购股票既可以注销，也可以作为库藏股由公司持有。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：正确</div><p>【修订】原答案“错”与课件口径冲突，改为“对”。库藏股不参与分红与表决。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>3 · Q70（简答 · 2 处标记）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">比较分析股票分割与股票股利。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">相同 4 点 + 不同 4 点</div><p><strong>同：</strong>总权益/资产不变、无现金流出、持股比例不变、股数增而 EPS 与股价降。<br><strong>异：</strong>分割降面值、不改权益科目、董事会批准、非利润分配；送股不降面值、增股本减未分配利润、股东大会审议、属利润分配。【修订】已重写原误答内容。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>4 · Q1（单选）</span><span class="badge badge-scene">关键日期</span></div>
+      <div class="q-stem">确定投资者是否有权领取本次股利的日期是（ ）。A. 宣告日　B. 股权登记日　C. 除息日　D. 股利发放日</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：B（股权登记日）</div><p>登记日收盘在册的股东方可领取本次股利。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>5 · Q6（单选）</span><span class="badge badge-scene">可供分配利润</span></div>
+      <div class="q-stem">年初未分配利润 200 万，本年净利润 500 万，提法定公积 10%、任意公积 5%，求可供投资者分配利润。A. 500　B. 625　C. 700　D. 425</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：B（625 万）</div><p>200 + 500 − 500×15% = <strong>625 万元</strong>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>6 · Q10（单选）</span><span class="badge badge-scene">补亏后提公积</span></div>
+      <div class="q-stem">年初未分配利润 −80 万，本年净利润 300 万，先补亏再按 10% 提法定公积，本年应提（ ）万元。A. 30　B. 22　C. 20　D. 8</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：B（22 万）</div><p>(300 − 80) × 10% = <strong>22 万元</strong>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>7 · Q11（单选）</span><span class="badge badge-scene">法定上限</span></div>
+      <div class="q-stem">法定公积金累计达到公司注册资本的（ ）时可不再提取。A. 10%　B. 25%　C. 30%　D. 50%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D（50%）</div><p>区分转增留存底线为 25%（Q41）。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>8 · Q30（多选 · 5 项）</span><span class="badge badge-scene">五大股利政策</span></div>
+      <div class="q-stem">常用股利政策包括：A. 剩余　B. 固定　C. 稳定增长　D. 固定股利支付率　E. 低正常股利加额外股利。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：ABCDE</div><p>五类政策全选。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>9 · Q32（多选 · 5 项）</span><span class="badge badge-scene">股票股利</span></div>
+      <div class="q-stem">关于股票股利说法正确的有：A. 增加股东财富　B. 不改变股东权益总额　C. 增加股本总额　D. 不增加现金流出　E. 股价不会下降。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：BCD</div><p>不增财富、除权后股价下降（A/E 错）。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>10 · Q33（判断）</span><span class="badge badge-scene">计提基数</span></div>
+      <div class="q-stem">公司的法定公积金是按利润总额的 10% 计提的。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>应按补亏后的<strong>税后净利润</strong>的 10% 提取。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>11 · Q41（判断）</span><span class="badge badge-scene">转增红线</span></div>
+      <div class="q-stem">用公积金转增股本后，留存法定公积金不能低于转增前注册资本的 25%。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：正确</div><p>法定强制保护底线。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>12 · Q47（判断）</span><span class="badge badge-scene">库藏股分红</span></div>
+      <div class="q-stem">股份有限公司依法回购的股份可以参与利润分配。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>库藏股无表决权、不参与利润分配。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>13 · Q55（判断）</span><span class="badge badge-scene">分割财富效应</span></div>
+      <div class="q-stem">股票分割可以增加股东财富。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>不增加资产和股东财富。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>14 · Q64（判断）</span><span class="badge badge-scene">日期陷阱</span></div>
+      <div class="q-stem">投资者在宣告日以后购买股票就不会得到最近一次股利。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>宣告日后、<strong>除息日之前</strong>买入并登记在册仍可领取。</p></div></details>
+    </div>
+  </section>
+
+  <section class="section-card" id="appendix">
+    <h2><span class="sec-num">07</span>勘误与附录说明 <span class="badge badge-sup">[补全]</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核查项目</th><th>核查详情与处理结果</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4 处【修订】 / 3 道题</strong></td><td><strong>Q5</strong>（1 处：B 项改为增加注册资本）、<strong>Q35</strong>（1 处：库藏股判正确）、<strong>Q70</strong>（2 处：答案与解析重写为分割 vs 送股）</td></tr>
+          <tr><td>课件字符清理核查</td><td><code>7 利润分配.md</code>（572 行）实测 <strong>0 处</strong> <code>\x00</code> / <code>U+FFFD</code> / 私用区字符（<code>\uf000–\uf8ff</code>）</td></tr>
+          <tr><td>多选项与题型核查</td><td>共 <strong>71 题</strong>（无计算题，<code>计算</code> 按钮自动隐藏）；含 <strong>14 道 5 项多选</strong>（Q18–Q30、Q32）</td></tr>
+          <tr><td>[补全] / [自编演示题]</td><td>剩余股利、支付率、除息除权价、分割价、回购 EPS 等标 [补全]，弹窗例题均经 Python 验算</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：标注 <span class="badge badge-sup">[补全]</span> 的公式由通用教材补齐；标注 <span class="badge badge-rev">【修订】</span> 的结论优先采用修订版题库（Q5 / Q35 / Q70 共 4 处）；弹窗演示题统一标注 <span class="badge badge-demo">[自编演示题]</span> 且数值经 Python 验算。本文件为纯本地离线单文件 HTML。</div>
+    <span class="cf-sig cf-sig-colophon" data-cf-sig="beria">— Beria</span>
+  </footer>
+
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 7 章 · 全量题库（共 71 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 71</strong></span>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qbList"></div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="关闭窗口">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-formula"><span class="m" id="modalFormula"></span></div>
+      <div class="modal-q" id="modalQuestion"></div>
+      <div class="modal-givens" id="modalGivens"></div>
+      <button class="btn-toggle-sol" type="button" id="toggleSolBtn">显示分步解析</button>
+      <div class="modal-solution" id="modalSolution">
+        <div id="modalSteps"></div>
+        <div class="final-ans" id="modalAnswer"></div>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="nav-fbtn" type="button" id="prevFormulaBtn">← 上一条公式</button>
+      <span class="modal-hint-kbd">按 ESC 或点击空白处关闭</span>
+      <button class="nav-fbtn" type="button" id="nextFormulaBtn">下一条公式 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FORMULAS = [{"id": "loss_comp", "group": "res", "name": "弥补亏损法定规则", "supplemented": false, "table_formula_html": "连续 <strong>5 年内<\/strong>用税前利润弥补", "alt_html": "超 5 年用税后利润或公积", "desc": "先补亏，后提公积（Q8、Q10、Q51）", "scene": "税前补亏 · 先补后提", "question": "某企业 2021 年亏损 100 万元，2022–2025 年累计盈利 60 万元抵亏。2026 年（第 5 年）实现利润总额 50 万元，还能用税前利润弥补多少？", "givens": ["剩余亏损 = 40 万", "2026 年利润总额 = 50 万"], "steps_html": "<div class=\"step-item\">2026 年恰好仍在连续 5 年弥补期内，剩余 <strong>40 万元<\/strong>可全额税前弥补，只需对 <strong>10 万元<\/strong>缴纳企业所得税。<\/div>", "answer": "40 万元可继续税前弥补", "tip": "记住法定年限：一般企业年度亏损税前弥补期为 <strong>5 年<\/strong>（Q8、Q51）。"}, {"id": "stat_res", "group": "res", "name": "法定公积金计提", "supplemented": false, "table_formula_html": "(税后净利 − 补亏) × <strong>10%<\/strong>", "alt_html": "累计达注册资本 <strong>50%<\/strong> 可停提", "desc": "基数是税后净利而非利润总额（Q10、Q11、Q14、Q33）", "scene": "年度计提 · 依法留底", "question": "公司注册资本 1,000 万元，已有法定公积 480 万元。本年补亏后税后净利润 500 万元，依法至少应再提多少？", "givens": ["上限 = 1000×50% = 500 万", "按 10% 需提 = 50 万"], "steps_html": "<div class=\"step-item\">按 10% 算为 50 万，但累计 480 + 50 = 530 万超过注册资本 50%（500 万）。<\/div><div class=\"step-item\">因此只需再提 500 − 480 = <strong>20 万元<\/strong>即可停提！<\/div>", "answer": "20 万元（补足至 500 万即可停提）", "tip": "注意别掉进 Q33 陷阱：法定公积计提基数是<strong>税后利润<\/strong>，不是利润总额！"}, {"id": "res_cap_keep", "group": "res", "name": "公积金转增留存红线", "supplemented": false, "table_formula_html": "留存法定公积 ≥ <strong>转增前注册资本 × 25%<\/strong>", "alt_html": "转增上限 = 现有法定公积 − 25% × 原股本", "desc": "法定强制保护底线（Q41）", "scene": "转增股本 · 25% 底线", "question": "公司转增前注册资本 1,000 万元，法定公积金余额 500 万元。最多可拿出多少法定公积金转增股本？", "givens": ["转增前注册资本 = 1,000 万", "留存下限 = 250 万"], "steps_html": "<div class=\"step-item\">转增后至少须留存 1,000 × 25% = <strong>250 万元<\/strong><\/div><div class=\"step-item\">最多可转增：500 − 250 = <strong>250 万元<\/strong><\/div>", "answer": "最多转增 250 万元", "tip": "记住两个数字：<strong>50% 停提，25% 留底<\/strong>（Q11、Q41）。"}, {"id": "avail_dist", "group": "res", "name": "可供投资者分配利润", "supplemented": false, "table_formula_html": "年初未分配 + 本年净利 − 提取公积", "alt_html": "股东大会审议分配预案（Q39）", "desc": "对应题库单选 Q6", "scene": "年终盘点 · 能分多少", "question": "某公司年初未分配利润 120 万元，本年净利润 400 万元，提取法定公积 10%、任意公积 5%。最多可供股东分配多少？", "givens": ["期初 = 120 万", "净利 = 400 万", "公积合计 = 15%"], "steps_html": "<div class=\"step-item\">提取公积：400 × (10% + 5%) = 60 万元<\/div><div class=\"step-item\">可供分配：120 + 400 − 60 = <strong>460 万元<\/strong><\/div>", "answer": "460 万元", "tip": "年初留下的未分配利润也是历年攒下的老本，可以合并分配。"}, {"id": "opt_res", "group": "res", "name": "任意公积金计提规则", "supplemented": false, "table_formula_html": "由<strong>股东大会<\/strong>自主决定", "alt_html": "<strong>非法定强制<\/strong>程序（Q60）", "desc": "区分法定强制与公司自治", "scene": "治理决议 · 是否必提", "question": "判断题：某公司本年盈利 300 万且无亏损，提完 10% 法定公积后觉得资金充裕，决定不再提任意公积金。是否违法？", "givens": ["原题对应：Q60"], "steps_html": "<div class=\"step-item\">任意公积金不是法律强制要求的项目，由股东大会根据经营需要决定提或不提。<\/div>", "answer": "不违法（任意公积非强制）", "tip": "考试常把“法定”和“任意”混为一谈，记住只有 10% 法定公积是强制的！"}, {"id": "resid_div", "group": "calc", "name": "剩余股利可发总额", "supplemented": true, "table_formula_html": "<i>D<\/i> = <i>NI<\/i> − <i>I<\/i> × <i>W<\/i><sub><i>E<\/i><\/sub>", "alt_html": "投资优先：先留权益再分剩余", "desc": "剩余股利政策核心测算（Q4、Q58）", "scene": "高成长企业 · 投资优先", "question": "公司净利润 800 万元，明年新项目需投资 1,000 万元，目标资本结构为负债 40%、权益 60%。按剩余股利政策能发多少现金股利？", "givens": ["NI = 800 万", "I = 1,000 万", "W_E = 60%"], "steps_html": "<div class=\"step-item\">投资需权益资金：1,000 × 60% = <strong>600 万元<\/strong><\/div><div class=\"step-item\">剩余可发股利：800 − 600 = <strong>200 万元<\/strong><\/div>", "answer": "200 万元", "tip": "如果所需权益大于净利润（如 900 &gt; 800），则当年发放 <strong>0 元股利<\/strong>，差额再去发新股！"}, {"id": "payout", "group": "calc", "name": "股利支付率", "supplemented": true, "table_formula_html": "支付率 = <span class=\"frac\"><span class=\"num\">现金股利<\/span><span class=\"den\">净利润<\/span><\/span>", "alt_html": "= <span class=\"frac\"><span class=\"num\"><i>DPS<\/i><\/span><span class=\"den\"><i>EPS<\/i><\/span><\/span>", "desc": "固定股利支付率政策核心（Q15、Q45）", "scene": "分红慷慨度 · 比例衡量", "question": "公司全年净利润 400 万元，决定派发现金股利 120 万元。求股利支付率。", "givens": ["现金股利 = 120 万", "净利润 = 400 万"], "steps_html": "<div class=\"step-item\">股利支付率 = <span class=\"frac\"><span class=\"num\">120<\/span><span class=\"den\">400<\/span><\/span> = <strong>30%<\/strong><\/div>", "answer": "30%", "tip": "股利支付率 + 利润留存率 = 100%。固定支付率会导致股利随利润大幅波动。"}, {"id": "ex_cash", "group": "calc", "name": "现金分红除息参考价", "supplemented": true, "table_formula_html": "<i>P<\/i><sub>ex<\/sub> = <i>P<\/i><sub>cum<\/sub> − <i>D<\/i>", "alt_html": "除息日开盘参考价自动扣减股息", "desc": "说明分红不会凭空制造财富", "scene": "除息日 · 股价变化", "question": "某股票股权登记日收盘价 20 元/股，次日除息每股派现 1.0 元。理论除息参考价是多少？", "givens": ["P_cum = 20 元", "D = 1.0 元/股"], "steps_html": "<div class=\"step-item\"><i>P<\/i><sub>ex<\/sub> = 20 − 1.0 = <strong>19.0 元/股<\/strong><\/div>", "answer": "19.0 元/股", "tip": "口袋里多了 1 元现金，股票跌了 1 元，合计还是 20 元——钱只是从左兜挪到右兜。"}, {"id": "ex_stock", "group": "calc", "name": "送红股除权参考价", "supplemented": true, "table_formula_html": "<i>P<\/i><sub>ex<\/sub> = <span class=\"frac\"><span class=\"num\"><i>P<\/i><sub>cum<\/sub><\/span><span class=\"den\">1 + <i>r<\/i><\/span><\/span>", "alt_html": "<i>r<\/i> = 每 1 股送出股数（如 10 送 2 则 <i>r<\/i>=0.2）", "desc": "股票股利后股价按比例下降（Q32）", "scene": "送红股 · 摊薄股价", "question": "某股票登记日收盘价 12 元/股，实施“10 送 2”（送股率 20%）。理论除权参考价是多少？", "givens": ["P_cum = 12 元", "r = 0.2"], "steps_html": "<div class=\"step-item\"><i>P<\/i><sub>ex<\/sub> = <span class=\"frac\"><span class=\"num\">12<\/span><span class=\"den\">1 + 0.2<\/span><\/span> = <strong>10.0 元/股<\/strong><\/div>", "answer": "10.0 元/股", "tip": "原持 10 股值 120 元，送股后 12 股×10 元还是 120 元，股东总财富不变！"}, {"id": "split_price", "group": "calc", "name": "股票分割后每股指标", "supplemented": true, "table_formula_html": "新面值/新价 = <span class=\"frac\"><span class=\"num\">原值<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>", "alt_html": "<i>k<\/i> = 拆股倍数（1 拆 <i>k<\/i>）；股数 × <i>k<\/i>", "desc": "不改权益各项目金额（Q9、Q55、Q70 修订）", "scene": "1 拆 2 · 降低门槛", "question": "某高价股面值 1 元、市价 10 元，实施“1 拆 2”股票分割。拆分后每股面值与理论股价各是多少？", "givens": ["原面值 = 1 元", "原市价 = 10 元, k = 2"], "steps_html": "<div class=\"step-item\">新面值 = 1 ÷ 2 = <strong>0.50 元<\/strong>；理论市价 = 10 ÷ 2 = <strong>5.00 元<\/strong><\/div>", "answer": "面值 0.50 元，理论股价 5.00 元", "tip": "拆股把一块大披萨切成更多小块，吸引小散户买入，但披萨本身没变大！"}, {"id": "repurch_eps", "group": "calc", "name": "股票回购后 EPS", "supplemented": true, "table_formula_html": "<i>EPS<\/i><sub>1<\/sub> = <span class=\"frac\"><span class=\"num\"><i>NI<\/i><\/span><span class=\"den\"><i>N<\/i><sub>0<\/sub> − Δ<i>N<\/i><\/span><\/span>", "alt_html": "流通股数减少，EPS 通常上升", "desc": "对应回购动机“提高 EPS”（Q5 修订）", "scene": "股份回购 · 浓缩收益", "question": "公司净利润 1,000 万元，原总股本 1,000 万股，现回购并注销 200 万股。EPS 怎么变？", "givens": ["NI = 1,000 万", "N₀ = 1,000 → 800 万股"], "steps_html": "<div class=\"step-item\">原 EPS = <span class=\"frac\"><span class=\"num\">1,000<\/span><span class=\"den\">1,000<\/span><\/span> = 1.00 元 → 新 EPS = <span class=\"frac\"><span class=\"num\">1,000<\/span><span class=\"den\">800<\/span><\/span> = <strong>1.25 元<\/strong>（+25%）<\/div>", "answer": "由 1.00 元升至 1.25 元（+25%）", "tip": "回购是公司用闲钱把自己的股份买回来减少分母，直接推高每股收益。"}, {"id": "stock_vs_split", "group": "rule", "name": "股票股利 vs 股票分割", "supplemented": false, "table_formula_html": "同：总权益不变；异：<strong>面值 / 权益科目 / 审批<\/strong>", "alt_html": "分割降面值、董事会；送股结转未分配、股东大会", "desc": "Q70【修订】核心简答比较", "scene": "高频对比 · Q70 修订", "question": "简答自测：小李说“股票分割和股票股利一模一样，都要开股东大会、都要把未分配利润转进股本。”对吗？", "givens": ["原题对应：Q70【修订】"], "steps_html": "<div class=\"step-item\">不对！<strong>股票分割<\/strong>降面值、不改权益内部任何科目、通常董事会批准、非利润分配；<strong>股票股利<\/strong>不降面值、结转未分配利润至股本、须股东大会审议、属利润分配。<\/div>", "answer": "错误（混淆了面值、权益科目与审批层级）", "tip": "在下方「股票股利 vs 股票分割」模拟器点一下就能直观看到两者柱图差别！"}, {"id": "stock_vs_cap", "group": "rule", "name": "股票股利 vs 资本公积转增", "supplemented": false, "table_formula_html": "同：股本增；异：减<strong>未分配利润<\/strong> vs 减<strong>资本公积<\/strong>", "alt_html": "均不改变资产、负债与股东持股比例", "desc": "区分两者资金结转源头（Q13、Q31）", "scene": "权益搬家 · 源头不同", "question": "上市公司宣布“每 10 股转增 3 股”，这会让公司的未分配利润减少吗？", "givens": ["原题对应：Q13、Q31"], "steps_html": "<div class=\"step-item\">资本公积转增是从<strong>资本公积<\/strong>搬钱进股本，不动未分配利润（只有送红股/股票股利才减未分配利润）。<\/div>", "answer": "不会（减少的是资本公积）", "tip": "一句话记死：送股扣“未分配利润”，转增扣“资本公积”，拆股谁都不扣！"}, {"id": "treasury_rule", "group": "rule", "name": "回购库藏股规则与动机", "supplemented": false, "table_formula_html": "可注销或作<strong>库藏股<\/strong>持有（不分红、无表决）", "alt_html": "动机<strong>不含<\/strong>“增加公司注册资本”", "desc": "Q5 &amp; Q35【修订】双考点（Q47）", "scene": "库藏股 · 修订合并", "question": "上市公司回购 100 万股存入库藏股准备做员工股权激励。年底公司每 10 股派现 2 元时，这 100 万股能领到 20 万元分红吗？", "givens": ["身份：库藏股（Q35 修订、Q47）"], "steps_html": "<div class=\"step-item\">依法回购并由公司持有的库藏股，<strong>不享有表决权，也不参与利润分配<\/strong>。<\/div>", "answer": "不能（库藏股不参与分红与表决）", "tip": "公司总不能自己给自己发股利！"}];
+  const modal = document.getElementById("formulaModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBadges = document.getElementById("modalBadges");
+  const modalFormula = document.getElementById("modalFormula");
+  const modalQuestion = document.getElementById("modalQuestion");
+  const modalGivens = document.getElementById("modalGivens");
+  const toggleSolBtn = document.getElementById("toggleSolBtn");
+  const modalSolution = document.getElementById("modalSolution");
+  const modalSteps = document.getElementById("modalSteps");
+  const modalAnswer = document.getElementById("modalAnswer");
+  const modalTip = document.getElementById("modalTip");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const prevBtn = document.getElementById("prevFormulaBtn");
+  const nextBtn = document.getElementById("nextFormulaBtn");
+
+  let currentIdx = -1;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    const f = FORMULAS[idx];
+    if (!f) return;
+    currentIdx = idx;
+
+    const badges = [
+      `<span class="badge badge-demo">[自编演示题]</span>`,
+      `<span class="badge badge-scene">${f.scene}</span>`
+    ];
+    if (f.supplemented) {
+      badges.unshift(`<span class="badge badge-sup">[补全]</span>`);
+    }
+    modalBadges.innerHTML = badges.join("");
+    modalTitle.textContent = f.name;
+    modalFormula.innerHTML = f.modal_formula_html || f.table_formula_html;
+    modalQuestion.innerHTML = f.question;
+    modalGivens.innerHTML = f.givens.map(g => `<span class="given-chip">${g}</span>`).join("");
+
+    modalSolution.classList.remove("show");
+    toggleSolBtn.textContent = "显示分步解析";
+
+    modalSteps.innerHTML = f.steps_html;
+    modalAnswer.innerHTML = "最终答案：" + f.answer;
+    modalTip.innerHTML = "直觉提示：" + f.tip;
+
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= FORMULAS.length - 1;
+  }
+
+  function openModalById(fid, triggerEl) {
+    const idx = FORMULAS.findIndex(item => item.id === fid);
+    if (idx === -1) return;
+    lastTrigger = triggerEl || null;
+    renderModal(idx);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", () => openModalById(row.dataset.fid, row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModalById(row.dataset.fid, row);
+      }
+    });
+  });
+
+  toggleSolBtn.addEventListener("click", () => {
+    const opened = modalSolution.classList.toggle("show");
+    toggleSolBtn.textContent = opened ? "收起分步解析" : "显示分步解析";
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIdx > 0) renderModal(currentIdx - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft" && currentIdx > 0) renderModal(currentIdx - 1);
+    if (e.key === "ArrowRight" && currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  const allDetails = () => document.querySelectorAll("details.ans-box");
+  const expandBtn = document.getElementById("expandAllBtn");
+  const collapseBtn = document.getElementById("collapseAllBtn");
+  if (expandBtn) expandBtn.addEventListener("click", () => allDetails().forEach(d => d.open = true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => allDetails().forEach(d => d.open = false));
+
+  // Mask Formula Recall Toggle
+  const formulasSec = document.getElementById("formulas");
+  const maskToggleBtn = document.getElementById("maskToggleBtn");
+  if (formulasSec && maskToggleBtn) {
+    const maskCells = () => formulasSec.querySelectorAll(".formula-row td.col-formula, .formula-row td.col-alt");
+    maskToggleBtn.addEventListener("click", () => {
+      const on = formulasSec.classList.toggle("mask-on");
+      maskToggleBtn.classList.toggle("active", on);
+      maskToggleBtn.setAttribute("aria-pressed", String(on));
+      maskToggleBtn.textContent = on ? "退出遮盖自测" : "遮盖公式自测";
+      maskCells().forEach(td => td.classList.remove("revealed"));
+    });
+    maskCells().forEach(td => {
+      td.addEventListener("click", e => {
+        if (!formulasSec.classList.contains("mask-on")) return;
+        e.stopPropagation();
+        td.classList.toggle("revealed");
+      });
+    });
+  }
+
+  // Stock Dividend vs Stock Split — Fixed-Axis Equity Stacked Bar Simulator
+  const eqModeBtns = document.querySelectorAll("#divModeToggle .seg-btn");
+  const divCtrlRate = document.getElementById("divCtrlRate");
+  const divCtrlSplit = document.getElementById("divCtrlSplit");
+  const divBasisRow = document.getElementById("divBasisRow");
+  const dvRate = document.getElementById("dvRate");
+  const dvSplit = document.getElementById("dvSplit");
+  const dvPrice = document.getElementById("dvPrice");
+  const dvNI = document.getElementById("dvNI");
+  const dvRateVal = document.getElementById("dvRateVal");
+  const dvSplitVal = document.getElementById("dvSplitVal");
+  const dvPriceVal = document.getElementById("dvPriceVal");
+  const dvNIVal = document.getElementById("dvNIVal");
+  const dvShares = document.getElementById("dvShares");
+  const dvPar = document.getElementById("dvPar");
+  const dvEPS = document.getElementById("dvEPS");
+  const dvExP = document.getElementById("dvExP");
+  const dvEqTot = document.getElementById("dvEqTot");
+  const dvEqNote = document.getElementById("dvEqNote");
+  const dvHint = document.getElementById("dvHint");
+
+  const eqGrid = document.getElementById("eqGrid");
+  const eqBaseCap = document.getElementById("eqBaseCap");
+  const eqBaseRes = document.getElementById("eqBaseRes");
+  const eqBaseRet = document.getElementById("eqBaseRet");
+  const eqCurCap = document.getElementById("eqCurCap");
+  const eqCurRes = document.getElementById("eqCurRes");
+  const eqCurRet = document.getElementById("eqCurRet");
+  const eqCurTitle = document.getElementById("eqCurTitle");
+  const eqLegRet = document.getElementById("eqLegRet");
+  const eqLegRes = document.getElementById("eqLegRes");
+  const eqLegCap = document.getElementById("eqLegCap");
+
+  const EQ_BASE = { cap: 1000, res: 2000, ret: 3000, shares: 1000, par: 1.0 };
+  const EQ_PLOT = { yTop: 22, yBot: 184, yMax: 7000 };
+  let eqMode = "base";
+
+  function eqH(v) {
+    return (Math.max(0, v) / EQ_PLOT.yMax) * (EQ_PLOT.yBot - EQ_PLOT.yTop);
+  }
+
+  function setStack(capEl, resEl, retEl, cap, res, ret) {
+    const hc = eqH(cap);
+    const hr = eqH(res);
+    const ht = eqH(ret);
+    const yCap = EQ_PLOT.yBot - hc;
+    const yRes = yCap - hr;
+    const yRet = yRes - ht;
+    capEl.setAttribute("y", yCap.toFixed(1));
+    capEl.setAttribute("height", hc.toFixed(1));
+    resEl.setAttribute("y", yRes.toFixed(1));
+    resEl.setAttribute("height", hr.toFixed(1));
+    retEl.setAttribute("y", yRet.toFixed(1));
+    retEl.setAttribute("height", ht.toFixed(1));
+  }
+
+  function initEqSvg() {
+    const parts = [];
+    for (const tv of [0, 1500, 3000, 4500, 6000, 7000]) {
+      const gy = (EQ_PLOT.yBot - eqH(tv)).toFixed(1);
+      if (tv > 0) parts.push(`<line x1="74" y1="${gy}" x2="514" y2="${gy}" stroke="#efeae2" stroke-width="1"/>`);
+      parts.push(`<text x="66" y="${(Number(gy) + 3.5).toFixed(1)}" font-size="9.8" fill="#8b877f" text-anchor="end">${tv}</text>`);
+    }
+    eqGrid.innerHTML = parts.join("");
+    setStack(eqBaseCap, eqBaseRes, eqBaseRet, EQ_BASE.cap, EQ_BASE.res, EQ_BASE.ret);
+  }
+
+  function updateDiv() {
+    const rPct = Number(dvRate.value);
+    const kSplit = Number(dvSplit.value);
+    const pCum = Number(dvPrice.value);
+    const ni = Number(dvNI.value);
+    const basisEl = document.querySelector('input[name="dvBasis"]:checked');
+    const basis = basisEl ? basisEl.value : "par";
+
+    dvRateVal.textContent = rPct + "%";
+    dvSplitVal.textContent = `1 拆 ${kSplit}`;
+    dvPriceVal.textContent = pCum + " 元";
+    dvNIVal.textContent = ni + " 万";
+
+    divCtrlRate.style.display = eqMode === "split" ? "none" : "block";
+    divCtrlSplit.style.display = eqMode === "split" ? "block" : "none";
+    divBasisRow.style.display = eqMode === "stock" ? "flex" : "none";
+
+    let cap = EQ_BASE.cap, res = EQ_BASE.res, ret = EQ_BASE.ret;
+    let shares = EQ_BASE.shares, par = EQ_BASE.par, exP = pCum;
+    let title = "基准方案", note = "总权益锁定不变", hint = "";
+
+    if (eqMode === "base") {
+      hint = "基准状态：总股本 1,000 万股（面值 1 元），股本 1,000 + 资本公积 2,000 + 未分配利润 3,000 = 6,000 万元。";
+    } else if (eqMode === "stock") {
+      const addShares = EQ_BASE.shares * (rPct / 100);
+      shares = EQ_BASE.shares + addShares;
+      exP = pCum / (1 + rPct / 100);
+      if (basis === "mkt") {
+        const deduct = addShares * pCum;
+        if (deduct > EQ_BASE.ret) {
+          cap = EQ_BASE.cap + addShares;
+          ret = 0;
+          res = EQ_BASE.res + (EQ_BASE.ret - addShares);
+          note = "提示：未分配利润不足按市价全额转增";
+        } else {
+          cap = EQ_BASE.cap + addShares;
+          res = EQ_BASE.res + (deduct - addShares);
+          ret = EQ_BASE.ret - deduct;
+          note = "权益内部重排，总额仍为 6,000 万";
+        }
+        title = `送股 ${rPct}%（市价）`;
+        hint = `按市价 ${pCum} 元记账：增加股本 ${addShares.toFixed(0)} 万、增加资本公积 ${((addShares*pCum - addShares) <= EQ_BASE.ret - addShares ? (addShares*(pCum-1)) : (EQ_BASE.ret - addShares)).toFixed(0)} 万，扣减未分配利润；每股面值不变（1.00 元），需股东大会审议。`;
+      } else {
+        cap = EQ_BASE.cap + addShares;
+        res = EQ_BASE.res;
+        ret = EQ_BASE.ret - addShares;
+        title = `送股 ${rPct}%（面值）`;
+        hint = `按面值 1 元记账：未分配利润 −${addShares.toFixed(0)} 万 → 股本 +${addShares.toFixed(0)} 万；总权益 6,000 万不变、面值不变，属于利润分配（须股东大会批准）。`;
+      }
+    } else {
+      shares = EQ_BASE.shares * kSplit;
+      par = EQ_BASE.par / kSplit;
+      exP = pCum / kSplit;
+      title = `股票分割（1拆${kSplit}）`;
+      note = "各权益明细与总额完全不动";
+      hint = `股票分割（1 拆 ${kSplit}）：股本 / 资本公积 / 未分配利润一分不动，只将每股面值降至 ${par.toFixed(2)} 元、股数翻至 ${shares.toLocaleString("zh-CN")} 万股；通常仅需董事会批准，非利润分配（Q70 修订）。`;
+    }
+
+    const total = cap + res + ret;
+    dvShares.textContent = shares.toLocaleString("zh-CN") + " 万股";
+    dvPar.textContent = `每股面值 ${par.toFixed(2)} 元`;
+    dvEPS.textContent = (ni / shares).toFixed(3) + " 元";
+    dvExP.textContent = exP.toFixed(2) + " 元";
+    dvEqTot.textContent = total.toLocaleString("zh-CN") + " 万";
+    dvEqNote.textContent = note;
+    dvHint.textContent = hint;
+
+    setStack(eqCurCap, eqCurRes, eqCurRet, cap, res, ret);
+    eqCurTitle.textContent = `${title}（${total.toLocaleString("zh-CN")}）`;
+    eqLegRet.textContent = ret.toLocaleString("zh-CN");
+    eqLegRes.textContent = res.toLocaleString("zh-CN");
+    eqLegCap.textContent = cap.toLocaleString("zh-CN");
+  }
+
+  initEqSvg();
+  eqModeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      eqModeBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      eqMode = btn.dataset.mode;
+      updateDiv();
+    });
+  });
+  [dvRate, dvSplit, dvPrice, dvNI].forEach(el => el.addEventListener("input", updateDiv));
+  document.querySelectorAll('input[name="dvBasis"]').forEach(r => r.addEventListener("change", updateDiv));
+  updateDiv();
+
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 7;
+  const QB_STORAGE_KEY = "cfnote_qb_ch7";
+  const QB_REV_TAGS = 4;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "下列各项中，（ ）是确定投资者是否有权领取本次股利的日期。", "options": {"A": "宣告日", "B": "股权登记日", "C": "除息日", "D": "股利发放日"}, "answer": "B", "analysis": "股权登记日是确定股东是否有权领取本次股利的日期，登记日在册的股东可领取股利。", "is_revised": false}, {"id": 2, "type": "单选", "stem": "对“一鸟在手”理论提出批评的主要理由是( )。", "options": {"A": "该理论混淆了投资决策和股利政策对公司风险的不同影响", "B": "投资者偏好现金股利不符合实际情况", "C": "税收差异不会对股利分配产生影响", "D": "投资者实际上更喜欢资本利得收益"}, "answer": "A", "analysis": "“一鸟在手”理论混淆了投资决策和股利政策对公司风险的不同影响，是其主要缺陷。", "is_revised": false}, {"id": 3, "type": "单选", "stem": "下列股票回购方式中，不需要支付大量现金的是( )。", "options": {"A": "公开市场回购", "B": "要约回购", "C": "协议回购", "D": "转换回购"}, "answer": "D", "analysis": "转换回购是用债券或优先股换取股东手中的普通股，不需要支付大量现金。", "is_revised": false}, {"id": 4, "type": "单选", "stem": "下列股利政策中，属于一种投资优先的股利政策的是( )。", "options": {"A": "剩余股利政策", "B": "固定股利政策", "C": "固定股利支付率政策", "D": "低正常股利加额外股利政策"}, "answer": "A", "analysis": "剩余股利政策是投资优先的股利政策：先满足投资所需权益资本，剩余部分才发放股利。", "is_revised": false}, {"id": 5, "type": "单选", "stem": "公司进行股票回购的动机不包括( )。", "options": {"A": "为股东避税", "B": "增加公司注册资本", "C": "传递股价被低估的信号", "D": "减少公司自由现金流量"}, "answer": "B", "analysis": "课程课件所列回购动机包括传递股价低估信号、为股东避税、减少自由现金流量、反敌意并购、优化资本回报（提高EPS）等；增加公司注册资本不属于回购动机，故选B。【修订】原B“提高每股收益”属于课件列明的回购动机，不能作为“不包括”项，已替换选项。", "is_revised": true}, {"id": 6, "type": "单选", "stem": "某公司年初未分配利润为200万元，本年实现净利润500万元，按10%提取法定公积金，按5%提取任意公积金，则本年可供投资者分配的利润为（ ）万元。", "options": {"A": "500", "B": "625", "C": "700", "D": "425"}, "answer": "B", "analysis": "可供投资者分配利润=年初未分配利润200+净利润500−提取公积75=625万元。", "is_revised": false}, {"id": 7, "type": "单选", "stem": "下列关于库藏股的论述中，正确的是( )。", "options": {"A": "我国上市公司回购股票不可以作为库藏股", "B": "库藏股不能用于实施股权激励计划", "C": "公司可以长期持有库藏股", "D": "库藏股不能享有与正常的普通股相同的权利"}, "answer": "D", "analysis": "库藏股不享有普通股的表决权、股利分配权等相同权利。", "is_revised": false}, {"id": 8, "type": "单选", "stem": "公司发生年度亏损，用下一年度税前利润不足弥补时，可以在( )年内延续弥补。", "options": {"A": "2", "B": "3", "C": "5", "D": "10"}, "answer": "C", "analysis": "按税法规定，企业年度亏损可在以后连续5年内用税前利润弥补。", "is_revised": false}, {"id": 9, "type": "单选", "stem": "下列关于股票分割的论述中，正确的是( )。", "options": {"A": "股票分割可以增加股东财富", "B": "股票分割不会使股票价格下降", "C": "股票分割可使股票股数增加，但股票面值不变", "D": "股票分割不会影响资产负债表中股东权益各项金额的变化"}, "answer": "D", "analysis": "股票分割使股数增加、每股面值下降，股东权益总额及各项金额均不变。", "is_revised": false}, {"id": 10, "type": "单选", "stem": "某公司年初未分配利润为-80万元，本年实现净利润300万元。公司按规定先弥补以前年度亏损，再按10%提取法定公积金，则本年提取的法定公积金为（ ）万元。", "options": {"A": "30", "B": "22", "C": "20", "D": "8"}, "answer": "B", "analysis": "先弥补亏损80万元，剩余220万元按10%提取法定公积金=22万元。", "is_revised": false}, {"id": 11, "type": "单选", "stem": "法定公积金累计达到公司注册资本的( )时，可以不再提取。", "options": {"A": "10%", "B": "25%", "C": "30%", "D": "50%"}, "answer": "D", "analysis": "法定公积金累计额达到注册资本50%时，可以不再提取。", "is_revised": false}, {"id": 12, "type": "单选", "stem": "公司提取的公积金不能用于( )。", "options": {"A": "弥补亏损", "B": "扩大生产经营", "C": "增加注册资本", "D": "集体福利支出"}, "answer": "D", "analysis": "公积金可用于弥补亏损、扩大生产经营、转增股本，不能用于集体福利支出。", "is_revised": false}, {"id": 13, "type": "单选", "stem": "下列各项中，关于股票股利与资本公积转增资本的共同点，表述正确的是（ ）", "options": {"A": "两者都会使公司股本增加", "B": "两者都会使公司资产增加", "C": "两者都会使股东持股比例上升", "D": "两者都会使公司负债减少"}, "answer": "A", "analysis": "股票股利和资本公积转增资本都会使股本增加；资本公积转增不减少未分配利润，两者都不改变资产和负债。", "is_revised": false}, {"id": 14, "type": "单选", "stem": "企业的法定公积金应当从( )中提取。", "options": {"A": "利润总额", "B": "税后利润", "C": "营业利润", "D": "营业收入"}, "answer": "B", "analysis": "法定公积金从税后利润中提取。", "is_revised": false}, {"id": 15, "type": "单选", "stem": "下列股利政策中，能够使股利支付水平与公司盈利状况密切相关的是( )。", "options": {"A": "固定股利政策", "B": "剩余股利政策", "C": "固定股利支付率政策", "D": "稳定增长股利政策"}, "answer": "C", "analysis": "固定股利支付率政策下股利=净利润×固定比率，与盈利状况密切相关。", "is_revised": false}, {"id": 16, "type": "单选", "stem": "股利政策产生顾客效应的重要原因是( )。", "options": {"A": "投资者的偏好不同", "B": "投资者的风险承受力不同", "C": "投资者的边际税率不同", "D": "公司的风险水平不同"}, "answer": "C", "analysis": "投资者边际税率不同，对股利和资本利得的偏好不同，从而形成顾客效应。", "is_revised": false}, {"id": 17, "type": "多选", "stem": "关于法定公积金和任意公积金，下列说法正确的有（ ）。", "options": {"A": "法定公积金按规定的比例提取", "B": "任意公积金由公司自行决定是否提取及提取比例", "C": "提取公积金会减少可供投资者分配的利润", "D": "任意公积金的提取具有法律强制性"}, "answer": "ABC", "analysis": "法定公积金按规定比例提取，任意公积金由公司自行决定是否提取及比例，提取公积都会减少可供投资者分配利润；任意公积金无法定强制性，D错。", "is_revised": false}, {"id": 18, "type": "多选", "stem": "股票回购的方式主要有( )。", "options": {"A": "公开市场回购", "B": "要约回购", "C": "协议回购", "D": "强制回购", "E": "转换回购"}, "answer": "ABCE", "analysis": "股票回购方式有公开市场回购、要约回购、协议回购和转换回购，没有“强制回购”。", "is_revised": false}, {"id": 19, "type": "多选", "stem": "公司进行股票回购的动机主要有( )。", "options": {"A": "传递股价被低估的信号", "B": "为股东避税", "C": "减少公司自由现金流量", "D": "预防或抵制敌意并购", "E": "增加股东财富"}, "answer": "ABCD", "analysis": "回购动机：传递股价低估信号、为股东避税、减少自由现金流量、预防或抵制敌意并购；回购不会直接增加股东财富，E错。", "is_revised": false}, {"id": 20, "type": "多选", "stem": "在股份有限公司中，与股利政策有关的代理问题主要有( )。", "options": {"A": "股东与经理之间的代理问题", "B": "经理与职工之间的代理问题", "C": "股东与债权人之间的代理问题", "D": "经理与政府之间的代理问题", "E": "控股股东与中小股东之间的代理问题"}, "answer": "ACE", "analysis": "与股利政策有关的代理问题：股东与经理、股东与债权人、控股股东与中小股东之间的代理问题。", "is_revised": false}, {"id": 21, "type": "多选", "stem": "公司进行股票分割的主要动机有( )。", "options": {"A": "通过股票分割降低股票价格", "B": "向投资者传递未来业绩增长的信号", "C": "为以后发行新股筹资做准备", "D": "增加股本总额", "E": "为股东增加财富"}, "answer": "ABC", "analysis": "股票分割动机：降低股票价格、传递业绩增长信号、为发行新股做准备；股票分割不增加股本总额，也不直接增加股东财富。", "is_revised": false}, {"id": 22, "type": "多选", "stem": "影响股利政策的因素有( )。", "options": {"A": "法律因素", "B": "债务契约因素", "C": "公司自身因素", "D": "股东因素", "E": "行业因素"}, "answer": "ABCDE", "analysis": "影响股利政策的因素包括法律因素、债务契约因素、公司自身因素、股东因素和行业等其他因素。", "is_revised": false}, {"id": 23, "type": "多选", "stem": "MM理论认为完全资本市场须符合的条件包括( )。", "options": {"A": "不存在交易成本和破产成本", "B": "没有信息成本，且信息是对称的", "C": "证券交易没有政府或其他限制", "D": "市场是完全竞争的", "E": "没有不对称税负"}, "answer": "ABCDE", "analysis": "MM完全资本市场假设：无交易成本和破产成本、信息对称无信息成本、无交易限制、完全竞争、无不对称税负等。", "is_revised": false}, {"id": 24, "type": "多选", "stem": "公司提取的公积金可以用于( )。", "options": {"A": "弥补亏损", "B": "扩大生产经营", "C": "转增公司股本", "D": "转增公司资本公积", "E": "分配股利"}, "answer": "ABC", "analysis": "公积金可用于弥补亏损、扩大生产经营、转增股本；不能用于分配股利，也不是转增资本公积。", "is_revised": false}, {"id": 25, "type": "多选", "stem": "下列关于自由现金流量的论述中，正确的有( )。", "options": {"A": "自由现金流量是经理可以随意支配的现金", "B": "自由现金流量是公司持有的超过投资所有净现值为正的项目所需资本的剩余现金", "C": "自由现金流量留在公司内部不能为公司创造价值", "D": "公司留有大量的自由现金流量有利于增加股东未来收益", "E": "公司将自由现金流量以现金股利的形式分配给股东更符合股东的利益"}, "answer": "BCE", "analysis": "自由现金流量是超过所有净现值正项目所需资本的剩余现金，留在公司内部不能创造价值，以现金股利分配给股东更符合股东利益；经理不能随意支配，A错，D错。", "is_revised": false}, {"id": 26, "type": "多选", "stem": "下列股利理论中，属于股利相关理论的有( )。", "options": {"A": "MM股利理论", "B": "“一鸟在手”理论", "C": "税收差别理论", "D": "信号传递理论", "E": "代理理论"}, "answer": "BCDE", "analysis": "股利相关理论包括“一鸟在手”理论、税收差别理论、信号传递理论和代理理论；MM股利理论属于股利无关理论。", "is_revised": false}, {"id": 27, "type": "多选", "stem": "公司股利政策的内容主要包括( )。", "options": {"A": "股利分配的形式", "B": "股利支付率的确定", "C": "每股股利额的确定", "D": "股利分配的时间", "E": "股利分配的对象"}, "answer": "ABCD", "analysis": "股利政策内容包括股利分配形式、股利支付率的确定、每股股利额的确定和股利分配时间。", "is_revised": false}, {"id": 28, "type": "多选", "stem": "影响股利政策的法律因素主要有( )。", "options": {"A": "企业积累的约束", "B": "企业利润的约束", "C": "资本保全的约束", "D": "偿债能力的约束", "E": "筹资能力的约束"}, "answer": "ABCD", "analysis": "影响股利政策的法律因素包括企业积累约束、企业利润约束、资本保全约束和偿债能力约束；筹资能力属于公司自身因素。", "is_revised": false}, {"id": 29, "type": "多选", "stem": "我国股份有限公司可以采取的股利形式包括( )。", "options": {"A": "现金股利", "B": "股票股利", "C": "财产股利", "D": "负债股利", "E": "资产股利"}, "answer": "AB", "analysis": "我国股份有限公司可采取的股利形式为现金股利和股票股利；财产股利、负债股利、资产股利一般不允许。", "is_revised": false}, {"id": 30, "type": "多选", "stem": "公司常用的股利政策类型包括( )。", "options": {"A": "剩余股利政策", "B": "固定股利政策", "C": "稳定增长股利政策", "D": "固定股利支付率政策", "E": "低正常股利加额外股利政策"}, "answer": "ABCDE", "analysis": "常用股利政策：剩余股利政策、固定股利政策、稳定增长股利政策、固定股利支付率政策、低正常股利加额外股利政策。", "is_revised": false}, {"id": 31, "type": "多选", "stem": "股票股利与资本公积转增资本的相同点包括（ ）。", "options": {"A": "均不改变股东持股比例", "B": "均不改变公司资产总额", "C": "均使股本增加", "D": "均使未分配利润减少"}, "answer": "ABC", "analysis": "两者都不改变股东持股比例、不改变资产总额、使股本增加；资本公积转增不减少未分配利润，D错。", "is_revised": false}, {"id": 32, "type": "多选", "stem": "下列关于股票股利说法中，正确的有( )。", "options": {"A": "发放股票股利可以增加股东财富", "B": "发放股票股利不会改变公司的股东权益总额", "C": "发放股票股利会增加公司的股本总额", "D": "发放股票股利不会增加公司的现金流出量", "E": "发放股票股利后股票价格不会下降"}, "answer": "BCD", "analysis": "股票股利不改变股东权益总额、增加股本总额、不增加现金流出；不增加股东财富，也不会使股价不降，A、E错。", "is_revised": false}, {"id": 33, "type": "判断", "stem": "公司的法定公积金是按利润总额的10%计提的。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "法定公积金应按税后利润（补亏后）的10%提取，不是按利润总额。", "is_revised": false}, {"id": 34, "type": "判断", "stem": "投资者只有在除息日之前购买股票，才能领取最近一次股利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股利宣告后，只有在股权登记日（除息日之前）登记在册的股东才有权领取股利。", "is_revised": false}, {"id": 35, "type": "判断", "stem": "根据我国有关法规的规定，上市公司回购股票既可以注销，也可以作为库藏股由公司持有。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "我国上市公司回购的股份可以依法注销，也可以作为库藏股在规定期限内持有，用于员工持股、股权激励或转换可转债等；库藏股不参与利润分配和表决，但不等于一律不得持有。【修订】原答案“错”与课件“注销或库藏持有”的口径冲突，改为“对”。", "is_revised": true}, {"id": 36, "type": "判断", "stem": "公司进行股票回购可以预防或抵制敌意并购。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "回购股份可减少流通在外股份、提高收购成本，从而预防或抵制敌意并购。", "is_revised": false}, {"id": 37, "type": "判断", "stem": "根据信号理论，公司回购股票主要是传递股价被低估的信号。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "信号理论认为管理层回购股票是向市场传递股价被低估的信号。", "is_revised": false}, {"id": 38, "type": "判断", "stem": "税收差别理论认为，公司实行较低的股利支付率政策可以给股东带来税收利益，有利于增加股东财富。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "税收差别理论认为资本利得税率较低，低股利支付率可带来税收利益、增加股东财富。", "is_revised": false}, {"id": 39, "type": "判断", "stem": "股份有限公司的股利分配预案应提交股东大会表决。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股利分配预案由董事会制定，须提交股东大会审议表决通过。", "is_revised": false}, {"id": 40, "type": "判断", "stem": "固定股利政策可以向投资者传递公司经营状况稳定的信息。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "固定股利政策传递公司经营稳定、对未来收益有信心的信息。", "is_revised": false}, {"id": 41, "type": "判断", "stem": "公司用公积金转增股本后，所留存的法定公积金不能低于转增前公司注册资本的25%。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公积金转增股本后，留存的法定公积金不得低于转增前注册资本的25%。", "is_revised": false}, {"id": 42, "type": "判断", "stem": "公司宣告发放现金股利时，应直接冲减股本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "宣告发放现金股利应冲减未分配利润、确认应付股利，不是直接冲减股本。", "is_revised": false}, {"id": 43, "type": "判断", "stem": "信号传递理论认为，股利政策包含了公司经营状况和未来发展前景的信息。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "信号传递理论认为股利水平包含公司经营状况和未来发展前景的信息。", "is_revised": false}, {"id": 44, "type": "判断", "stem": "公积金可以用于弥补亏损、扩大生产经营或者转增股本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公积金可用于弥补亏损、扩大生产经营或转增股本。", "is_revised": false}, {"id": 45, "type": "判断", "stem": "固定股利支付率政策可能会使各年股利波动较大。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "固定股利支付率下股利随净利润波动，各年股利额波动较大。", "is_revised": false}, {"id": 46, "type": "判断", "stem": "公司的现金流量会影响股利的分配。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公司现金流量状况是确定股利政策时必须考虑的因素之一。", "is_revised": false}, {"id": 47, "type": "判断", "stem": "股份有限公司依法回购的股份可以参与利润分配。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "公司回购并持有的股份不享有表决权，也不参与利润分配。", "is_revised": false}, {"id": 48, "type": "判断", "stem": "由于税收差异的存在，股利政策可以产生顾客效应。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "税收差异使不同投资者偏好不同股利政策，公司选择特定政策会吸引相应偏好的投资者，即顾客效应。", "is_revised": false}, {"id": 49, "type": "判断", "stem": "税收差别理论认为，由于不对称税率的存在，股利政策会影响公司价值和股票价格。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "税收差别理论认为不对称税率使股利政策影响公司价值和股价。", "is_revised": false}, {"id": 50, "type": "判断", "stem": "公司分派股票股利会增加现金流出量。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股票股利只把未分配利润转作股本，不涉及现金流出。", "is_revised": false}, {"id": 51, "type": "判断", "stem": "公司发生年度亏损可以在5年内用税前利润弥补。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "亏损可在以后连续5年内用税前利润弥补。", "is_revised": false}, {"id": 52, "type": "判断", "stem": "投资者在除息日购入股票无权领取本次股利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "除息日购入股票不再享有本次股利，股利归原股东。", "is_revised": false}, {"id": 53, "type": "判断", "stem": "公司采用股票股利进行股利分配，会减少公司的股东权益。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股票股利在股东权益内部结转，股东权益总额不变。", "is_revised": false}, {"id": 54, "type": "判断", "stem": "稳定增长股利政策适用于处于成长或成熟阶段的公司。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "稳定增长股利政策适用于经营稳定、处于成长或成熟阶段的公司。", "is_revised": false}, {"id": 55, "type": "判断", "stem": "股票分割可以增加股东财富。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股票分割只增加股数、降低每股面值和股价，不增加股东财富。", "is_revised": false}, {"id": 56, "type": "判断", "stem": "公司用股票回购的方式来代替发放现金股利，可以为股东带来税收利益。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股票回购带来资本利得，按资本利得税率纳税，通常低于股利所得税率，可带来税收利益。", "is_revised": false}, {"id": 57, "type": "判断", "stem": "“一鸟在手”理论认为，相对于资本利得，投资者更偏好现金股利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "“一鸟在手”理论认为投资者厌恶风险，偏好确定的现金股利胜于不确定的资本利得。", "is_revised": false}, {"id": 58, "type": "判断", "stem": "采取剩余股利政策，首先要确定企业的最佳资本结构。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "剩余股利政策第一步就是确定最佳资本结构及投资所需权益资本。", "is_revised": false}, {"id": 59, "type": "判断", "stem": "采取剩余股利政策可以保证公司各年的股利水平比较均衡。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "剩余股利政策下股利随投资机会和盈利波动，各年股利不均衡。", "is_revised": false}, {"id": 60, "type": "判断", "stem": "公司提取任意公积金是法律强制规定的股利分配程序。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "任意公积金的提取由股东大会/公司自行决定，不具法律强制性。", "is_revised": false}, {"id": 61, "type": "判断", "stem": "代理理论主张低股利支付率政策，认为提高现金股利不利于降低代理成本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "代理理论认为提高现金股利可减少经理滥用自由现金流、降低代理成本，主张较高股利支付率，题目说反了。", "is_revised": false}, {"id": 62, "type": "判断", "stem": "根据股利无关理论，公司未来是否分配股利和如何分配股利都不会影响公司目前的价值。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股利无关理论认为在完全资本市场下，股利政策不影响公司价值。", "is_revised": false}, {"id": 63, "type": "判断", "stem": "采用转换回购方式进行股票回购需要支付大量的现金。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "转换回购以债券等换取股票，不需支付大量现金；需要大量现金的是公开市场回购等。", "is_revised": false}, {"id": 64, "type": "判断", "stem": "投资者在宣告日以后购买股票就不会得到最近一次股利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "宣告日之后、除息日之前购买并登记在册的股东仍可领取本次股利，题目说法错误。", "is_revised": false}, {"id": 65, "type": "简答", "stem": "简述固定股利支付率政策制定的程序。", "options": {}, "answer": "先确定股利支付率；预测公司未来盈利和投资需求；按固定支付率计算各年应付股利；结合现金流量和资金状况确定具体分配方案并提交股东大会审议。", "analysis": "固定股利支付率政策即股利=净利润×固定比例，程序围绕“定比率—算股利—筹资金—审议”。", "is_revised": false}, {"id": 66, "type": "简答", "stem": "我国上市公司回购的股份可以用于什么用途？", "options": {}, "answer": "我国上市公司回购的股份可用于：减少注册资本（注销）；用于员工持股计划或股权激励；用于转换公司发行的可转换为股票的公司债券；为维护公司价值及股东权益所必需。", "analysis": "对照现行《公司法》回购股份的四种用途作答。", "is_revised": false}, {"id": 67, "type": "简答", "stem": "简述公司利润分配的程序。", "options": {}, "answer": "公司利润分配程序：①弥补以前年度亏损；②提取法定公积金（税后利润的10%，累计达注册资本50%可不再提）；③提取任意公积金（由股东大会决定）；④向股东分配利润。", "analysis": "顺序记“补亏→法定公积→任意公积→分配股利”。", "is_revised": false}, {"id": 68, "type": "简答", "stem": "股票回购的方式有哪些？", "options": {}, "answer": "股票回购方式：公开市场回购、要约回购、协议回购、转换回购。", "analysis": "按回购价格形成方式和支付手段区分四种。", "is_revised": false}, {"id": 69, "type": "简答", "stem": "什么是股利政策?股利政策主要包括哪些内容?", "options": {}, "answer": "股利政策是公司对股利分配有关事项所作的政策性安排，主要包括：股利分配形式、股利支付率的确定、每股股利额的确定、股利分配的时间等。", "analysis": "股利政策核心回答“分多少、怎么分、何时分”。", "is_revised": false}, {"id": 70, "type": "简答", "stem": "比较分析股票分割与股票股利。", "options": {}, "answer": "相同点：股票分割与股票股利都不改变股东权益总额和资产总额，不增加现金流出，不改变股东持股比例；都增加股份数量，并使每股收益和每股价格相应下降。不同点：股票分割降低每股面值，不改变股本、资本公积和留存收益等权益项目金额；股票股利不降低每股面值，按面值增加股本、减少未分配利润（留存收益），属于利润分配。股票分割通常只需董事会批准，股票股利需股东大会审议。【修订】原答案误把“股票股利与资本公积转增”当作比较对象，已重写为股票分割与股票股利的比较。", "analysis": "按“会计影响、面值变化、是否属于利润分配、决策程序”四点比较。【修订】原解析未直接回应题干。", "is_revised": true}, {"id": 71, "type": "简答", "stem": "公司进行股票回购有哪些主要动机?", "options": {}, "answer": "股票回购动机：向市场传递股价被低估的信号；为股东避税（资本利得税负较低）；减少公司自由现金流量、降低代理成本；预防或抵制敌意并购；用于股权激励或转换债券等。", "analysis": "五条动机：信号、避税、自由现金流、反并购、股权激励。", "is_revised": false}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+
+  let state = {
+    answers: {},     // qid -> { chosen: "A" | "AD" | "self", correct: true|false }
+    flagged: {},     // qid -> true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {
+      // Ignore offline file:// localStorage restrictions gracefully
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz"; // "quiz" | "memo"
+  const multiDraft = {};  // qid -> Set of chosen option keys
+  const subjOpen = {};    // qid -> true
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtText(str) {
+    return escHtml(str).replace(/\r?\n/g, "<br>");
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") {
+      return chosen === getJudgeLetter(q);
+    }
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    const done = ansKeys.length;
+    let objDone = 0, objOk = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++;
+        if (rec.correct) objOk++;
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML =
+      `已做 <strong>${done} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) {
+        typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+      }
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterType = btn.dataset.type;
+        renderAll();
+      });
+    });
+    document.getElementById("qbRevBtn").addEventListener("click", () => {
+      onlyRevised = !onlyRevised;
+      renderAll();
+    });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => {
+      onlyFlagged = !onlyFlagged;
+      renderAll();
+    });
+
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) {
+      badges += `<span class="badge badge-rev">【修订】</span>`;
+    }
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded
+        ? new Set(String(rec.chosen || "").toUpperCase().split(""))
+        : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) {
+          if (correctLetters.has(k)) cls += " correct";
+        } else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) {
+          cls += " selected";
+        }
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span>` +
+          `</div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button>` +
+          `</div>`;
+      }
+    } else {
+      // Subjective: 简答 / 计算
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) {
+        bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      }
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button>` +
+        `</div>`;
+    }
+
+    // Feedback / Analysis
+    let fbCls = "qb-feedback";
+    if (showAns) fbCls += " show";
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const fbHtml = `<div class="${fbCls}">` +
+      `<div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div>` +
+      `<div>${fmtText(q.analysis || "暂无解析")}</div>` +
+      `</div>`;
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head">` +
+      `<div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button>` +
+      `</div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      bodyHtml + fbHtml + `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    // Bind option clicks
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    // Bind multi submit
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) {
+          alert("请先至少勾选一个选项再提交核对。");
+          return;
+        }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind redo
+    listEl.querySelectorAll("[data-redo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.redo);
+        delete state.answers[qid];
+        delete multiDraft[qid];
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind subjective toggle
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.toggleSubj);
+        subjOpen[qid] = !subjOpen[qid];
+        renderAll();
+      });
+    });
+
+    // Bind self-rating (已掌握 / 待二刷)
+    listEl.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.rate);
+        const ok = btn.dataset.val === "ok";
+        state.answers[qid] = { chosen: "self", correct: ok };
+        if (ok) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind manual flag button
+    listEl.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.flag);
+        if (state.flagged[qid]) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+  }
+
+  // Mode toggle
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+
+  // Reset progress with confirmation
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Dual tab switch
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  // Init
+  loadState();
+  updateStats();
+  renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+</body>
+</html>

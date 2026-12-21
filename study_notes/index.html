@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C.F. NOTE · 财务管理复习笔记总目录</title>
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* ============================================================================
+ * C.F. NOTE — Valle Warm-Stone Gallery + Editorial Flat-List Dual-View Index
+ * Zero external dependencies. 100% offline capable.
+ * ============================================================================ */
+:root {
+  --stone: #F5F0E8;
+  --paper: #FAF9F5;
+  --hairline: #E6DFD8;
+  --hairline-strong: #D6CCC0;
+  --ink: #2E2925;
+  --muted: #665650;
+  --caption: #6E655E;
+  --accent: #CC785C;
+  --accent-dark: #A9583E;
+  --sage: #467353;
+  --taupe: #8E8B82;
+  --warn: #9B6B2F;
+
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Type-ratio bar colors (restrained warm palette) */
+  --t-single: #2E2925;
+  --t-multi: #CC785C;
+  --t-judge: #8E8B82;
+  --t-short: #D6CCC0;
+  --t-calc: #467353;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Gallery locks scroll to 1 full screen */
+html.view-gallery, html.view-gallery body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.view-list, html.view-list body {
+  min-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Anti-flash entrance animation */
+html.js .enter-item {
+  opacity: 0;
+  transform: translateY(10px);
+}
+html.js.ready .enter-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s cubic-bezier(.22,.61,.36,1), transform 1s cubic-bezier(.22,.61,.36,1);
+}
+html.js.ready .enter-d1 { transition-delay: 0.08s; }
+html.js.ready .enter-d2 { transition-delay: 0.16s; }
+html.js.ready .enter-d3 { transition-delay: 0.24s; }
+
+/* ============================================================================
+ * Fixed Minimal Top-Left Identity & Pure-Text Nav
+ * ============================================================================ */
+.masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 24px 36px 14px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+html.view-list .masthead {
+  background: rgba(245, 240, 232, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+  pointer-events: auto;
+}
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  pointer-events: auto;
+}
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--caption);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.serif-mix {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.01em;
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  pointer-events: auto;
+}
+.nav-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 0 3px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.nav-btn:hover, .nav-btn:focus-visible {
+  color: var(--ink);
+  outline: none;
+}
+.nav-btn.active {
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+}
+.nav-sep {
+  width: 1px;
+  height: 11px;
+  background: var(--hairline-strong);
+}
+
+/* Tiny Exam Date Popover */
+.date-popover {
+  position: fixed;
+  top: 84px;
+  left: 36px;
+  z-index: 45;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  padding: 14px 16px;
+  width: 268px;
+  display: none;
+}
+.date-popover.open { display: block; }
+.date-pop-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.date-pop-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.date-pop-row input[type="date"] {
+  flex: 1;
+  border: 1px solid var(--hairline);
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  padding: 5px 8px;
+}
+.date-pop-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--caption);
+}
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-link-btn:hover { color: var(--ink); }
+
+/* ============================================================================
+ * VIEW 1: VALLE WARM-STONE GALLERY + PURE CSS 3D INFINITE DRUM
+ * ============================================================================ */
+#galleryView {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  background: radial-gradient(
+    ellipse 62% 78% at 71% 50%,
+    #FAF6F0 0%,
+    #F7F2EA 36%,
+    #EFE7DB 72%,
+    #E8DFD2 100%
+  );
+}
+/* Subtle vertical warm ambient depth ellipse behind the 3D cylinder */
+#galleryView::before {
+  content: "";
+  position: absolute;
+  left: 71%;
+  top: 50%;
+  width: min(46vw, 560px);
+  height: 92vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(46, 41, 37, 0.055) 0%,
+    rgba(46, 41, 37, 0.025) 42%,
+    rgba(46, 41, 37, 0) 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+/* Ultra-faint inline SVG paper grain overlay (zero external dependencies) */
+#galleryView::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 18;
+}
+html.view-list, html.view-list body {
+  background: var(--paper);
+}
+html.view-list #galleryView { display: none; }
+
+/* Left editorial info panel */
+.gallery-info {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-48%);
+  width: min(44vw, 490px);
+  z-index: 10;
+  pointer-events: auto;
+}
+.g-chapter-swap {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.g-chapter-swap.swapping {
+  opacity: 0;
+  transform: translateY(5px);
+}
+.g-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.g-num {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+.g-denom {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--caption);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.g-stars {
+  margin-left: 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.g-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.g-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--caption);
+  letter-spacing: 0.01em;
+  margin: 0 0 14px;
+}
+.g-summary {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 22px;
+  max-width: 440px;
+}
+.g-stats-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--caption);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.g-stats-line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.g-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--taupe);
+  display: inline-block;
+}
+.g-dot.rev { background: var(--accent); }
+.g-dot.cat-calc { background: var(--accent); }
+.g-dot.cat-fund { background: var(--sage); }
+.g-rev-tag {
+  font-size: 12px;
+  color: var(--sage);
+  font-weight: 500;
+}
+.g-rev-tag.none { color: var(--caption); font-weight: 400; }
+
+/* 4px hairline type-ratio bar */
+.type-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--hairline);
+  display: flex;
+  overflow: hidden;
+}
+.type-seg { height: 100%; }
+.type-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+.type-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tl-sw {
+  width: 7px;
+  height: 3px;
+  display: inline-block;
+}
+
+.g-progress {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.g-progress strong { color: var(--ink); font-weight: 600; }
+
+.g-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--accent);
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+.g-cta:hover {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent-dark);
+  transform: translateX(3px);
+}
+
+/* Bottom-left full-book progress bar & hint */
+.gallery-footer {
+  position: fixed;
+  left: 36px;
+  bottom: 24px;
+  z-index: 12;
+  width: min(42vw, 420px);
+  pointer-events: auto;
+}
+.total-prog-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--hairline);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.total-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.total-prog-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.exam-countdown {
+  color: var(--accent-dark);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.gallery-hint {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--caption);
+  letter-spacing: 0.02em;
+}
+
+/* Right-side 3D Drum Stage */
+.drum-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.drum-viewport {
+  position: absolute;
+  left: 71%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.drum-wheel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.book-card-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.drum-shadow {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  box-shadow:
+    0 24px 50px -12px rgba(46, 41, 37, 0.24),
+    0 8px 20px -6px rgba(46, 41, 37, 0.14);
+  transform: translateY(4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity;
+}
+.book-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--taupe);
+  border-bottom: 2px solid #DBD0C2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  padding: var(--bc-pad-v, 20px) var(--bc-pad-h, 22px) var(--bc-pad-b, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.25s ease;
+}
+.drum-shade {
+  position: absolute;
+  inset: 0;
+  background: #2E2925;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: opacity;
+}
+.book-card-wrap:hover .book-card {
+  border-top-color: var(--hairline-strong);
+  border-right-color: var(--hairline-strong);
+  border-bottom-color: #CFC2B1;
+}
+.book-card-wrap.is-center .book-card {
+  border-top-color: var(--hairline-strong);
+  border-right-color: var(--hairline-strong);
+  border-bottom-color: #CFC2B1;
+  border-left-width: 3px;
+}
+.book-card-wrap.is-far .book-card {
+  border-top-color: rgba(214, 204, 192, 0.58);
+  border-right-color: rgba(214, 204, 192, 0.58);
+  border-bottom-color: rgba(210, 197, 180, 0.78);
+}
+.bc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.bc-num {
+  font-family: var(--font-serif);
+  font-size: var(--bc-num-size, 38px);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.bc-cat {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--caption);
+}
+.bc-mid {
+  margin: auto 0;
+  padding: 6px 0;
+}
+.bc-title {
+  font-size: var(--bc-title-size, 19px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+.bc-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--bc-en-size, 11.5px);
+  line-height: 1.3;
+  color: var(--caption);
+  letter-spacing: 0.01em;
+  margin: 0 0 7px;
+}
+.bc-meta {
+  font-size: 12px;
+  color: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+.bc-meta .rev-hi {
+  color: var(--sage);
+  font-weight: 500;
+}
+.bc-caption {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--caption);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Right-edge minimal vertical index ticks */
+.edge-ticks {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.tick-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--caption);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color 0.25s ease;
+}
+.tick-btn::after {
+  content: "";
+  width: 8px;
+  height: 1px;
+  background: var(--hairline-strong);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.tick-btn:hover { color: var(--ink); }
+.tick-btn.active { color: var(--accent-dark); font-weight: 600; }
+.tick-btn.active::after {
+  width: 18px;
+  background: var(--accent);
+}
+
+/* ============================================================================
+ * VIEW 2: EDITORIAL FLAT LIST (SCROLLABLE + A4 PRINTABLE)
+ * ============================================================================ */
+#listView {
+  display: none;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 118px 24px 64px;
+}
+html.view-list #listView { display: block; }
+
+.list-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-bottom: 10px;
+}
+.list-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--ink);
+  outline: none;
+}
+.list-search-input::placeholder { color: var(--caption); }
+.search-clear {
+  background: none;
+  border: none;
+  color: var(--caption);
+  font-size: 12.5px;
+  cursor: pointer;
+  display: none;
+}
+.search-clear.show { display: inline; }
+
+.list-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.list-summary-strip strong { color: var(--ink); font-weight: 600; }
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 48px;
+}
+.list-card {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--taupe);
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease;
+}
+.list-card:hover { border-color: var(--hairline-strong); }
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.lc-num-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lc-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lc-num {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.lc-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0;
+}
+.lc-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--caption);
+  letter-spacing: 0.01em;
+}
+.lc-stars {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.lc-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+.lc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.2px;
+  color: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+.lc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+}
+.lc-prog { color: var(--muted); font-variant-numeric: tabular-nums; }
+.lc-enter {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+  transition: color 0.25s ease;
+}
+.lc-enter:hover { color: var(--accent-dark); }
+
+/* Dual bookmark tabs in list view */
+.ref-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 18px;
+}
+.ref-tab {
+  background: none;
+  border: none;
+  padding: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--caption);
+  cursor: pointer;
+  position: relative;
+}
+.ref-tab.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ref-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.ref-panel { display: none; }
+.ref-panel.active { display: block; }
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.4px;
+  line-height: 1.65;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+.ledger-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--stone);
+  white-space: nowrap;
+}
+.ledger-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+  vertical-align: top;
+}
+.ledger-table tr:last-child td { border-bottom: none; }
+.ledger-table a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+.ledger-table a:hover { color: var(--accent-dark); }
+
+.sup-group {
+  margin-bottom: 18px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  padding: 14px 18px;
+}
+.sup-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sup-group-head a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.sup-group-head a:hover { color: var(--accent-dark); }
+.sup-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.2px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.sup-list span { color: var(--caption); font-size: 12.2px; }
+
+.list-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--caption);
+}
+.empty-msg {
+  padding: 24px;
+  text-align: center;
+  color: var(--caption);
+  font-size: 13.5px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+}
+
+/* ============================================================================
+ * SLIDE-OUT DRAWER (Gallery Mode: 修订口径 / 补全公式 / 快速检索)
+ * ============================================================================ */
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(46, 41, 37, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.drawer-scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(92vw, 500px);
+  z-index: 55;
+  background: var(--paper);
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(.22,.61,.36,1);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.drawer-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.drawer-close:hover { color: var(--ink); }
+.drawer-search-wrap {
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--stone);
+}
+.drawer-search {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+.drawer-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 12px 22px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 22px 32px;
+}
+.d-ch-hits {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.d-ch-hit-title {
+  font-size: 11.5px;
+  color: var(--caption);
+  margin-bottom: 8px;
+}
+.d-ch-hit-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  background: var(--stone);
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+}
+.d-ch-hit-link:hover { color: var(--accent-dark); }
+.d-rev-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.d-rev-item:last-child { border-bottom: none; }
+.d-rev-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.8px;
+}
+.d-rev-head a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12px;
+}
+mark {
+  background: rgba(204, 120, 92, 0.22);
+  color: var(--ink);
+  padding: 0 2px;
+}
+
+/* ============================================================================
+ * RESPONSIVE: MOBILE / PORTRAIT (< 820px)
+ * ============================================================================ */
+@media (max-width: 819px) {
+  .masthead { padding: 14px 18px 10px; gap: 6px; }
+  .wordmark { font-size: 13.5px; letter-spacing: 0.26em; }
+  .brand-sub { font-size: 11px; }
+  .nav-row { gap: 14px; }
+  .nav-btn { font-size: 12.5px; }
+  .date-popover { left: 18px; top: 72px; width: calc(100vw - 36px); max-width: 280px; }
+
+  #galleryView {
+    background: radial-gradient(
+      ellipse 88% 58% at 50% 50%,
+      #FAF6F0 0%,
+      #F7F2EA 40%,
+      #EFE7DB 75%,
+      #E8DFD2 100%
+    );
+  }
+  #galleryView::before {
+    left: 50%;
+    top: 53%;
+    width: 82vw;
+    height: 62vh;
+  }
+  .drum-viewport { left: 50%; top: 53%; }
+  .gallery-info {
+    left: 18px;
+    right: 18px;
+    top: auto;
+    bottom: 66px;
+    width: auto;
+    transform: none;
+    background: rgba(245, 240, 232, 0.90);
+    padding: 12px 14px;
+    border-top: 1px solid var(--hairline);
+  }
+  .g-num { font-size: 32px; }
+  .g-title { font-size: 19px; margin-bottom: 2px; }
+  .g-en { font-size: 12.5px; margin-bottom: 6px; }
+  .g-summary { font-size: 12.5px; line-height: 1.55; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .type-legend { display: none; }
+  .g-progress { margin-top: 8px; font-size: 12px; }
+  .g-cta { margin-top: 10px; font-size: 13.5px; }
+  .gallery-footer {
+    left: 18px;
+    right: 18px;
+    bottom: 12px;
+    width: auto;
+  }
+  .gallery-hint { display: none; }
+  .edge-ticks { right: 8px; gap: 6px; top: 44%; }
+  .tick-btn { font-size: 10px; }
+  .tick-btn::after { width: 5px; }
+  .tick-btn.active::after { width: 10px; }
+
+  #listView { padding: 104px 16px 48px; }
+  .chapter-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (max-width: 420px) {
+  .brand-sub { display: none; }
+}
+
+/* ============================================================================
+ * REDUCED MOTION
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html.js .enter-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .g-chapter-swap, .drawer, .drawer-scrim, .total-prog-fill, .g-cta, .nav-btn, .tick-btn, .tick-btn::after, .book-card {
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+ * A4 PRINT VIEW (ALWAYS FLAT LIST + EXPANDED REVISIONS)
+ * ============================================================================ */
+@media print {
+  html, body, html.view-gallery, html.view-gallery body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .masthead {
+    position: static !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid #2E2925 !important;
+    background: #fff !important;
+  }
+  .nav-row, #galleryView, .drawer, .drawer-scrim, .date-popover, .list-search-bar, .ref-tabs, .edge-ticks {
+    display: none !important;
+  }
+  #listView {
+    display: block !important;
+    padding: 16px 0 0 !important;
+    max-width: 100% !important;
+  }
+  .chapter-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 24px !important; }
+  .list-card { break-inside: avoid; border: 1px solid #ccc !important; background: #fff !important; padding: 12px !important; }
+  #panelRev { display: block !important; }
+  #panelSup { display: block !important; margin-top: 20px; }
+  .lc-enter { border: none !important; }
+}
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.cf-sig-gallery {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 14;
+  font-size: 13px;
+  opacity: 0.72;
+  line-height: 1;
+}
+html.view-list .cf-sig-gallery { display: none; }
+@media (max-width: 819px) {
+  .cf-sig-gallery { display: none; }
+}
+.list-footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.list-footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.cf-sig-list {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.8;
+}
+@media print {
+  .cf-sig-gallery { display: none !important; }
+  .list-footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-list { opacity: 1 !important; color: #666666 !important; }
+}
+</style>
+<meta name="author" content="Beria">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand-row">
+    <a class="wordmark" href="./index.html">C.F. NOTE</a>
+    <span class="brand-sub"><span class="serif-mix">Corporate Finance · 7</span> 章 / <span class="serif-mix">680</span> 题</span>
+  </div>
+  <nav class="nav-row" aria-label="主导航">
+    <button type="button" class="nav-btn active" id="navGallery">画廊</button>
+    <button type="button" class="nav-btn" id="navList">列表</button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button type="button" class="nav-btn" id="navRev">修订口径</button>
+    <button type="button" class="nav-btn" id="navSup">补全公式</button>
+    <button type="button" class="nav-btn" id="navSearch">检索</button>
+    <button type="button" class="nav-btn" id="navDate">考试日期</button>
+  </nav>
+</header>
+
+<!-- Minimal Exam Date Popover -->
+<div class="date-popover" id="datePopover" role="dialog" aria-label="设置考试日期">
+  <div class="date-pop-title">设置考试日期（仅保存在本机浏览器）</div>
+  <div class="date-pop-row">
+    <input type="date" id="examDateInput" aria-label="考试日期">
+  </div>
+  <div class="date-pop-actions">
+    <span id="datePopStatus">未设置（默认隐藏倒计时）</span>
+    <button type="button" class="text-link-btn" id="dateClearBtn">清除</button>
+  </div>
+</div>
+
+<!-- VIEW 1: VALLE WARM-STONE GALLERY + 3D INFINITE DRUM -->
+<main id="galleryView" aria-label="章节画廊视图">
+  <section class="gallery-info enter-item enter-d1">
+    <div class="g-chapter-swap" id="gInfoSwap">
+      <div class="g-num-row">
+        <span class="g-num" id="gNum">01</span>
+        <span class="g-denom">/ 07</span>
+        <span class="g-stars" id="gStars">★★★★☆</span>
+      </div>
+      <h1 class="g-title" id="gTitle">财务管理概论</h1>
+      <div class="g-en" id="gEn">Financial Management Overview</div>
+      <p class="g-summary" id="gSummary">—</p>
+      <div class="g-stats-line" id="gStatsLine"></div>
+      <div class="type-bar" id="gTypeBar"></div>
+      <div class="type-legend" id="gTypeLegend"></div>
+      <div class="g-progress" id="gProgress"></div>
+      <a class="g-cta" id="gCta" href="./">进入本章 →</a>
+    </div>
+  </section>
+
+  <div class="drum-stage enter-item enter-d2" aria-hidden="false">
+    <div class="drum-viewport" id="drumViewport">
+      <div class="drum-wheel" id="drumWheel"></div>
+    </div>
+  </div>
+
+  <nav class="edge-ticks enter-item enter-d3" id="edgeTicks" aria-label="章节快跳"></nav>
+
+  <footer class="gallery-footer enter-item enter-d3">
+    <div class="total-prog-bar"><div class="total-prog-fill" id="totalProgFill"></div></div>
+    <div class="total-prog-line">
+      <span id="totalProgText">已做 0 / 680 题 · 待二刷 0</span>
+      <span class="exam-countdown" id="examCountdown"></span>
+    </div>
+    <div class="gallery-hint">滚轮 / 拖拽 / ↑↓ 切换 · Enter 进入 · / 检索</div>
+  </footer>
+  <div class="cf-sig cf-sig-gallery" data-cf-sig="beria" aria-hidden="true">— Beria</div>
+</main>
+
+<!-- VIEW 2: EDITORIAL FLAT LIST + A4 PRINT -->
+<section id="listView" aria-label="平铺目录视图">
+  <div class="list-search-bar">
+    <input type="search" class="list-search-input" id="listSearchInput" placeholder="检索章节、考点、公式或题号（如 EOQ、递延年金、债券、Q70）…" aria-label="检索全书内容">
+    <button type="button" class="search-clear" id="listSearchClear">清空</button>
+  </div>
+  <div class="list-summary-strip">
+    <span id="listProgText">全书 <strong>680 题</strong> · 含 <strong>14 道【修订】题（15 处标记）</strong></span>
+    <span id="listExamText" class="exam-countdown"></span>
+  </div>
+  <div class="chapter-grid" id="chapterGrid"></div>
+
+  <div id="refSection">
+    <div class="ref-tabs">
+      <button type="button" class="ref-tab active" data-tab="rev">【修订】口径速查（14 题 / 15 处）</button>
+      <button type="button" class="ref-tab" data-tab="sup">[补全] 核心公式与缺口清单</button>
+    </div>
+    <div class="ref-panel active" id="panelRev"></div>
+    <div class="ref-panel" id="panelSup"></div>
+  </div>
+
+  <footer class="list-footer cf-sig-footer">
+    <div class="cf-footer-copy">全书 680 题，含 14 道【修订】题（15 处标记，第 7 章 Q70 含答案与解析 2 处标记）与 [补全] 核对项。各章刷题进度按章保存在本机浏览器 <code>localStorage</code>。单章也可单独发送，微信 / QQ 收到后建议点“用其他应用 / 浏览器打开”。</div>
+    <span class="cf-sig cf-sig-list" data-cf-sig="beria">— Beria</span>
+  </footer>
+</section>
+
+<!-- SLIDE-OUT DRAWER (Gallery Mode: Revisions / Supplements / Quick Search) -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="修订与补全速查抽屉">
+  <div class="drawer-head">
+    <span class="drawer-title">修订口径与补全速查</span>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭">&times;</button>
+  </div>
+  <div class="drawer-search-wrap">
+    <input type="search" class="drawer-search" id="drawerSearch" placeholder="输入关键词或题号检索（如 EOQ、Q70、债券）…" aria-label="抽屉检索">
+    <button type="button" class="search-clear" id="drawerSearchClear">清空</button>
+  </div>
+  <div class="drawer-tabs">
+    <button type="button" class="ref-tab active" data-dtab="rev">【修订】口径（14 题 / 15 处）</button>
+    <button type="button" class="ref-tab" data-dtab="sup">[补全] 公式</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script>
+(function () {
+  const DATA = {"chapters": [{"ch": 1, "num": "01", "title": "财务管理概论", "en": "Financial Management Overview", "category": "概念", "spine": "#8E8B82", "stars": "★★★★☆", "summary": "财务活动与六大关系、目标演进与委托-代理协调、企业组织形式及利率五因子。", "keywords": "概论 财务活动 财务关系 利润最大化 股东财富 企业价值 代理冲突 委托代理 独资 合伙 公司制 金融市场 货币市场 资本市场 利率 纯利率 通胀 违约 流动性 期限 政策性银行", "key": "cfnote_qb_ch1", "href": "./第1章_财务管理概论_交互版.html", "total": 85, "types": {"单选": 29, "多选": 23, "判断": 27, "简答": 6}, "revQ": 0, "revTags": 0, "revLabel": "0 修订"}, {"ch": 2, "num": "02", "title": "货币时间价值", "en": "Time Value of Money", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "复利与单利、普通/先付/递延/永续年金、有效年利率、风险报酬及 CAPM 模型。", "keywords": "货币时间价值 复利 单利 终值 现值 普通年金 先付年金 预付年金 递延年金 永续年金 偿债基金 资本回收额 EAR 有效年利率 标准差 离散系数 CAPM 风险报酬率 贝塔 β", "key": "cfnote_qb_ch2", "href": "./第2章_货币时间价值_交互版.html", "total": 115, "types": {"单选": 40, "多选": 23, "判断": 43, "简答": 9}, "revQ": 3, "revTags": 3, "revLabel": "3 题修订"}, {"ch": 3, "num": "03", "title": "长期筹资方式", "en": "Long-Term Financing", "category": "筹资", "spine": "#467353", "stars": "★★★★☆", "summary": "吸收直投与普通股、公司债券定价、银行长期借款、融资租赁与优先股/可转债。", "keywords": "长期筹资 筹资动机 直接筹资 间接筹资 吸收直接投资 投入资本 普通股 公司法 溢价发行 折价发行 债券 发行价格 长期借款 信用条件 补偿性余额 融资租赁 经营租赁 优先股 永续债 可转债 认股权证 销售百分比 EFN", "key": "cfnote_qb_ch3", "href": "./第3章_长期筹资方式_交互版.html", "total": 92, "types": {"单选": 23, "多选": 22, "判断": 36, "简答": 11}, "revQ": 2, "revTags": 2, "revLabel": "2 题修订"}, {"ch": 4, "num": "04", "title": "资本结构决策", "en": "Capital Structure", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "个别/综合资本成本 WACC、突破点 BP、营业/财务/联合杠杆及三大决策方法。", "keywords": "资本结构 个别资本成本 长期借款 债券成本 优先股 普通股 留存收益 WACC 加权平均 边际资本成本 MCC 突破点 BP DOL DFL DTL 营业杠杆 财务杠杆 联合杠杆 EPS无差别点 公司价值比较法 MM理论 权衡理论 净收益 净经营收益 FCFF", "key": "cfnote_qb_ch4", "href": "./第4章_资本结构决策_交互版.html", "total": 87, "types": {"单选": 41, "多选": 22, "判断": 16, "简答": 8}, "revQ": 1, "revTags": 1, "revLabel": "1 题修订"}, {"ch": 5, "num": "05", "title": "投资决策（原理+实务）", "en": "Investment Decisions", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "增量现金流、OCF 三算法、NPV/PI/IRR/回收期，含 7 道综合计算大题全拆解。", "keywords": "投资决策 增量现金流 沉没成本 机会成本 营业现金流量 OCF 折旧税盾 残值 净现值 NPV 获利指数 PI 内含报酬率 IRR 插值法 内插法 回收期 PP 动态回收期 DPP AAR 平均报酬率 装置能力指数 肯定当量 风险调整 敏感性分析 决策树 更新改造 EAA Q85 Q86 Q87 Q88 Q89 Q90 Q91", "key": "cfnote_qb_ch5", "href": "./第5章_投资决策（原理+实务）_交互版.html", "total": 91, "types": {"单选": 30, "多选": 24, "判断": 23, "简答": 7, "计算": 7}, "revQ": 2, "revTags": 2, "revLabel": "2 题修订"}, {"ch": 6, "num": "06", "title": "营运资本管理", "en": "Working Capital Management", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "流动资产/筹资配合、鲍曼与米勒-奥尔模型、CCC、信用 5C、EOQ 与商业信用。", "keywords": "营运资本 营运资金 流动资产 配合型 激进型 稳健型 现金持有 成本分析 鲍曼 存货模型 米勒奥尔 随机模型 现金周转期 CCC 应收账款 5C 信用政策 保理 存货 EOQ 经济批量 再订货点 保险储备 ABC分类 JIT 放弃现金折扣 票据贴现 短期融资券 抵押 质押", "key": "cfnote_qb_ch6", "href": "./第6章_营运资本管理_交互版.html", "total": 139, "types": {"单选": 38, "多选": 43, "判断": 50, "简答": 8}, "revQ": 3, "revTags": 3, "revLabel": "3 题修订"}, {"ch": 7, "num": "07", "title": "利润分配", "en": "Profit Distribution", "category": "概念", "spine": "#8E8B82", "stars": "★★★★☆", "summary": "法定分配顺序与公积金红线、股利理论与五大政策、关键日期、送股/分割/回购。", "keywords": "利润分配 弥补亏损 法定公积金 任意公积金 股利理论 MM无关 一鸟在手 税收差别 信号传递 代理理论 顾客效应 剩余股利 固定股利 稳定增长 固定支付率 低正常 宣告日 股权登记日 除息日 发放日 股票股利 资本公积转增 股票分割 拆股 股票回购 库藏股", "key": "cfnote_qb_ch7", "href": "./第7章_利润分配_交互版.html", "total": 71, "types": {"单选": 16, "多选": 16, "判断": 32, "简答": 7}, "revQ": 3, "revTags": 4, "revLabel": "3 题 / 4 处修订"}], "revisions": [{"ch": 2, "q": "Q32", "type": "单选", "tags": 1, "ans": "A", "note": "原选项 A 少一位数，已修正为 163,797.50。"}, {"ch": 2, "q": "Q52", "type": "多选", "tags": 1, "ans": "AD", "note": "原 D 误写 FVIFA(i,n)−A 且解析括号有误，已改正。"}, {"ch": 2, "q": "Q90", "type": "判断", "tags": 1, "ans": "正确", "note": "补充“没有通货膨胀”这一关键前提。"}, {"ch": 3, "q": "Q45", "type": "多选", "tags": 1, "ans": "ABC", "note": "现行《公司法》已取消“溢价发行须经批准”，删除原 D 项。"}, {"ch": 3, "q": "Q47", "type": "判断", "tags": 1, "ans": "错误", "note": "投入资本面向非股份制，与发行股票并列，原“对”冲突改“错”。"}, {"ch": 4, "q": "Q37", "type": "单选", "tags": 1, "ans": "B", "note": "原题干税后利润 300 万与数据矛盾，已改为 371.25 万（DFL ≈ 1.21）。"}, {"ch": 5, "q": "Q8", "type": "单选", "tags": 1, "ans": "C", "note": "原 C 为 17.66% 与线性内插不符，已改为 17.32%。"}, {"ch": 5, "q": "Q34", "type": "多选", "tags": 1, "ans": "BCD", "note": "原 C/D 仅写严格大于，已改为含等号：NPV≥0、PI≥1、IRR≥k。"}, {"ch": 6, "q": "Q23", "type": "单选", "tags": 1, "ans": "D", "note": "B 原写“手续费”不准确，已改为“预扣的贴现利息”。"}, {"ch": 6, "q": "Q40", "type": "多选", "tags": 1, "ans": "ABCDEFGJK", "note": "11 选项多选，原答案漏选 D“存货”，已补入。"}, {"ch": 6, "q": "Q102", "type": "判断", "tags": 1, "ans": "错误", "note": "与 Q23 口径冲突，年贴现率包含期限因素，改为“错”。"}, {"ch": 7, "q": "Q5", "type": "单选", "tags": 1, "ans": "B", "note": "原 B“提高每股收益”属回购动机，已替换为“增加公司注册资本”。"}, {"ch": 7, "q": "Q35", "type": "判断", "tags": 1, "ans": "正确", "note": "上市公司回购股份可注销或作库藏股持有，原“错”改为“对”。"}, {"ch": 7, "q": "Q70", "type": "简答", "tags": 2, "ans": "重写", "note": "含答案与解析 2 处标记：原答误写“股票股利 vs 转增”，已重写为“股票分割 vs 股票股利”。"}], "supplements": [{"ch": 1, "items": [{"name": "财务管理五项原则与政策性银行名单", "src": "教材补全（Q39 / Q58）"}, {"name": "金融市场主体广义口径提示", "src": "课件 L413 简写与题库 Q66 / Q75 口径对齐"}]}, {"ch": 2, "items": [{"name": "复利 / 单利终值与现值全套公式", "src": "课件公式提取缺失，由题库与教材补全"}, {"name": "普通 / 先付 / 递延 / 永续年金（含偿债基金、资本回收额）", "src": "课件缺失，补全系数简写与口诀（Q52 修订）"}, {"name": "有效年利率 EAR、期望值、标准差、离散系数与 CAPM", "src": "统一补全标准 LaTeX 与离线分式排版"}]}, {"ch": 3, "items": [{"name": "债券发行价格定价公式（年付 / 半年付 / 到期一次 / 零息）", "src": "原课件 L710–715 缺公式，重点反补（Q9 / Q11）"}, {"name": "外部筹资需求额（EFN）、补偿性余额有效年利率", "src": "教材拓展补全（对应 Q90 信用条件）"}, {"name": "融资租赁等额租金、优先股价值与可转债转换比率", "src": "教材补全（原课件重复章节已去重）"}]}, {"ch": 4, "items": [{"name": "个别资本成本率基本测算通式 K = D / [P(1−F)]", "src": "原课件 L152–157 缺公式，重点反补"}, {"name": "营业杠杆系数 DOL = Q(P−V) / [Q(P−V)−F]", "src": "原课件 L487–505 缺公式，重点反补"}, {"name": "财务杠杆系数 DFL = EBIT / (EBIT−I)", "src": "原课件 L586–599 缺主公式，重点反补"}, {"name": "留存收益成本、修正 MM 有税价值、永续 FCFF 估值", "src": "对应题库 Q1 / Q35 补充"}]}, {"ch": 5, "items": [{"name": "固定资产处置/残值净现金流（亏抵税 / 赚缴税）", "src": "教材补全（Q7 / Q59 / Q90 / Q91 核心）"}, {"name": "内含报酬率 IRR 线性内插法、动态回收期 DPP、AAR", "src": "课件缺插值步骤（Q8 修订）；Project A IRR 纠偏 13.62%→14.49%"}, {"name": "装置能力指数法、肯定当量法 NPV、等额年净现值 EAA", "src": "对应题库 Q11 / Q17 / Q61 / Q89 补充"}, {"name": "重排课件 L134–148 相关成本表与 L304–331 回收期表", "src": "修复多栏断行错位"}]}, {"ch": 6, "items": [{"name": "最佳现金持有量：鲍曼存货模型与最小总成本", "src": "原课件 L401–414 缺公式与例题解答，重点反补"}, {"name": "米勒-奥尔随机模型（回归点 R、上限 U、平均余额）", "src": "原课件 L415–423 缺公式，重点反补"}, {"name": "存货经济订货批量 EOQ、订货次数与周期、保险储备", "src": "原课件 L840–853 缺本体，重点反补"}, {"name": "修复“恒远公司成本分析模型表”（重复列名方案 C / 错位）", "src": "原课件 L383–399 表头与 46/48 纠偏"}, {"name": "应收账款平均余额、年票据贴现率与贴现净额", "src": "对齐 Q23 / Q102 修订口径"}]}, {"ch": 7, "items": [{"name": "剩余股利可发总额、股利支付率", "src": "对应题库 Q4 / Q15 / Q58 补全"}, {"name": "除息参考价、送股除权价、股票分割价、回购后 EPS", "src": "教材补全（联动模拟器与 Q5 / Q70 修订）"}]}]};
+  const CHAPTERS = DATA.chapters;
+  const REVISIONS = DATA.revisions;
+  const SUPPLEMENTS = DATA.supplements;
+  const N = CHAPTERS.length; // 7
+  const STEP_DEG = 27;
+  const TOTAL_DEG = N * STEP_DEG; // 189
+  const OMEGA = 8.5; // rad/s critical damping
+
+  const VIEW_KEY = "cfnote_index_view";
+  const CH_KEY = "cfnote_index_chapter";
+  const EXAM_KEY = "cfnote_exam_date";
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const TYPE_COLORS = {
+    "单选": "var(--t-single)",
+    "多选": "var(--t-multi)",
+    "判断": "var(--t-judge)",
+    "简答": "var(--t-short)",
+    "计算": "var(--t-calc)"
+  };
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+
+  // Safe localStorage helpers
+  function lsGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function lsDel(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
+  function readChapterProgress(ch) {
+    const raw = lsGet(ch.key);
+    if (!raw) return { done: 0, flagged: 0, hasData: false };
+    try {
+      const s = JSON.parse(raw);
+      const done = s && s.answers ? Object.keys(s.answers).length : 0;
+      const flagged = s && s.flagged ? Object.keys(s.flagged).filter(k => s.flagged[k]).length : 0;
+      return { done, flagged, hasData: done > 0 || flagged > 0 };
+    } catch (e) {
+      return { done: 0, flagged: 0, hasData: false };
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlight(text, q) {
+    const safe = escHtml(text);
+    if (!q) return safe;
+    const escQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(escQ, "gi"), m => `<mark>${m}</mark>`);
+  }
+
+  function buildTypeBarHtml(types, total) {
+    return TYPE_ORDER.map(t => {
+      const c = types[t] || 0;
+      if (!c) return "";
+      const pct = (c / total) * 100;
+      return `<div class="type-seg" style="width:${pct.toFixed(2)}%;background:${TYPE_COLORS[t]}" title="${t} ${c} 题"></div>`;
+    }).join("");
+  }
+
+  function buildTypeLegendHtml(types) {
+    return TYPE_ORDER.map(t => {
+      const c = types[t] || 0;
+      if (!c) return "";
+      return `<span><i class="tl-sw" style="background:${TYPE_COLORS[t]}"></i>${t} ${c}</span>`;
+    }).join("");
+  }
+
+  // Exam countdown
+  function getExamCountdown() {
+    const dStr = lsGet(EXAM_KEY);
+    if (!dStr) return "";
+    const target = new Date(dStr + "T00:00:00");
+    if (Number.isNaN(target.getTime())) return "";
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((target - today) / 86400000);
+    if (diff > 0) return `距考试 ${diff} 天`;
+    if (diff === 0) return "今天考试";
+    return `考试已过 ${Math.abs(diff)} 天`;
+  }
+
+  // Refresh total progress bars & exam date across both views
+  function refreshTotals() {
+    let totDone = 0, totFlag = 0;
+    CHAPTERS.forEach(ch => {
+      const p = readChapterProgress(ch);
+      totDone += p.done;
+      totFlag += p.flagged;
+    });
+    const pct = (totDone / 680) * 100;
+    document.getElementById("totalProgFill").style.width = `${Math.min(100, pct).toFixed(2)}%`;
+    document.getElementById("totalProgText").textContent = `已做 ${totDone} / 680 题 · 待二刷 ${totFlag}`;
+    document.getElementById("listProgText").innerHTML =
+      `全书 <strong>680 题</strong> · 已做 <strong>${totDone}</strong> · 待二刷 <strong>${totFlag}</strong> · 含 <strong>14 道【修订】题（15 处标记）</strong>`;
+
+    const cd = getExamCountdown();
+    document.getElementById("examCountdown").textContent = cd;
+    document.getElementById("listExamText").textContent = cd;
+    document.getElementById("datePopStatus").textContent = cd || "未设置（默认隐藏倒计时）";
+  }
+
+  // ==========================================================================
+  // VIEW STATE
+  // ==========================================================================
+  let currentView = "gallery";
+  const urlHasList = new URLSearchParams(window.location.search).has("list");
+  if (urlHasList) {
+    currentView = "list";
+  } else {
+    const saved = lsGet(VIEW_KEY);
+    if (saved === "list" || saved === "gallery") currentView = saved;
+  }
+
+  const navGallery = document.getElementById("navGallery");
+  const navList = document.getElementById("navList");
+  const navRev = document.getElementById("navRev");
+  const navSup = document.getElementById("navSup");
+  const navSearch = document.getElementById("navSearch");
+  const navDate = document.getElementById("navDate");
+
+  function setView(view, persist = true) {
+    currentView = view;
+    document.documentElement.classList.toggle("view-gallery", view === "gallery");
+    document.documentElement.classList.toggle("view-list", view === "list");
+    navGallery.classList.toggle("active", view === "gallery");
+    navList.classList.toggle("active", view === "list");
+    if (persist) lsSet(VIEW_KEY, view);
+    if (view === "gallery") {
+      layoutDrum();
+      applyDrumTransforms();
+    } else {
+      closeDrawer();
+      renderListView();
+    }
+  }
+
+  // ==========================================================================
+  // PURE CSS 3D INFINITE DRUM (EXACTLY 7 DOM NODES)
+  // ==========================================================================
+  const drumViewport = document.getElementById("drumViewport");
+  const drumWheel = document.getElementById("drumWheel");
+  const edgeTicks = document.getElementById("edgeTicks");
+  const gInfoSwap = document.getElementById("gInfoSwap");
+  const gNum = document.getElementById("gNum");
+  const gStars = document.getElementById("gStars");
+  const gTitle = document.getElementById("gTitle");
+  const gEn = document.getElementById("gEn");
+  const gSummary = document.getElementById("gSummary");
+  const gStatsLine = document.getElementById("gStatsLine");
+  const gTypeBar = document.getElementById("gTypeBar");
+  const gTypeLegend = document.getElementById("gTypeLegend");
+  const gProgress = document.getElementById("gProgress");
+  const gCta = document.getElementById("gCta");
+
+  // Restore last focused chapter (default 0 => 第 01 章)
+  let initIdx = 0;
+  const savedCh = Number(lsGet(CH_KEY));
+  if (Number.isInteger(savedCh) && savedCh >= 1 && savedCh <= N) {
+    initIdx = savedCh - 1;
+  }
+
+  let targetAngle = initIdx * STEP_DEG;
+  let angle = REDUCED_MOTION ? targetAngle : (targetAngle - STEP_DEG * 2); // entry glide from 54° before
+  let vel = 0;
+  let rafId = null;
+  let lastTs = 0;
+  let currentScale = 1;
+  let currentRadius = 680;
+  let activeIdx = -1;
+  let swapTimer = null;
+
+  // Create exactly 7 card DOM nodes + 7 right-edge ticks
+  const cardEls = [];
+  const shadeEls = [];
+  const shadowEls = [];
+  const tickEls = [];
+  CHAPTERS.forEach((ch, idx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "book-card-wrap";
+    wrap.dataset.idx = String(idx);
+    wrap.setAttribute("role", "button");
+    wrap.setAttribute("tabindex", "-1");
+    wrap.innerHTML =
+      `<div class="drum-shadow" aria-hidden="true"></div>` +
+      `<div class="book-card" style="border-left-color:${ch.spine}">` +
+        `<div class="bc-top"><span class="bc-num">${ch.num}</span><span class="bc-cat">${ch.category}</span></div>` +
+        `<div class="bc-mid">` +
+          `<div class="bc-title">${escHtml(ch.title)}</div>` +
+          `<div class="bc-en">${escHtml(ch.en)}</div>` +
+          `<div class="bc-meta">${ch.total} 题 · <span class="${ch.revQ ? "rev-hi" : ""}">${ch.revLabel}</span></div>` +
+        `</div>` +
+        `<div class="type-bar">${buildTypeBarHtml(ch.types, ch.total)}</div>` +
+        `<div class="drum-shade" aria-hidden="true"></div>` +
+      `</div>` +
+      `<div class="bc-caption"><span class="serif-mix">Ch. ${ch.num} — ${ch.total}</span> 题</div>`;
+
+    wrap.addEventListener("click", (e) => {
+      if (dragMoved) { e.preventDefault(); return; }
+      const drumPos = angle / STEP_DEG;
+      const offset = wrapOffset(idx, drumPos);
+      if (Math.abs(offset) < 0.22) {
+        window.location.href = ch.href;
+      } else {
+        targetAngle = angle + offset * STEP_DEG;
+        ensureAnim();
+      }
+    });
+    drumWheel.appendChild(wrap);
+    cardEls.push(wrap);
+    shadeEls.push(wrap.querySelector(".drum-shade"));
+    shadowEls.push(wrap.querySelector(".drum-shadow"));
+
+    const tb = document.createElement("button");
+    tb.type = "button";
+    tb.className = "tick-btn";
+    tb.textContent = ch.num;
+    tb.setAttribute("aria-label", `跳至第 ${ch.ch} 章 ${ch.title}`);
+    tb.addEventListener("click", () => {
+      const drumPos = angle / STEP_DEG;
+      const offset = wrapOffset(idx, drumPos);
+      targetAngle = Math.round((angle + offset * STEP_DEG) / STEP_DEG) * STEP_DEG;
+      ensureAnim();
+    });
+    edgeTicks.appendChild(tb);
+    tickEls.push(tb);
+  });
+
+  // Shortest circular wrap offset in [-3.5, +3.5]
+  function wrapOffset(i, drumPos) {
+    return ((((i - drumPos) % N) + N + N / 2) % N) - N / 2;
+  }
+
+  function modIdx(k) {
+    return ((k % N) + N) % N;
+  }
+
+  function layoutDrum() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isMobile = vw < 820;
+    const availH = isMobile ? vh * 0.50 : vh;
+    const colW = isMobile ? vw * 0.72 : vw * 0.42;
+    const k = Math.max(0.70, Math.min(1.22, Math.min(availH / (isMobile ? 540 : 900), colW / 282)));
+    currentScale = k;
+    currentRadius = Math.round(680 * k);
+
+    const cw = Math.round(282 * k);
+    const ch = Math.round(252 * k);
+    drumViewport.style.perspective = `${Math.round(1240 * k)}px`;
+    drumWheel.style.transform = `translateZ(-${currentRadius}px)`;
+
+    const bcEnSize = `${Math.max(10, Math.min(12.5, 11.5 * k)).toFixed(1)}px`;
+    const bcTitleSize = `${Math.round(Math.min(19, Math.max(15.5, 19 * k)))}px`;
+    const bcNumSize = `${Math.round(Math.min(38, Math.max(28, 38 * k)))}px`;
+    const bcPadV = `${Math.round(Math.min(20, Math.max(13, 20 * k)))}px`;
+    const bcPadH = `${Math.round(Math.min(22, Math.max(15, 22 * k)))}px`;
+    const bcPadB = `${Math.round(Math.min(16, Math.max(12, 16 * k)))}px`;
+
+    cardEls.forEach(el => {
+      el.style.width = `${cw}px`;
+      el.style.height = `${ch}px`;
+      el.style.marginLeft = `${-cw / 2}px`;
+      el.style.marginTop = `${-ch / 2}px`;
+      el.style.setProperty("--bc-en-size", bcEnSize);
+      el.style.setProperty("--bc-title-size", bcTitleSize);
+      el.style.setProperty("--bc-num-size", bcNumSize);
+      el.style.setProperty("--bc-pad-v", bcPadV);
+      el.style.setProperty("--bc-pad-h", bcPadH);
+      el.style.setProperty("--bc-pad-b", bcPadB);
+    });
+  }
+
+  function updateInfoPanel(idx, immediate) {
+    const ch = CHAPTERS[idx];
+    const render = () => {
+      gNum.textContent = ch.num;
+      gStars.textContent = ch.stars;
+      gTitle.textContent = ch.title;
+      gEn.textContent = ch.en;
+      gSummary.textContent = ch.summary;
+      const dotCls = ch.category === "计算" ? "cat-calc" : (ch.category === "筹资" ? "cat-fund" : "");
+      const revHtml = ch.revQ > 0
+        ? `<span class="g-rev-tag">${ch.revLabel}</span>`
+        : `<span class="g-rev-tag none">0 修订</span>`;
+      gStatsLine.innerHTML = `<span class="g-dot ${dotCls}"></span><span>${ch.category}</span><span>·</span><strong>${ch.total} 题</strong><span>·</span>${revHtml}`;
+      gTypeBar.innerHTML = buildTypeBarHtml(ch.types, ch.total);
+      gTypeLegend.innerHTML = buildTypeLegendHtml(ch.types);
+      const prog = readChapterProgress(ch);
+      gProgress.innerHTML = prog.hasData
+        ? `本机进度：已做 <strong>${prog.done} / ${ch.total}</strong> · 待二刷 <strong>${prog.flagged}</strong>`
+        : `本机进度：未开始`;
+      gCta.href = ch.href;
+    };
+    tickEls.forEach((tb, i) => tb.classList.toggle("active", i === idx));
+    lsSet(CH_KEY, String(ch.ch));
+
+    if (immediate || REDUCED_MOTION) {
+      render();
+      gInfoSwap.classList.remove("swapping");
+      return;
+    }
+    gInfoSwap.classList.add("swapping");
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => {
+      render();
+      gInfoSwap.classList.remove("swapping");
+    }, 95);
+  }
+
+  // Directional lighting (front-top light):
+  //   theta < 0 => card above center (rotateX > 0), facing upward toward light => slightly brighter
+  //   theta > 0 => card below center (rotateX < 0), facing downward away from light => slightly darker
+  function computeCardLighting(theta) {
+    const absT = Math.abs(theta);
+    const t = Math.min(absT / 75, 1);
+    const baseShade = 0.21 * Math.pow(t, 1.05);
+    const dirBias = 0.032 * Math.sin((theta * Math.PI) / 180);
+    const shade = Math.max(0, Math.min(0.24, baseShade + dirBias));
+    const shadow = absT >= 75 ? 0 : Math.max(0, 0.96 * Math.pow(1 - absT / 75, 1.85));
+    return { shade, shadow };
+  }
+
+  function applyDrumTransforms() {
+    const drumPos = angle / STEP_DEG;
+    let closestIdx = 0;
+    let minAbs = Infinity;
+
+    for (let i = 0; i < N; i++) {
+      const offset = wrapOffset(i, drumPos);
+      const theta = offset * STEP_DEG;
+      const absT = Math.abs(theta);
+      if (absT < minAbs) {
+        minAbs = absT;
+        closestIdx = i;
+      }
+
+      let op = 0;
+      if (absT <= 75) {
+        if (absT <= 27) op = 1 - (absT / 27) * 0.24;
+        else if (absT <= 54) op = 0.76 - ((absT - 27) / 27) * 0.38;
+        else op = 0.38 * (1 - (absT - 54) / 21);
+      }
+
+      const light = computeCardLighting(theta);
+      const el = cardEls[i];
+      // At theta=0, card sits exactly at translateZ(R) inside wheel translateZ(-R) => net Z = 0 (crisp 1:1!)
+      el.style.transform = `rotateX(${-theta.toFixed(3)}deg) translateZ(${currentRadius}px)`;
+      el.style.opacity = op.toFixed(3);
+      el.style.zIndex = String(Math.round(100 - absT));
+      el.style.pointerEvents = absT > 75 ? "none" : "auto";
+      el.classList.toggle("is-center", absT < 6);
+      el.classList.toggle("is-far", absT > 34);
+      shadeEls[i].style.opacity = light.shade.toFixed(3);
+      shadowEls[i].style.opacity = light.shadow.toFixed(3);
+    }
+
+    if (closestIdx !== activeIdx) {
+      const isFirst = activeIdx === -1;
+      activeIdx = closestIdx;
+      updateInfoPanel(activeIdx, isFirst);
+    }
+  }
+
+  function stepSpring(ts) {
+    if (!lastTs) lastTs = ts;
+    let dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (dt > 0.064) dt = 0.064;
+
+    if (dragging) {
+      applyDrumTransforms();
+      rafId = requestAnimationFrame(stepSpring);
+      return;
+    }
+
+    // Semi-implicit Euler with substeps <= 4ms
+    const w2 = OMEGA * OMEGA;
+    const damp = 2 * OMEGA;
+    let rem = dt;
+    while (rem > 0) {
+      const h = Math.min(rem, 0.004);
+      const acc = w2 * (targetAngle - angle) - damp * vel;
+      vel += acc * h;
+      angle += vel * h;
+      rem -= h;
+    }
+
+    if (Math.abs(targetAngle - angle) < 0.0005 && Math.abs(vel) < 0.01) {
+      angle = targetAngle;
+      vel = 0;
+      applyDrumTransforms();
+      rafId = null;
+      lastTs = 0;
+      return;
+    }
+
+    applyDrumTransforms();
+    rafId = requestAnimationFrame(stepSpring);
+  }
+
+  function ensureAnim() {
+    if (REDUCED_MOTION) {
+      angle = targetAngle;
+      vel = 0;
+      applyDrumTransforms();
+      return;
+    }
+    if (!rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(stepSpring);
+    }
+  }
+
+  function overlayOpen() {
+    return drawer.classList.contains("open") || datePopover.classList.contains("open");
+  }
+
+  // Wheel gesture (skip when overlay open or in list view)
+  window.addEventListener("wheel", (e) => {
+    if (currentView !== "gallery" || overlayOpen()) return;
+    e.preventDefault();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= window.innerHeight;
+    targetAngle += dy * (STEP_DEG / (320 * currentScale));
+    // Gentle snap settle via small debounce
+    clearTimeout(window.__wheelSnap);
+    window.__wheelSnap = setTimeout(() => {
+      if (!dragging) {
+        targetAngle = Math.round(targetAngle / STEP_DEG) * STEP_DEG;
+        ensureAnim();
+      }
+    }, 120);
+    ensureAnim();
+  }, { passive: false });
+
+  // Pointer drag gesture
+  let dragging = false;
+  let dragMoved = false;
+  let lastPtrY = 0;
+  let lastPtrTime = 0;
+  let dragVel = 0;
+  const galleryView = document.getElementById("galleryView");
+
+  galleryView.addEventListener("pointerdown", (e) => {
+    if (currentView !== "gallery" || overlayOpen()) return;
+    if (e.target.closest("a, button, input, .edge-ticks")) return;
+    dragging = true;
+    dragMoved = false;
+    lastPtrY = e.clientY;
+    lastPtrTime = performance.now();
+    dragVel = 0;
+    vel = 0;
+    ensureAnim();
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const now = performance.now();
+    const dy = lastPtrY - e.clientY;
+    if (Math.abs(dy) > 2) dragMoved = true;
+    const dt = Math.max(1, now - lastPtrTime) / 1000;
+    const dAng = dy * (STEP_DEG / (260 * currentScale));
+    angle += dAng;
+    targetAngle = angle;
+    dragVel = 0.7 * (dAng / dt) + 0.3 * dragVel;
+    lastPtrY = e.clientY;
+    lastPtrTime = now;
+  });
+
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    const sinceLast = performance.now() - lastPtrTime;
+    if (sinceLast < 90 && Math.abs(dragVel) > 5) {
+      targetAngle = Math.round((angle + (dragVel * 2) / OMEGA) / STEP_DEG) * STEP_DEG;
+    } else {
+      targetAngle = Math.round(angle / STEP_DEG) * STEP_DEG;
+    }
+    vel = sinceLast < 90 ? dragVel : 0;
+    ensureAnim();
+    setTimeout(() => { dragMoved = false; }, 40);
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e) => {
+    const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+    if (e.key === "Escape") {
+      if (drawer.classList.contains("open")) { closeDrawer(); return; }
+      if (datePopover.classList.contains("open")) { datePopover.classList.remove("open"); return; }
+      if (currentView === "list" && listSearchInput.value) {
+        listSearchInput.value = "";
+        renderListView();
+        listSearchInput.blur();
+      }
+      return;
+    }
+    if (e.key === "/" && !inInput) {
+      e.preventDefault();
+      if (currentView === "list") {
+        listSearchInput.focus();
+      } else {
+        openDrawer(drawerTab, true);
+      }
+      return;
+    }
+    if (currentView !== "gallery" || overlayOpen() || inInput) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault();
+      targetAngle = (Math.round(targetAngle / STEP_DEG) + 1) * STEP_DEG;
+      ensureAnim();
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault();
+      targetAngle = (Math.round(targetAngle / STEP_DEG) - 1) * STEP_DEG;
+      ensureAnim();
+    } else if (e.key === "Enter" && activeIdx >= 0) {
+      window.location.href = CHAPTERS[activeIdx].href;
+    }
+  });
+
+  // ==========================================================================
+  // VIEW 2: EDITORIAL FLAT LIST + LIVE SEARCH + BOOKMARK TABS
+  // ==========================================================================
+  const listSearchInput = document.getElementById("listSearchInput");
+  const listSearchClear = document.getElementById("listSearchClear");
+  const chapterGrid = document.getElementById("chapterGrid");
+  const panelRev = document.getElementById("panelRev");
+  const panelSup = document.getElementById("panelSup");
+
+  function renderListView() {
+    const q = (listSearchInput.value || "").trim().toLowerCase();
+    listSearchClear.classList.toggle("show", Boolean(q));
+
+    // Chapters
+    const matchedCh = CHAPTERS.filter(ch => {
+      if (!q) return true;
+      const hay = `${ch.title} 第${ch.ch}章 ${ch.summary} ${ch.keywords}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!matchedCh.length) {
+      chapterGrid.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">未找到匹配“${escHtml(q)}”的章节，试试搜 EOQ、年金、债券或 Q70。</div>`;
+    } else {
+      chapterGrid.innerHTML = matchedCh.map(ch => {
+        const p = readChapterProgress(ch);
+        const progStr = p.hasData ? `已做 ${p.done} / ${ch.total} · 待二刷 ${p.flagged}` : "未开始";
+        return `
+          <article class="list-card" style="border-left-color:${ch.spine}">
+            <div class="lc-head">
+              <div class="lc-num-title">
+                <span class="lc-num">${ch.num}</span>
+                <div class="lc-title-stack">
+                  <h2 class="lc-title">${highlight(ch.title, q)}</h2>
+                  <div class="lc-en">${escHtml(ch.en)}</div>
+                </div>
+              </div>
+              <span class="lc-stars">${ch.stars}</span>
+            </div>
+            <p class="lc-desc">${highlight(ch.summary, q)}</p>
+            <div class="lc-meta">
+              <span>${ch.category} · ${ch.total} 题 · ${ch.revLabel}</span>
+              <span>${buildTypeLegendHtml(ch.types).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}</span>
+            </div>
+            <div class="type-bar">${buildTypeBarHtml(ch.types, ch.total)}</div>
+            <div class="lc-foot">
+              <span class="lc-prog">${progStr}</span>
+              <a class="lc-enter" href="${ch.href}">进入本章 →</a>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // Revisions ledger
+    const matchedRev = REVISIONS.filter(r => {
+      if (!q) return true;
+      return `第${r.ch}章 ${r.q} ${r.type} ${r.ans} ${r.note}`.toLowerCase().includes(q);
+    });
+    if (!matchedRev.length) {
+      panelRev.innerHTML = `<div class="empty-msg">没有匹配的【修订】记录。</div>`;
+    } else {
+      panelRev.innerHTML =
+        `<table class="ledger-table"><thead><tr><th>章节</th><th>题号</th><th>题型</th><th>标记</th><th>答案</th><th>修订要点</th></tr></thead><tbody>` +
+        matchedRev.map(r => {
+          const ch = CHAPTERS[r.ch - 1];
+          return `<tr>
+            <td><a href="${ch.href}">第 ${r.ch} 章</a></td>
+            <td><strong>${highlight(r.q, q)}</strong></td>
+            <td>${r.type}</td>
+            <td>${r.tags} 处</td>
+            <td>${highlight(r.ans, q)}</td>
+            <td>${highlight(r.note, q)}</td>
+          </tr>`;
+        }).join("") +
+        `</tbody></table>`;
+    }
+
+    // Supplements grouped by chapter
+    const supHtml = SUPPLEMENTS.map(g => {
+      const ch = CHAPTERS[g.ch - 1];
+      const items = g.items.filter(it => !q || `第${g.ch}章 ${it.name} ${it.src}`.toLowerCase().includes(q));
+      if (!items.length) return "";
+      return `<div class="sup-group">
+        <div class="sup-group-head">
+          <span>第 ${g.ch} 章 · ${escHtml(ch.title)}</span>
+          <a href="${ch.href}">进入本章 →</a>
+        </div>
+        <ul class="sup-list">${items.map(it => `<li>${highlight(it.name, q)} <span>— ${highlight(it.src, q)}</span></li>`).join("")}</ul>
+      </div>`;
+    }).join("");
+    panelSup.innerHTML = supHtml || `<div class="empty-msg">没有匹配的 [补全] 条目。</div>`;
+  }
+
+  listSearchInput.addEventListener("input", renderListView);
+  listSearchClear.addEventListener("click", () => {
+    listSearchInput.value = "";
+    renderListView();
+    listSearchInput.focus();
+  });
+
+  document.querySelectorAll(".ref-tabs .ref-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".ref-tabs .ref-tab").forEach(b => b.classList.toggle("active", b === btn));
+      panelRev.classList.toggle("active", tab === "rev");
+      panelSup.classList.toggle("active", tab === "sup");
+    });
+  });
+
+  // ==========================================================================
+  // SLIDE-OUT DRAWER (GALLERY MODE)
+  // ==========================================================================
+  const drawer = document.getElementById("drawer");
+  const drawerScrim = document.getElementById("drawerScrim");
+  const drawerClose = document.getElementById("drawerClose");
+  const drawerSearch = document.getElementById("drawerSearch");
+  const drawerSearchClear = document.getElementById("drawerSearchClear");
+  const drawerBody = document.getElementById("drawerBody");
+  let drawerTab = "rev";
+
+  function openDrawer(tab, focusSearch) {
+    drawerTab = tab || drawerTab;
+    datePopover.classList.remove("open");
+    document.querySelectorAll(".drawer-tabs .ref-tab").forEach(b => b.classList.toggle("active", b.dataset.dtab === drawerTab));
+    drawer.classList.add("open");
+    drawerScrim.classList.add("open");
+    renderDrawer();
+    if (focusSearch) setTimeout(() => drawerSearch.focus(), 60);
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerScrim.classList.remove("open");
+  }
+
+  function renderDrawer() {
+    const q = (drawerSearch.value || "").trim().toLowerCase();
+    drawerSearchClear.classList.toggle("show", Boolean(q));
+    let html = "";
+
+    if (q) {
+      const chHits = CHAPTERS.filter(ch => `${ch.title} 第${ch.ch}章 ${ch.summary} ${ch.keywords}`.toLowerCase().includes(q));
+      if (chHits.length) {
+        html += `<div class="d-ch-hits"><div class="d-ch-hit-title">匹配章节（${chHits.length}）</div>`;
+        html += chHits.map(ch => `<a class="d-ch-hit-link" href="${ch.href}"><span>第 ${ch.num} 章 · ${highlight(ch.title, q)}</span><span>进入 →</span></a>`).join("");
+        html += `</div>`;
+      }
+    }
+
+    if (drawerTab === "rev") {
+      const hits = REVISIONS.filter(r => !q || `第${r.ch}章 ${r.q} ${r.type} ${r.ans} ${r.note}`.toLowerCase().includes(q));
+      if (!hits.length) {
+        html += `<div class="empty-msg">没有匹配的【修订】记录。</div>`;
+      } else {
+        html += hits.map(r => {
+          const ch = CHAPTERS[r.ch - 1];
+          return `<div class="d-rev-item">
+            <div class="d-rev-head"><span>第 ${r.ch} 章 · ${highlight(r.q, q)}（${r.type}${r.tags > 1 ? " · " + r.tags + " 处" : ""}）· 答案：${highlight(r.ans, q)}</span><a href="${ch.href}">打开 →</a></div>
+            <div>${highlight(r.note, q)}</div>
+          </div>`;
+        }).join("");
+      }
+    } else {
+      const supHtml = SUPPLEMENTS.map(g => {
+        const ch = CHAPTERS[g.ch - 1];
+        const items = g.items.filter(it => !q || `第${g.ch}章 ${it.name} ${it.src}`.toLowerCase().includes(q));
+        if (!items.length) return "";
+        return `<div class="sup-group" style="margin-bottom:12px;">
+          <div class="sup-group-head"><span>第 ${g.ch} 章 · ${escHtml(ch.title)}</span><a href="${ch.href}">打开 →</a></div>
+          <ul class="sup-list">${items.map(it => `<li>${highlight(it.name, q)} <span>— ${highlight(it.src, q)}</span></li>`).join("")}</ul>
+        </div>`;
+      }).join("");
+      html += supHtml || `<div class="empty-msg">没有匹配的 [补全] 条目。</div>`;
+    }
+
+    drawerBody.innerHTML = html;
+  }
+
+  drawerClose.addEventListener("click", closeDrawer);
+  drawerScrim.addEventListener("click", closeDrawer);
+  drawerSearch.addEventListener("input", renderDrawer);
+  drawerSearchClear.addEventListener("click", () => {
+    drawerSearch.value = "";
+    renderDrawer();
+    drawerSearch.focus();
+  });
+  document.querySelectorAll(".drawer-tabs .ref-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      drawerTab = btn.dataset.dtab;
+      document.querySelectorAll(".drawer-tabs .ref-tab").forEach(b => b.classList.toggle("active", b === btn));
+      renderDrawer();
+    });
+  });
+
+  // ==========================================================================
+  // TOP NAV & EXAM DATE POPOVER
+  // ==========================================================================
+  const datePopover = document.getElementById("datePopover");
+  const examDateInput = document.getElementById("examDateInput");
+  const dateClearBtn = document.getElementById("dateClearBtn");
+
+  examDateInput.value = lsGet(EXAM_KEY) || "";
+  examDateInput.addEventListener("change", () => {
+    if (examDateInput.value) lsSet(EXAM_KEY, examDateInput.value);
+    else lsDel(EXAM_KEY);
+    refreshTotals();
+  });
+  dateClearBtn.addEventListener("click", () => {
+    examDateInput.value = "";
+    lsDel(EXAM_KEY);
+    refreshTotals();
+  });
+
+  navGallery.addEventListener("click", () => setView("gallery"));
+  navList.addEventListener("click", () => setView("list"));
+  navRev.addEventListener("click", () => {
+    if (currentView === "gallery") {
+      openDrawer("rev", false);
+    } else {
+      document.querySelector('.ref-tabs .ref-tab[data-tab="rev"]').click();
+      document.getElementById("refSection").scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    }
+  });
+  navSup.addEventListener("click", () => {
+    if (currentView === "gallery") {
+      openDrawer("sup", false);
+    } else {
+      document.querySelector('.ref-tabs .ref-tab[data-tab="sup"]').click();
+      document.getElementById("refSection").scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    }
+  });
+  navSearch.addEventListener("click", () => {
+    if (currentView === "list") {
+      window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+      setTimeout(() => listSearchInput.focus(), 120);
+    } else {
+      openDrawer(drawerTab, true);
+    }
+  });
+  navDate.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeDrawer();
+    datePopover.classList.toggle("open");
+  });
+  document.addEventListener("click", (e) => {
+    if (datePopover.classList.contains("open") && !datePopover.contains(e.target) && e.target !== navDate) {
+      datePopover.classList.remove("open");
+    }
+  });
+
+  // Resize & tab return progress sync
+  window.addEventListener("resize", () => {
+    if (currentView === "gallery") {
+      layoutDrum();
+      applyDrumTransforms();
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    refreshTotals();
+    if (activeIdx >= 0) updateInfoPanel(activeIdx, true);
+    if (currentView === "list") renderListView();
+  });
+
+  // ==========================================================================
+  // BOOT
+  // ==========================================================================
+  refreshTotals();
+  setView(currentView, false);
+  layoutDrum();
+  applyDrumTransforms();
+  ensureAnim();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => document.documentElement.classList.add("ready"));
+  });
+  setTimeout(() => document.documentElement.classList.add("ready"), 1500);
+})();
+</script>
+</body>
+</html>

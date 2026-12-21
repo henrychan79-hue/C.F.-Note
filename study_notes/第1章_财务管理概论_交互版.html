@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1章 财务管理概论 · 交互版复习笔记</title>
+<style>
+/* ============================================================================
+ * C.F. Note — Warm Paper Editorial Theme (Reusable Skin for Chapters 1–7)
+ * Refined v3:
+ *   - Claude DESIGN.md warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & compound/annuity slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Compound / Annuity Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+
+.cw-btn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 12.6px;
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.cw-btn:hover { border-color: var(--primary); color: var(--primary-active); }
+.cw-btn.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 500; }
+#cwOutput .cw-tag { font-size: 11.5px; font-weight: 600; color: var(--primary-active); margin-bottom: 4px; }
+#cwOutput .cw-desc { font-size: 13.5px; color: var(--body); line-height: 1.75; }
+#cwOutput .cw-desc strong { color: var(--ink); }
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover {
+  color: var(--ink, #141413);
+}
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links {
+  display: none;
+}
+body.mode-qb #tabPanelNotes {
+  display: none;
+}
+#tabPanelQB {
+  display: none;
+}
+body.mode-qb #tabPanelQB {
+  display: block;
+}
+
+/* QB Main Container (aligned to 820px reading column) */
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle {
+  font-size: 13.5px;
+  color: var(--muted, #6c6a64);
+}
+
+/* Filter & Control Bar */
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-chip.active {
+  background: var(--ink, #141413);
+  border-color: var(--ink, #141413);
+  color: var(--canvas, #faf9f5);
+}
+.qb-chip.chip-accent.active {
+  background: var(--primary, #cc785c);
+  border-color: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-chip.chip-rev.active {
+  background: var(--accent-success, #467353);
+  border-color: var(--accent-success, #467353);
+  color: #ffffff;
+}
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active {
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-stats-line {
+  font-size: 13px;
+  color: var(--body, #3d3d3a);
+  font-variant-numeric: tabular-nums;
+}
+.qb-stats-line strong {
+  color: var(--ink, #141413);
+  font-weight: 600;
+}
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover {
+  border-color: var(--accent-error, #9c4242);
+  color: var(--accent-error, #9c4242);
+}
+
+/* Question Cards */
+.qb-card {
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+  padding: 22px 0 24px;
+}
+.qb-card:last-child {
+  border-bottom: none;
+}
+.qb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.qb-qid {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem {
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong, #252523);
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+/* Dynamic Options List */
+.qb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.06));
+}
+.qb-opt-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #6c6a64);
+  min-width: 18px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.qb-opt.selected {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.08));
+  color: var(--ink, #141413);
+}
+.qb-opt.selected .qb-opt-key {
+  color: var(--primary-active, #a9583e);
+}
+.qb-opt.correct {
+  border-color: #467353;
+  background: #f2f7f3;
+  color: #1f3d28;
+}
+.qb-opt.correct .qb-opt-key {
+  color: #467353;
+}
+.qb-opt.wrong {
+  border-color: #9c4242;
+  background: #fbf3f3;
+  color: #5e2222;
+}
+.qb-opt.wrong .qb-opt-key {
+  color: #9c4242;
+}
+.qb-opt:disabled {
+  cursor: default;
+}
+
+/* Multi & Subjective Actions */
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover {
+  background: var(--primary-active, #a9583e);
+  border-color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub.active-ok {
+  background: #f2f7f3;
+  border-color: #467353;
+  color: #2c5238;
+}
+.qb-btn-sub.active-bad {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+
+/* Feedback & Analysis Panel */
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show {
+  display: block;
+}
+.qb-feedback.ok {
+  border-left-color: #467353;
+}
+.qb-feedback.bad {
+  border-left-color: #9c4242;
+}
+.qb-ans-line {
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 5px;
+}
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+}
+/* === QB-INJECT-STYLE-END === */
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.cf-sig-colophon {
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.85;
+}
+@media print {
+  footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-colophon {
+    display: inline !important;
+    opacity: 1 !important;
+    color: #666666 !important;
+  }
+}
+</style>
+<meta name="author" content="Beria">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">C.F. Note · <span>第 1 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(85)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">鸟瞰</a>
+      <a href="#stats">考情</a>
+      <a href="#concepts">概念框架</a>
+      <a href="#flowchart">辨析图</a>
+      <a href="#formulas">速查表</a>
+      <a href="#pitfalls">避坑</a>
+      <a href="#practice">真题</a>
+      <a href="#appendix">附录</a>
+    </nav>
+  </div>
+</header>
+
+<div id="tabPanelNotes">
+<main class="container">
+
+  <section class="hero">
+    <h1>第 1 章　财务管理概论</h1>
+    <div class="hero-meta">财务管理 · 第 1 章 · 85 题统计 / 15 条观点与机制可点击练题 / 0 修订</div>
+    <p>本页以 <strong>财务管理第一章题库（修订版）</strong> 为统计与解题依据，结合课件《1 财务管理概论》（已清理 9 处私用区符号）整理四大活动、六大财务关系、目标演进、利益冲突协调、组织形式与金融市场/利率五因子；内置目标与冲突速判小向导及 15 条可点击情景案例弹窗。</p>
+  </section>
+
+
+  <section class="section-card section-wide" id="mindmap">
+    <h2><span class="sec-num">00</span>章节鸟瞰（知识框架）</h2>
+    <div class="mindmap-grid">
+      <div class="mm-root">第 1 章 财务管理概论 — 85 题 · 0 修订 · 15 条核心观点与机制可点击练题</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>基础概念与治理目标</span><span class="mm-count">53 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">1. 概念、活动与财务关系（26 题）</div>
+          <ul class="mm-list">
+            <li>对象：资金及其运动；特点：广、综合、灵敏</li>
+            <li>四大活动：筹资 / 投资 / 经营(营运) / 分配</li>
+            <li>六大关系：所有者 / 债权人 / 被投资 / 债务人 / 国家 / 职工</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">2. 财务管理目标与利益协调（27 题）</div>
+          <ul class="mm-list">
+            <li>利润最大化 → EPS → 股东财富（上市最佳）→ 企业价值（最优）</li>
+            <li>股东 vs 经营者：监督 + 激励 + 市场约束（三项成本最小）</li>
+            <li>股东 vs 债权人：限制性条款 + 提前收回 / 停止借款</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>组织形式与外部环境</span><span class="mm-count">32 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">3. 企业组织形式对比（7 题）</div>
+          <ul class="mm-list">
+            <li>个人独资（无限责任、低税负）</li>
+            <li>普通合伙（无限连带责任、先分后税）</li>
+            <li>公司制（独立法人、有限责任、双重征税、融资强）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">4. 金融市场、环境与利率（25 题）</div>
+          <ul class="mm-list">
+            <li>经济（最主要）/ 法律 / 金融 / 社会文化环境</li>
+            <li>货币 vs 资本市场；发行 vs 流通市场；主体广义口径</li>
+            <li>名义利率 = 纯利率 + 通胀补偿 + 违约 + 流动性 + 期限</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="stats">
+    <h2><span class="sec-num">01</span>高频考点与题型分布（85 题统计）</h2>
+    <h3>1.1 题库题型分布（共 85 题，无计算大题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题型</th><th class="center">题号范围</th><th class="center">题量</th><th class="center">占比</th><th>备考重心</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单选题</strong></td><td class="center">1–29</td><td class="center">29</td><td class="center">34.1%</td><td>财务关系方向、目标定位、组织责任、利率差值（Q8）</td></tr>
+          <tr><td><strong>多选题</strong></td><td class="center">30–52</td><td class="center">23</td><td class="center">27.1%</td><td><strong>含 3 道 5 项多选（Q35 / Q37 / Q46）</strong>；活动、协调、通胀影响</td></tr>
+          <tr><td><strong>判断题</strong></td><td class="center">53–79</td><td class="center">27</td><td class="center">31.8%</td><td><strong>偷换概念重灾区</strong>：流通 vs 发行、货币 vs 资本、主体范围</td></tr>
+          <tr><td><strong>简答题</strong></td><td class="center">80–85</td><td class="center">6</td><td class="center">7.1%</td><td>股东财富优点、利率五因子、财务关系/特点/活动、利润评析</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.2 核心考点频次与星级</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核心考点</th><th class="center">题数</th><th class="center">占比</th><th class="center">星级</th><th>代表题号</th></tr></thead>
+        <tbody>
+          <tr><td>财务管理目标与利益冲突协调</td><td class="center">27</td><td class="center">31.8%</td><td class="center stars">★★★★★</td><td>Q1、Q9、Q18、Q21、Q32、Q42、Q79、Q80、Q85</td></tr>
+          <tr><td>财务管理概念、财务活动与财务关系</td><td class="center">26</td><td class="center">30.6%</td><td class="center stars">★★★★★</td><td>Q4–Q6、Q14、Q37、Q44、Q64、Q74、Q76、Q82–Q84</td></tr>
+          <tr><td>财务管理环境、金融市场与利率构成</td><td class="center">25</td><td class="center">29.4%</td><td class="center stars">★★★★★</td><td>Q8、Q35、Q46、Q53、Q54、Q60、Q62、Q66、Q71、Q81</td></tr>
+          <tr><td>企业组织形式对比（独资/合伙/公司制）</td><td class="center">7</td><td class="center">8.2%</td><td class="center stars">★★★☆☆</td><td>Q2、Q11、Q13、Q23、Q52、Q59、Q67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.3 本章题库【修订】确认</h3>
+    <div class="callout callout-key">
+      <p><span class="callout-title">修订核查结果 · </span>本章题库 <code>ch1.json</code> 共 <strong>85 题</strong>，检出 <strong>0 处【修订】</strong>，全部答案与解析口径一致。</p>
+    </div>
+  </section>
+
+  <section class="section-card" id="concepts">
+    <h2><span class="sec-num">02</span>核心概念与框架</h2>
+
+    <h3>2.1 四大财务活动与六大财务关系</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>关系对象</th><th>关系性质</th><th>典型业务</th><th>高频判断陷阱</th></tr></thead>
+        <tbody>
+          <tr><td><strong>所有者（股东）</strong></td><td>投资与受资（所有权）</td><td>出资、派发股利（Q5）</td><td>拥有净资产分配权（Q27）</td></tr>
+          <tr><td><strong>债权人</strong></td><td>债务与债权</td><td>银行借款、发债付息（Q4）</td><td>主语是借钱方</td></tr>
+          <tr><td><strong>被投资单位</strong></td><td>投资与受资（所有权）</td><td>入股子公司（Q12、Q15）</td><td><strong>非</strong>债权性质（Q64）</td></tr>
+          <tr><td><strong>债务人</strong></td><td>债权与债务</td><td><strong>买别家债券</strong>、赊销（Q14）</td><td>买债 → 对债务人关系</td></tr>
+          <tr><td><strong>国家（政府）</strong></td><td>税收征纳（强制无偿）</td><td>缴纳所得税、增值税</td><td><strong>非</strong>投资受资关系（Q74）</td></tr>
+          <tr><td><strong>职工</strong></td><td>劳动成果分配</td><td>发工资、奖金、期权激励</td><td>围绕报酬与激励</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>把企业想成“开奶茶店的小老板”——<strong>筹资</strong>是找爸妈和银行借钱，<strong>投资</strong>是买封口机装修（或买别家股票），<strong>经营（营运）</strong>是天天买奶买茶收钱，<strong>分配</strong>是年底决定留多少扩店、分多少回家。</p>
+    </div>
+
+    <h3>2.2 四大财务管理目标优缺点对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>目标</th><th>核心优点</th><th>局限性 / 考点提示</th><th class="center">定位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>利润最大化</strong></td><td>直观易计量、促经济核算</td><td>忽略时间/风险/投入资本，易致短期行为（Q38、Q85）</td><td class="center">基础目标</td></tr>
+          <tr><td><strong>每股收益（EPS）</strong></td><td>利润与投入股本挂钩（Q17）</td><td>仍忽略时间价值与风险（Q48）</td><td class="center">过渡目标</td></tr>
+          <tr><td><strong>股东财富最大化</strong></td><td>考虑风险、防短期、股价易量化</td><td>未充分顾及所有利益相关者（Q63、Q79）</td><td class="center">上市最佳</td></tr>
+          <tr><td><strong>企业价值最大化</strong></td><td>兼顾时间、风险与长期多方利益</td><td>非上市公司市场价值难精确计量</td><td class="center"><strong>最优目标</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span>企业价值与获利能力成<strong>正比</strong>，与风险成<strong>反比</strong>（Q56）；千万记住“股东财富最大化”<strong>不等于</strong>充分考虑了众多其他利益相关者的利益（Q79）。</p>
+    </div>
+
+    <h3>2.3 利益冲突与协调 &amp; 企业组织形式对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>冲突双方</th><th>根源与侵害方式</th><th>核心协调措施</th></tr></thead>
+        <tbody>
+          <tr><td><strong>股东 vs 经营者</strong></td><td>行为目标不同（Q25）；在职消费、造假刷利润（安然案）</td><td>监督（解聘/派总监）+ 激励（期权）+ 市场约束；最佳=<strong>三项成本之和最小</strong>（Q9）</td></tr>
+          <tr><td><strong>股东 vs 债权人</strong></td><td>投高风险新项目、未经同意发新债（Q42）</td><td>合同<strong>限制性条款</strong> + 提前收回或<strong>停止借款</strong>（Q18、Q47）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>组织形式</th><th class="center">法人资格</th><th class="center">债务责任</th><th class="center">所得税负</th><th>优势与案例映射</th></tr></thead>
+        <tbody>
+          <tr><td><strong>个人独资</strong></td><td class="center">非法人</td><td class="center">无限责任</td><td class="center">仅个税</td><td>设企灵活税负低（初创设计工作室）</td></tr>
+          <tr><td><strong>普通合伙</strong></td><td class="center">非法人</td><td class="center">无限连带</td><td class="center">先分后税</td><td>人合性强（律所、会计所，Q59）</td></tr>
+          <tr><td><strong>公司制企业</strong></td><td class="center">独立法人</td><td class="center">有限责任</td><td class="center"><strong>双重征税</strong></td><td>融资强、风险隔离（合肥车之居“个转企”，Q23、Q67）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 金融市场分类与名义利率构成</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>分类维度 / 因子</th><th>正确内涵</th><th>高频偷换错误说法</th></tr></thead>
+        <tbody>
+          <tr><td><strong>货币市场 vs 资本市场</strong></td><td>货币 ≤1 年（国库券/拆借）；资本 &gt;1 年（股票/长债）</td><td>把短期证券市场叫做资本市场或外汇市场（Q60、Q78）</td></tr>
+          <tr><td><strong>发行 vs 流通市场</strong></td><td>发行（一级）= 新证券；流通（二级）= 已发行转让</td><td>说流通市场买卖新证券（Q54）</td></tr>
+          <tr><td><strong>金融市场主体</strong></td><td>企业、政府、个人与金融机构（广义）</td><td>说主体“就是金融机构”（Q66、Q75 判错！）</td></tr>
+          <tr><td><strong>风险报酬三因子</strong></td><td>违约（还不起）/ 流动性（难变现）/ 期限（到期长）</td><td>混淆违约与流动性（Q71）；说信用高利率高（Q62）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><span class="callout-title">高频坑提示 · </span>课件 L413 曾简写“主体——银行和非银行金融机构”，但题库 <strong>Q66、Q75</strong> 均明确判该说法为<strong>错误</strong>（广义主体还包含企业、政府、个人）。答题一律按题库广义口径作答！</p>
+    </div>
+
+    <!-- LIGHTWEIGHT INTERACTIVE CONFLICT & GOAL QUICK-JUDGE WIZARD -->
+    <div class="sandbox" id="conflictWizard">
+      <div class="sandbox-head">
+        <div>
+          <div class="sandbox-title">目标与利益冲突速判小向导</div>
+          <div class="sandbox-sub">点选常见企业现象，即时查看属于哪类目标/冲突及对应协调措施</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" id="cwBtns">
+        <button type="button" class="cw-btn active" data-case="c1">管理层盲目扩大规模 / 在职消费</button>
+        <button type="button" class="cw-btn" data-case="c2">股东拿借款去投高风险项目</button>
+        <button type="button" class="cw-btn" data-case="c3">未经同意增发新债稀释旧债</button>
+        <button type="button" class="cw-btn" data-case="c4">砍研发费只为冲当年净利润</button>
+        <button type="button" class="cw-btn" data-case="c5">初创工作室急需大额外部融资</button>
+      </div>
+      <div class="res-box res-accent" id="cwOutput" style="padding:14px 16px;"></div>
+    </div>
+  </section>
+
+  <section class="section-card" id="flowchart">
+    <h2><span class="sec-num">03</span>概念辨析导航（两张核心结构图）</h2>
+
+    <div class="svg-wrap" style="margin-bottom:20px;">
+      <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <defs><marker id="arr1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c6a64"/></marker></defs>
+        <rect x="0" y="0" width="880" height="230" fill="#ffffff"/>
+        <text x="440" y="24" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">图 1 · 财务管理目标演进与利益冲突三角协调图</text>
+        <!-- Top Goal Evolution -->
+        <rect x="30" y="44" width="170" height="48" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.3"/>
+        <text x="115" y="65" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">利润最大化</text>
+        <text x="115" y="82" font-size="10.2" fill="#6c6a64" text-anchor="middle">基础 · 4 项局限</text>
+        <line x1="200" y1="68" x2="236" y2="68" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr1a)"/>
+        <rect x="236" y="44" width="170" height="48" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.3"/>
+        <text x="321" y="65" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">EPS 最大化</text>
+        <text x="321" y="82" font-size="10.2" fill="#6c6a64" text-anchor="middle">挂钩股本 · 无时间/风险</text>
+        <line x1="406" y1="68" x2="442" y2="68" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr1a)"/>
+        <rect x="442" y="44" width="185" height="48" rx="8" fill="#f5f0e8" stroke="#cc785c" stroke-width="1.5"/>
+        <text x="534" y="65" font-size="12" font-weight="600" fill="#141413" text-anchor="middle">股东财富最大化</text>
+        <text x="534" y="82" font-size="10.2" fill="#a9583e" text-anchor="middle">上市最佳 · Q26</text>
+        <line x1="627" y1="68" x2="663" y2="68" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr1a)"/>
+        <rect x="663" y="44" width="187" height="48" rx="8" fill="#181715"/>
+        <text x="756" y="65" font-size="12" font-weight="600" fill="#faf9f5" text-anchor="middle">企业价值最大化</text>
+        <text x="756" y="82" font-size="10.2" fill="#d8d0c5" text-anchor="middle">最优目标 · Q21</text>
+        <!-- Bottom Conflict Coordination -->
+        <rect x="30" y="128" width="175" height="72" rx="8" fill="#faf9f5" stroke="#cc785c" stroke-width="1.5"/>
+        <text x="117" y="155" font-size="12.5" font-weight="600" fill="#a9583e" text-anchor="middle">股东（所有者）</text>
+        <text x="117" y="176" font-size="10.5" fill="#6c6a64" text-anchor="middle">追求财富最大化</text>
+        <text x="117" y="191" font-size="10.2" fill="#8e8b82" text-anchor="middle">承担最大风险</text>
+        <line x1="205" y1="164" x2="345" y2="164" stroke="#6c6a64" stroke-width="1.6" marker-start="url(#arr1a)" marker-end="url(#arr1a)"/>
+        <text x="275" y="154" font-size="10.3" font-weight="600" fill="#3d3d3a" text-anchor="middle">委托-代理冲突</text>
+        <text x="275" y="180" font-size="9.8" fill="#6c6a64" text-anchor="middle">监督/激励/市场约束</text>
+        <text x="275" y="194" font-size="9.6" fill="#a9583e" text-anchor="middle">最佳：三项成本最小</text>
+        <rect x="345" y="128" width="175" height="72" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.4"/>
+        <text x="432" y="155" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">经营者（管理层）</text>
+        <text x="432" y="176" font-size="10.5" fill="#6c6a64" text-anchor="middle">追求报酬 / 闲暇</text>
+        <text x="432" y="191" font-size="10.2" fill="#8e8b82" text-anchor="middle">避险 / 在职消费</text>
+        <line x1="520" y1="164" x2="675" y2="164" stroke="#6c6a64" stroke-width="1.6" marker-start="url(#arr1a)" marker-end="url(#arr1a)"/>
+        <text x="597" y="154" font-size="10.3" font-weight="600" fill="#3d3d3a" text-anchor="middle">风险转移冲突</text>
+        <text x="597" y="180" font-size="9.8" fill="#6c6a64" text-anchor="middle">限制性条款</text>
+        <text x="597" y="194" font-size="9.6" fill="#a9583e" text-anchor="middle">收回或停止借款</text>
+        <rect x="675" y="128" width="175" height="72" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.4"/>
+        <text x="762" y="155" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">债权人（银行/债主）</text>
+        <text x="762" y="176" font-size="10.5" fill="#6c6a64" text-anchor="middle">追求按期还本付息</text>
+        <text x="762" y="191" font-size="10.2" fill="#8e8b82" text-anchor="middle">防高风险与新债稀释</text>
+      </svg>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 218" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <rect x="0" y="0" width="880" height="218" fill="#ffffff"/>
+        <text x="440" y="24" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">图 2 · 金融市场分类与名义利率五因子构成图</text>
+        <!-- Top: Market Classification -->
+        <rect x="30" y="42" width="398" height="78" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.3"/>
+        <text x="229" y="63" font-size="11.8" font-weight="600" fill="#141413" text-anchor="middle">按期限分：资金余缺调节场所</text>
+        <rect x="48" y="74" width="172" height="34" rx="5" fill="#ffffff" stroke="#e6dfd8"/>
+        <text x="134" y="95" font-size="10.8" fill="#3d3d3a" text-anchor="middle">货币市场（≤1年·国库券/拆借）</text>
+        <rect x="236" y="74" width="174" height="34" rx="5" fill="#ffffff" stroke="#cc785c"/>
+        <text x="323" y="95" font-size="10.8" fill="#a9583e" text-anchor="middle">资本市场（&gt;1年·股票/长债）</text>
+        <rect x="452" y="42" width="398" height="78" rx="8" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.3"/>
+        <text x="651" y="63" font-size="11.8" font-weight="600" fill="#141413" text-anchor="middle">按功能分：一级发行 vs 二级转让</text>
+        <rect x="470" y="74" width="172" height="34" rx="5" fill="#ffffff" stroke="#e6dfd8"/>
+        <text x="556" y="95" font-size="10.8" fill="#3d3d3a" text-anchor="middle">发行市场（新证券初次买卖）</text>
+        <rect x="658" y="74" width="174" height="34" rx="5" fill="#ffffff" stroke="#cc785c"/>
+        <text x="745" y="95" font-size="10.8" fill="#a9583e" text-anchor="middle">流通市场（已发行证券转让）</text>
+        <!-- Bottom: Interest Rate 5-factor stacked bar -->
+        <text x="30" y="148" font-size="11.5" font-weight="600" fill="#141413">名义利率构成（Q81）：</text>
+        <rect x="30" y="158" width="150" height="36" rx="4" fill="#181715"/>
+        <text x="105" y="180" font-size="11" fill="#faf9f5" text-anchor="middle">纯利率 r*</text>
+        <text x="188" y="180" font-size="13" fill="#6c6a64">+</text>
+        <rect x="200" y="158" width="150" height="36" rx="4" fill="#6c6a64"/>
+        <text x="275" y="180" font-size="11" fill="#faf9f5" text-anchor="middle">通胀补偿 IP</text>
+        <text x="358" y="180" font-size="13" fill="#6c6a64">+</text>
+        <rect x="370" y="158" width="150" height="36" rx="4" fill="#cc785c"/>
+        <text x="445" y="180" font-size="11" fill="#ffffff" text-anchor="middle">违约风险 DRP</text>
+        <text x="528" y="180" font-size="13" fill="#6c6a64">+</text>
+        <rect x="540" y="158" width="146" height="36" rx="4" fill="#9b6b2f"/>
+        <text x="613" y="180" font-size="11" fill="#ffffff" text-anchor="middle">流动性风险 LP</text>
+        <text x="694" y="180" font-size="13" fill="#6c6a64">+</text>
+        <rect x="706" y="158" width="144" height="36" rx="4" fill="#b48a5f"/>
+        <text x="778" y="180" font-size="11" fill="#ffffff" text-anchor="middle">期限风险 MRP</text>
+        <line x1="30" y1="201" x2="350" y2="201" stroke="#6c6a64" stroke-width="1.2"/>
+        <text x="190" y="213" font-size="9.8" fill="#6c6a64" text-anchor="middle">无风险利率 ≈ 国债利率（Q8）</text>
+        <line x1="370" y1="201" x2="850" y2="201" stroke="#cc785c" stroke-width="1.2"/>
+        <text x="610" y="213" font-size="9.8" fill="#a9583e" text-anchor="middle">风险报酬率（三项合计，Q33）</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section-card section-wide" id="formulas">
+    <div class="section-head-row">
+      <h2><span class="sec-num">04</span>核心观点与机制速查表（15 条 · 点击弹窗练案例）</h2>
+      <button type="button" class="btn-mask" id="maskToggleBtn" aria-pressed="false">遮盖关键词自测</button>
+    </div>
+    <div class="mask-status">默写模式已开启：单击模糊格可临时揭晓核对，点击名称列仍可弹出案例窗口。</div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">提示</span>
+      <span>本章偏概念辨析，点击下方任意一条行项，都会弹出一个企业情景 <span class="badge badge-demo">[自编演示题]</span> 弹窗，按 <code>ESC</code> 或点击遮罩层可关闭。</span>
+    </div>
+
+    <h3>4.1 概念、活动与财务关系（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>机制 / 观点</th><th>核心特征 / 判断标准</th><th>易混对比 / 速记点</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="obj_char" role="button" tabindex="0" aria-label="查看财务管理对象与特点例题">
+              <td class="col-name">
+                <div class="fname">财务管理对象与特点</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">对象 = <strong>资金及其运动</strong></span></td>
+              <td class="col-alt"><span class="m">特点：<strong>广、综合、灵敏</strong></span></td>
+              <td class="col-desc">本质是综合性价值管理决策（Q7、Q20、Q65、Q83）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="four_act" role="button" tabindex="0" aria-label="查看四大财务活动边界例题">
+              <td class="col-name">
+                <div class="fname">四大财务活动边界</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><strong>筹资 / 投资 / 经营(营运) / 分配</strong></span></td>
+              <td class="col-alt"><span class="m">营运仅管流动项；管理≠财务活动</span></td>
+              <td class="col-desc">四大活动对应四块核心内容（Q22、Q31、Q37、Q76）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="fin_rel" role="button" tabindex="0" aria-label="查看财务关系方向映射例题">
+              <td class="col-name">
+                <div class="fname">财务关系方向映射</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">买债 = <strong>对债务人</strong>；借钱 = <strong>对债权人</strong></span></td>
+              <td class="col-alt"><span class="m">入股 = 投资受资；缴税 = 国家征纳</span></td>
+              <td class="col-desc">看清“谁拿了谁的钱”（Q4–Q6、Q14、Q64、Q74）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="fin_prin" role="button" tabindex="0" aria-label="查看财务管理原则例题">
+              <td class="col-name">
+                <div class="fname">财务管理原则 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">系统 / 平衡 / 弹性 / 比例 / 优化</span></td>
+              <td class="col-alt"><span class="m">风险与报酬<strong>同向（正相关）</strong></span></td>
+              <td class="col-desc">通用教材核心原则与风险收益法则（Q58）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.2 目标与利益平衡（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>机制 / 观点</th><th>核心特征 / 判断标准</th><th>易混对比 / 速记点</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="goal_profit" role="button" tabindex="0" aria-label="查看利润最大化例题">
+              <td class="col-name">
+                <div class="fname">利润最大化</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">简单直观、促核算，但<strong>四项缺陷</strong></span></td>
+              <td class="col-alt"><span class="m">无时间价值 / 无风险 / 无投入资本 / 短期行为</span></td>
+              <td class="col-desc">基础目标，缺陷多选极高频（Q38、Q70、Q77、Q85）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="goal_eps" role="button" tabindex="0" aria-label="查看每股收益（EPS）最大化例题">
+              <td class="col-name">
+                <div class="fname">每股收益（EPS）最大化</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">EPS = 净利润 ÷ 普通股股数</span></td>
+              <td class="col-alt"><span class="m">挂钩投入股本，但<strong>仍忽略时间与风险</strong></span></td>
+              <td class="col-desc">相比利润最大化的局部改进（Q17、Q48）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="goal_sw" role="button" tabindex="0" aria-label="查看股东财富最大化例题">
+              <td class="col-name">
+                <div class="fname">股东财富最大化</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">股东财富 = <strong>股票数量 × 股价</strong></span></td>
+              <td class="col-alt"><span class="m">上市公司最佳；非所有相关者都顾全</span></td>
+              <td class="col-desc">股份制公司最佳目标（Q26、Q43、Q57、Q79、Q80）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="goal_ev" role="button" tabindex="0" aria-label="查看企业价值最大化例题">
+              <td class="col-name">
+                <div class="fname">企业价值最大化</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">全部财产的<strong>市场价值（现值）</strong></span></td>
+              <td class="col-alt"><span class="m">与获利<strong>正比</strong>，与风险<strong>反比</strong></span></td>
+              <td class="col-desc">最优财务管理目标（Q1、Q21、Q56）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.3 代理冲突与企业组织形式（3 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>机制 / 观点</th><th>核心特征 / 判断标准</th><th>易混对比 / 速记点</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="conf_mgr" role="button" tabindex="0" aria-label="查看股东 vs 经营者协调例题">
+              <td class="col-name">
+                <div class="fname">股东 vs 经营者协调</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">监督 + 激励 + 市场约束</span></td>
+              <td class="col-alt"><span class="m">最佳 = <strong>三项成本与损失之和最小</strong></span></td>
+              <td class="col-desc">根源是行为目标不同（Q9、Q25、Q32、Q41）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="conf_cred" role="button" tabindex="0" aria-label="查看股东 vs 债权人协调例题">
+              <td class="col-name">
+                <div class="fname">股东 vs 债权人协调</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">限制性条款 + 收回 / <strong>停止借款</strong></span></td>
+              <td class="col-alt"><span class="m">侵害：投高风险项目 / 擅发新债</span></td>
+              <td class="col-desc">防股东“拿债主的钱赌一把”（Q18、Q42、Q47）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="org_forms" role="button" tabindex="0" aria-label="查看三种企业组织形式例题">
+              <td class="col-name">
+                <div class="fname">三种企业组织形式</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">独资 / 合伙（无限） vs 公司（<strong>有限</strong>）</span></td>
+              <td class="col-alt"><span class="m">公司缺点：<strong>双重征税</strong>；优点：融资强</span></td>
+              <td class="col-desc">组织形式须匹配发展阶段（Q2、Q11、Q13、Q23、Q52、Q59、Q67）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.4 金融市场与利率机制（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>机制 / 观点</th><th>核心特征 / 判断标准</th><th>易混对比 / 速记点</th><th>关联题号</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="mkt_class" role="button" tabindex="0" aria-label="查看金融市场两大分类例题">
+              <td class="col-name">
+                <div class="fname">金融市场两大分类</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">期限：货币(≤1年) vs 资本(&gt;1年)</span></td>
+              <td class="col-alt"><span class="m">功能：发行(新证券) vs 流通(已发行)</span></td>
+              <td class="col-desc">高频判断偷换考点（Q53、Q54、Q60、Q78）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="mkt_subj" role="button" tabindex="0" aria-label="查看金融市场主体范围例题">
+              <td class="col-name">
+                <div class="fname">金融市场主体范围</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">主体 = 企业 + 政府 + 个人 + 金融机构</span></td>
+              <td class="col-alt"><span class="m">题库判<strong>“仅金融机构”为错误</strong></span></td>
+              <td class="col-desc">注意课件与题库表述差异（Q66、Q75）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="rate_5" role="button" tabindex="0" aria-label="查看利率五因子构成例题">
+              <td class="col-name">
+                <div class="fname">利率五因子构成</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>r</i> = 纯利率 + 通胀 + 违约 + 流动性 + 期限</span></td>
+              <td class="col-alt"><span class="m">无风险利率 = 纯利率 + 通胀补偿</span></td>
+              <td class="col-desc">名义利率拆解与简单推算（Q8、Q33、Q35、Q36、Q81）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="inf_cred" role="button" tabindex="0" aria-label="查看通胀影响与信用风险例题">
+              <td class="col-name">
+                <div class="fname">通胀影响与信用风险</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">通胀 ↑ → 资金需求 ↑、利率 ↑</span></td>
+              <td class="col-alt"><span class="m">信用越高 → 违约风险越低 → 利率<strong>越低</strong></span></td>
+              <td class="col-desc">违约风险 ≠ 流动性风险（Q46、Q61、Q62、Q68、Q71）</td>
+            </tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="section-card" id="pitfalls">
+    <h2><span class="sec-num">05</span>高频避坑指南（10 条判断偷换陷阱）</h2>
+    <div class="callout callout-warn"><p><strong>高频坑 1（流通 vs 发行）：</strong>流通市场买卖<strong>已发行</strong>证券，新证券买卖叫发行市场（Q54）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 2（货币 vs 资本市场）：</strong>短期证券市场是<strong>货币市场</strong>（≤1 年），不是资本市场也不是外汇市场（Q60、Q78）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 3（金融市场主体）：</strong>题库判“主体就是（银行和非银行）金融机构”为<strong>错误</strong>（Q66、Q75）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 4（违约 vs 流动性）：</strong>无法按时还本付息是<strong>违约风险</strong>，变现难才是流动性风险（Q71）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 5（信用等级与利率）：</strong>信用越高、违约风险越低，利率<strong>越低</strong>（Q62）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 6（股东财富局限）：</strong>股东财富最大化<strong>并未</strong>充分考虑众多其他利益相关者的利益（Q79）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 7（利润 vs 价值）：</strong>利润最大忽略时间、风险与长期性，不能推出企业价值最大（Q77）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 8（财务关系方向）：</strong>买别家债=对债务人（Q14）；被投资单位=所有权非债权（Q64）；政府=税收征纳（Q74）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 9（经营活动范围）：</strong>经营（营运）管<strong>流动资产与流动负债</strong>，非固定资产与资本结构（Q76）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 10（风险与报酬）：</strong>市场经济下风险与期望报酬呈<strong>正比（同向）</strong>（Q58）。</p></div>
+  </section>
+
+  <section class="section-card" id="practice">
+    <h2><span class="sec-num">06</span>真题实战精选（14 题：含全部 3 道 5 项多选）</h2>
+    <div class="practice-toolbar">
+      <span style="font-size:13.5px;color:var(--muted);">涵盖单选 / 多选 / 判断 / 简答，完整 85 题请切换顶栏「全量题库」。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" type="button" id="expandAllBtn">展开全部解析</button>
+        <button class="btn-sm" type="button" id="collapseAllBtn">收起全部解析</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>1 · Q8（单选）</span><span class="badge badge-scene">利率差值</span></div>
+      <div class="q-stem">若国债利率为 5%，纯利率为 4%，则下列说法正确的是（ ）。A. 无通胀　B. 有通胀但无法确定大小　C. 无法判断　D. 存在通胀，且通胀补偿率为 1%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><p>无违约风险国债利率 ≈ 纯利率 + 通胀补偿率 → 5% − 4% = <strong>1%</strong>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>2 · Q9（单选）</span><span class="badge badge-scene">代理冲突最佳解</span></div>
+      <div class="q-stem">股东协调自己和经营者目标的最佳办法是（ ）。A. 监督　B. 激励　C. 同时监督和激励　D. 使监督成本、激励成本和偏离股东目标的损失三者之和最小的办法</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><p>协调本身有成本，最优解是<strong>三项成本与损失之和最小</strong>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>3 · Q14（单选）</span><span class="badge badge-scene">财务关系方向</span></div>
+      <div class="q-stem">从甲公司角度看，形成“本企业与债务人之间财务关系”的业务是（ ）。A. 购买乙公司发行的债券　B. 归还欠丙货款　C. 从丁赊购　D. 向戊付息</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A</div><p>买乙公司债券 → 甲借钱给乙，形成对<strong>债务人</strong>的债权关系。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>4 · Q18（单选）</span><span class="badge badge-scene">债权人冲突</span></div>
+      <div class="q-stem">能够用于解决企业所有者与债权人矛盾的方法是（ ）。A. 解聘　B. 接收　C. 激励　D. 停止借款</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><p>A/B/C 均针对股东与经营者矛盾；停止借款、限制性条款才针对债权人矛盾。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>5 · Q35（多选 · 5 项）</span><span class="badge badge-scene">利率构成</span></div>
+      <div class="q-stem">说法正确的有：A. 影响纯利率的因素是资金供求　B. 纯利率稳定不变　C. 无风险证券利率还应加通胀因素　D. 利率由纯利率、通胀补偿和风险报酬构成　E. 为弥补违约风险须提高利率。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：ACDE</div><p>纯利率受资金供求影响会变动，并非稳定不变（B 错）。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>6 · Q37（多选 · 5 项）</span><span class="badge badge-scene">四大财务活动</span></div>
+      <div class="q-stem">企业的财务活动包括：A. 筹资　B. 投资　C. 经营　D. 分配　E. 管理。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：ABCD</div><p>管理本身不是财务活动（E 错）。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>7 · Q46（多选 · 5 项）</span><span class="badge badge-scene">通胀影响</span></div>
+      <div class="q-stem">通货膨胀对企业财务活动的影响主要体现为：A. 减少资金占用量　B. 增加企业资金需求　C. 降低资本成本　D. 引起利率上升　E. 筹资更容易。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：BD</div><p>通胀增加资金需求并推高利率，不会降低成本或让筹资更容易。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>8 · Q42（多选）</span><span class="badge badge-scene">侵害债权人</span></div>
+      <div class="q-stem">股东通过经营者侵害债权人利益的常用方式有：A. 不经同意投高风险新项目　B. 不顾工人健康　C. 未经同意发行新债　D. 不尽最大努力实现目标。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：AC</div><p>B 属员工利益，D 属经营者损害股东利益。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>9 · Q54（判断）</span><span class="badge badge-scene">市场偷换</span></div>
+      <div class="q-stem">流通市场是指从事新证券和票据等金融工具买卖的市场。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>新证券初次买卖是<strong>发行市场</strong>，流通市场是已发行证券的转让市场。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>10 · Q60（判断）</span><span class="badge badge-scene">货币 vs 资本</span></div>
+      <div class="q-stem">短期证券市场由于交易对象易于变成货币，所以也称资本市场。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>短期证券市场是<strong>货币市场</strong>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>11 · Q66（判断）</span><span class="badge badge-scene">主体口径</span></div>
+      <div class="q-stem">金融市场的主体就是金融机构。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>金融市场主体涵盖企业、政府、个人和金融机构，不仅限于金融机构。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>12 · Q71（判断）</span><span class="badge badge-scene">风险定义偷换</span></div>
+      <div class="q-stem">流动性风险收益率是为弥补债务人无法按时还本付息而要求提高的利率。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>题目描述的是<strong>违约风险</strong>收益率。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>13 · Q80（简答）</span><span class="badge badge-scene">目标比较</span></div>
+      <div class="q-stem">简述与利润最大化目标相比，股东财富最大化作为企业财务管理目标的优点。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">风险 + 短期克服 + 易量化</div><p>① 考虑了风险因素；② 能在一定程度上克服追求利润的短期行为；③ 容易用股票价格量化，便于考核和奖惩。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>14 · Q81（简答）</span><span class="badge badge-scene">利率五因子</span></div>
+      <div class="q-stem">利息率由哪些因素构成？如何测算？</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">纯利率 + 通胀补偿 + 三类风险报酬</div><p>利率 = 纯利率 + 通货膨胀补偿率 + 违约风险报酬率 + 流动性风险报酬率 + 期限风险报酬率。</p></div></details>
+    </div>
+  </section>
+
+  <section class="section-card" id="appendix">
+    <h2><span class="sec-num">07</span>勘误与附录说明 <span class="badge badge-sup">[补全]</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核查项目</th><th>核查详情与处理结果</th></tr></thead>
+        <tbody>
+          <tr><td>私用区符号清理</td><td>原课件 1 财务管理概论.md 检出 <strong>9 处</strong>私用区字符（<strong>U+F0D8 ×5、U+F0A3 ×4</strong>），本版已全部剔除，源文件保持只读未改</td></tr>
+          <tr><td>本章修订核对</td><td><code>parsed_qb/ch1.json</code> 共 <strong>85 题</strong>，检出 <strong>0 处【修订】</strong>，含 3 道 5 项多选（Q35 / Q37 / Q46）</td></tr>
+          <tr><td>课件 vs 题库口径差异</td><td>课件 L413 将“银行和非银行金融机构”简写为“主体”，其余称“参加人”；题库 Q66 / Q75 判“主体仅金融机构”为错误，复习按题库广义口径执行</td></tr>
+          <tr><td>[补全] / [自编演示题]</td><td>五项财务管理原则与政策性银行名单标 [补全]；速查表弹窗情景题统一标 [自编演示题]，与原题库严格区分</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：标注 <span class="badge badge-sup">[补全]</span> 的内容由通用教材补齐；本章题库 <strong>0 处【修订】</strong>；弹窗情景题统一标注 <span class="badge badge-demo">[自编演示题]</span>，与原题库严格区分。本文件为纯本地离线单文件 HTML。</div>
+    <span class="cf-sig cf-sig-colophon" data-cf-sig="beria">— Beria</span>
+  </footer>
+
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 1 章 · 全量题库（共 85 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 85</strong></span>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qbList"></div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="关闭窗口">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-formula"><span class="m" id="modalFormula"></span></div>
+      <div class="modal-q" id="modalQuestion"></div>
+      <div class="modal-givens" id="modalGivens"></div>
+      <button class="btn-toggle-sol" type="button" id="toggleSolBtn">显示分步解析</button>
+      <div class="modal-solution" id="modalSolution">
+        <div id="modalSteps"></div>
+        <div class="final-ans" id="modalAnswer"></div>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="nav-fbtn" type="button" id="prevFormulaBtn">← 上一条</button>
+      <span class="modal-hint-kbd">按 ESC 或点击空白处关闭</span>
+      <button class="nav-fbtn" type="button" id="nextFormulaBtn">下一条 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FORMULAS = [{"id": "obj_char", "group": "basic", "name": "财务管理对象与特点", "supplemented": false, "table_formula_html": "对象 = <strong>资金及其运动<\/strong>", "alt_html": "特点：<strong>广、综合、灵敏<\/strong>", "desc": "本质是综合性价值管理决策（Q7、Q20、Q65、Q83）", "scene": "企业日常 · 价值指标", "question": "某制造厂近期销售订单看似火爆，但财务总监发现应收账款周转天数突然从 30 天飙升到 90 天、账上现金骤降，立即预警资金链风险。这最能体现财务管理的哪一特点？", "givens": ["对象：资金运动", "信号：周转率/现金流异动"], "steps_html": "<div class=\"step-item\"><strong>拆解：<\/strong>销售、采购等实物环节的问题，最终都会通过<strong>资金指标<\/strong>迅速暴露出来。<\/div><div class=\"step-item\"><strong>判断：<\/strong>资金指标能最先感知经营异常，体现<strong>灵敏度高<\/strong>（同时渗透各环节=涉及面广，用价值汇总=综合性强）。<\/div>", "answer": "灵敏度高（体现广、综合、灵敏三大特点）", "tip": "记住口诀：“对象是资金运动，特点是广、综合、灵敏”。"}, {"id": "four_act", "group": "basic", "name": "四大财务活动边界", "supplemented": false, "table_formula_html": "<strong>筹资 / 投资 / 经营(营运) / 分配<\/strong>", "alt_html": "营运仅管流动项；管理≠财务活动", "desc": "四大活动对应四块核心内容（Q22、Q31、Q37、Q76）", "scene": "新店运营 · 活动归类", "question": "一家连锁茶饮店本周发生四件事：① 找银行贷 200 万开新店；② 花 80 万买自动萃茶机；③ 花 15 万进牛奶茶叶；④ 年底派发股东分红 30 万。哪件事属于“经营（营运）引起的财务活动”？", "givens": ["① 长期贷款", "② 购设备", "③ 买原料", "④ 派股利"], "steps_html": "<div class=\"step-item\">① 属<strong>筹资<\/strong>；② 属对内<strong>投资<\/strong>；④ 属<strong>分配<\/strong>。<\/div><div class=\"step-item\">③ 采购原材料涉及流动资产/短期周转，属于<strong>经营（营运）活动<\/strong>。<\/div>", "answer": "③ 采购牛奶茶叶（经营/营运活动）", "tip": "判断坑：题目说“经营活动主要管固定资产和资本结构”一定判<strong>错误<\/strong>（Q76）！"}, {"id": "fin_rel", "group": "basic", "name": "财务关系方向映射", "supplemented": false, "table_formula_html": "买债 = <strong>对债务人<\/strong>；借钱 = <strong>对债权人<\/strong>", "alt_html": "入股 = 投资受资；缴税 = 国家征纳", "desc": "看清“谁拿了谁的钱”（Q4–Q6、Q14、Q64、Q74）", "scene": "业务往来 · 方向判断", "question": "云帆科技用闲置资金做了两笔操作：① 在二级市场买下蓝海公司发行的 500 万公司债；② 按季向税务局缴纳企业所得税 80 万。分别形成哪种财务关系？", "givens": ["① 买别家债券", "② 缴纳税款"], "steps_html": "<div class=\"step-item\">① 买蓝海公司债券 = 借钱给蓝海，云帆是债权人，蓝海是债务人 → <strong>与债务人之间的财务关系<\/strong>。<\/div><div class=\"step-item\">② 依法纳税具强制无偿性 → <strong>与国家之间的税收征纳关系<\/strong>（不是投资受资关系）。<\/div>", "answer": "① 债权-债务关系（对债务人）；② 税收征纳关系", "tip": "永远先锁住题干主语：“从甲公司角度看”，再问甲是出钱还是借钱！"}, {"id": "fin_prin", "group": "basic", "name": "财务管理原则", "supplemented": true, "table_formula_html": "系统 / 平衡 / 弹性 / 比例 / 优化", "alt_html": "风险与报酬<strong>同向（正相关）<\/strong>", "desc": "通用教材核心原则与风险收益法则（Q58）", "scene": "理财原则 · 风险报酬", "question": "小张说：“市场经济里高风险项目通常反而收益更低，因为容易亏钱。”请判断这句话在财务管理假设中是否正确。", "givens": ["核心关系：风险 vs 期望报酬率"], "steps_html": "<div class=\"step-item\">投资者是厌恶风险的，承担更高风险必然要求更高的<strong>风险报酬补偿<\/strong>。<\/div><div class=\"step-item\">因此在市场均衡条件下，期望报酬率与风险呈<strong>正比（同向）<\/strong>关系。<\/div>", "answer": "错误（风险与期望报酬率同向变动）", "tip": "注意别把“事后亏钱”和“事前要求的期望报酬”搞混！"}, {"id": "goal_profit", "group": "goal", "name": "利润最大化", "supplemented": false, "table_formula_html": "简单直观、促核算，但<strong>四项缺陷<\/strong>", "alt_html": "无时间价值 / 无风险 / 无投入资本 / 短期行为", "desc": "基础目标，缺陷多选极高频（Q38、Q70、Q77、Q85）", "scene": "业绩考核 · 短期隐患", "question": "某工厂厂长为了今年净利润多赚 200 万拿奖金，砍掉了全部研发投入和设备保养费，导致两年后设备报废丢掉大客户。这暴露了利润最大化目标的哪一缺陷？", "givens": ["行为：砍研发与保养冲当年利润"], "steps_html": "<div class=\"step-item\">只盯着当期账面净利润数字，牺牲企业长期竞争力和设备寿命，正是典型的<strong>短期行为<\/strong>缺陷。<\/div>", "answer": "容易导致管理者的短期行为", "tip": "简答 Q85 必背：“合理 2 点（直观易计量、促核算）+ 局限 4 点（时间/风险/投入/短期）”。"}, {"id": "goal_eps", "group": "goal", "name": "每股收益（EPS）最大化", "supplemented": false, "table_formula_html": "EPS = 净利润 ÷ 普通股股数", "alt_html": "挂钩投入股本，但<strong>仍忽略时间与风险<\/strong>", "desc": "相比利润最大化的局部改进（Q17、Q48）", "scene": "方案对比 · 投入产出", "question": "甲公司今年净利润 1,000 万（总股本 1,000 万股），乙公司净利润 1,200 万（总股本 2,000 万股）。仅看 EPS 最大化目标，谁表现更好？它解决了时间价值问题吗？", "givens": ["甲 EPS=1.00 元", "乙 EPS=0.60 元"], "steps_html": "<div class=\"step-item\">甲 EPS = 1,000 ÷ 1,000 = <strong>1.00 元<\/strong> &gt; 乙 EPS = 1,200 ÷ 2,000 = 0.60 元，故甲更好。<\/div><div class=\"step-item\">但 EPS 依然没区分钱在什么时候赚到、担了多大风险，<strong>未解决<\/strong>时间价值与风险问题。<\/div>", "answer": "甲更好；但仍未解决时间价值、风险与短期行为问题", "tip": "EPS 最大化的唯一亮点就是“把利润和投入资本（股本）联系了起来”。"}, {"id": "goal_sw", "group": "goal", "name": "股东财富最大化", "supplemented": false, "table_formula_html": "股东财富 = <strong>股票数量 × 股价<\/strong>", "alt_html": "上市公司最佳；非所有相关者都顾全", "desc": "股份制公司最佳目标（Q26、Q43、Q57、Q79、Q80）", "scene": "上市公司 · 市值标杆", "question": "判断题：有人认为“股东财富最大化既然是上市公司最佳目标，那就一定充分考虑了员工、客户、债权人等所有相关利益主体的利益。”对吗？", "givens": ["关键词：所有相关利益主体"], "steps_html": "<div class=\"step-item\">股东财富最大化的核心衡量尺是<strong>股票价格<\/strong>，首要保护股东利益。<\/div><div class=\"step-item\">它对非股东群体的诉求照顾有限（恰恰是它的局限之一）。<\/div>", "answer": "错误（未充分考虑众多其他利益相关者的利益，Q79）", "tip": "看到题干说“股东财富最大化充分考虑了所有利益相关者”——直接判<strong>错误<\/strong>！"}, {"id": "goal_ev", "group": "goal", "name": "企业价值最大化", "supplemented": false, "table_formula_html": "全部财产的<strong>市场价值（现值）<\/strong>", "alt_html": "与获利<strong>正比<\/strong>，与风险<strong>反比<\/strong>", "desc": "最优财务管理目标（Q1、Q21、Q56）", "scene": "长期估值 · 最优标尺", "question": "一家新能源企业虽然当前账面利润一般，但未来 10 年现金流稳定可期、技术壁垒高、风险可控，资本市场给出了很高估值。这体现了哪一目标的优势？", "givens": ["考量：长期现金流 + 风险 + 市场价值"], "steps_html": "<div class=\"step-item\">企业价值 = 未来预期现金流按风险折现的现值，兼顾时间价值、风险与多方利益，是<strong>最优目标<\/strong>。<\/div>", "answer": "企业价值最大化", "tip": "记住这组关系：获利能力越高 → 分子越大 → 价值越高；风险越大 → 折现率越高 → 价值越低（Q56）。"}, {"id": "conf_mgr", "group": "org", "name": "股东 vs 经营者协调", "supplemented": false, "table_formula_html": "监督 + 激励 + 市场约束", "alt_html": "最佳 = <strong>三项成本与损失之和最小<\/strong>", "desc": "根源是行为目标不同（Q9、Q25、Q32、Q41）", "scene": "公司治理 · 代理冲突", "question": "某上市公司董事会准备给 CEO 加上严格的第三方审计（监督），并授予 3 年后行权的股票期权（激励）。从经济学角度看，股东应该把监督和激励加到什么程度才是“最佳”？", "givens": ["冲突方：股东 vs 经营者", "手段：监督 + 激励"], "steps_html": "<div class=\"step-item\">监督和激励都需要真金白银成本，过度审计或无限发期权反而伤股东利润。<\/div><div class=\"step-item\">最佳平衡点：使<strong>监督成本 + 激励成本 + 偏离股东目标损失<\/strong>三者之和最小（Q9）。<\/div>", "answer": "使监督成本、激励成本和偏离损失三者之和最小", "tip": "“解聘、派总监、股票期权、市场接管”都是治经营者的；“停止借款”不是！"}, {"id": "conf_cred", "group": "org", "name": "股东 vs 债权人协调", "supplemented": false, "table_formula_html": "限制性条款 + 收回 / <strong>停止借款<\/strong>", "alt_html": "侵害：投高风险项目 / 擅发新债", "desc": "防股东“拿债主的钱赌一把”（Q18、Q42、Q47）", "scene": "银行放贷 · 风控条款", "question": "某企业原本借了 1 亿元建低风险仓储园，拿到钱后股东却要求管理层转投高风险加密货币挖矿，并准备再发 2 亿新债。作为原银行债权人，应如何自保？", "givens": ["侵害行为：高风险投资 + 擅发新债"], "steps_html": "<div class=\"step-item\">银行收益封顶（只拿利息），风险却被无限放大。<\/div><div class=\"step-item\">应对措施：① 事前在合同里写<strong>限制性条款<\/strong>（限制用途/举债规模）；② 事中违约时<strong>提前收回或停止提供新借款<\/strong>。<\/div>", "answer": "加限制性条款，以及提前收回或停止借款", "tip": "银行没法去解聘对方 CEO（那是股东的权力），只能用合同和钱袋子卡住！"}, {"id": "org_forms", "group": "org", "name": "三种企业组织形式", "supplemented": false, "table_formula_html": "独资 / 合伙（无限） vs 公司（<strong>有限<\/strong>）", "alt_html": "公司缺点：<strong>双重征税<\/strong>；优点：融资强", "desc": "组织形式须匹配发展阶段（Q2、Q11、Q13、Q23、Q52、Q59、Q67）", "scene": "创业转型 · 个转企", "question": "设计师小王创业开“个人独资工作室”，后来接大单需要引入投资人并隔离个人房产风险，决定转型为“有限责任公司”。这一转型解决了什么问题、又带来了什么新成本？", "givens": ["转换：个人独资 → 有限责任公司"], "steps_html": "<div class=\"step-item\"><strong>解决：<\/strong>股东以出资额为限承担<strong>有限责任<\/strong>，隔离个人财产风险，同时融资能力与商业信誉大升。<\/div><div class=\"step-item\"><strong>新成本：<\/strong>设立与治理成本上升，且面临企业所得税 + 股东分红个税的<strong>双重征税<\/strong>。<\/div>", "answer": "获有限责任与强融资；新增双重征税与规范成本", "tip": "普通合伙人是<strong>无限连带责任<\/strong>，债主可以找任意一位有钱合伙人全额追债（Q59）！"}, {"id": "mkt_class", "group": "env", "name": "金融市场两大分类", "supplemented": false, "table_formula_html": "期限：货币(≤1年) vs 资本(&gt;1年)", "alt_html": "功能：发行(新证券) vs 流通(已发行)", "desc": "高频判断偷换考点（Q53、Q54、Q60、Q78）", "scene": "金融交易 · 市场归属", "question": "小李在沪深股市用手机买了一手别人挂卖的茅台股票，同时某银行间拆借市场完成了一笔 7 天期资金拆借。这两笔交易分别发生在哪个市场？", "givens": ["交易①：买二手老股", "交易②：7 天拆借"], "steps_html": "<div class=\"step-item\">① 买卖<strong>已发行<\/strong>股票的场所叫<strong>流通市场（二级市场）<\/strong>；股票属长期工具 → 也属资本市场。<\/div><div class=\"step-item\">② 期限 ≤ 1 年的短期资金市场叫<strong>货币市场<\/strong>（不是外汇市场！）。<\/div>", "answer": "① 资本市场 / 流通市场；② 货币市场", "tip": "记住：“发行=一级=新证券；流通=二级=老证券；短期=货币；长期=资本”。"}, {"id": "mkt_subj", "group": "env", "name": "金融市场主体范围", "supplemented": false, "table_formula_html": "主体 = 企业 + 政府 + 个人 + 金融机构", "alt_html": "题库判<strong>“仅金融机构”为错误<\/strong>", "desc": "注意课件与题库表述差异（Q66、Q75）", "scene": "考点避坑 · 口径核对", "question": "考试遇到判断题：“金融市场的主体就是银行和非银行金融机构。”应该选对还是错？", "givens": ["原题对应：Q66、Q75"], "steps_html": "<div class=\"step-item\">课件虽曾把“银行和非银行金融机构”单列称“主体”、其余称“参加人”，但题库明确采纳广义口径。<\/div><div class=\"step-item\">金融市场主体涵盖<strong>企业、政府、个人与金融机构等<\/strong>全部交易参与者，故判<strong>错误<\/strong>。<\/div>", "answer": "错误（题库 Q66 / Q75 标准口径）", "tip": "复习理论章一定要把“课件简写”与“题库判错口径”对齐，稳拿判断题分数！"}, {"id": "rate_5", "group": "env", "name": "利率五因子构成", "supplemented": false, "table_formula_html": "<i>r<\/i> = 纯利率 + 通胀 + 违约 + 流动性 + 期限", "alt_html": "无风险利率 = 纯利率 + 通胀补偿", "desc": "名义利率拆解与简单推算（Q8、Q33、Q35、Q36、Q81）", "scene": "理财收益 · 利率拆解", "question": "假设社会纯利率为 3%，预期通胀率为 2%，某中小企业 5 年期冷门债券利率为 9%，违约风险补偿 2%、期限风险补偿 1%。它的流动性风险补偿率是多少？", "givens": ["纯=3%, 通胀=2%", "总=9%, 违约=2%, 期限=1%"], "steps_html": "<div class=\"step-item\">代入五因子恒等式：9% = 3% + 2% + 2% + 流动性 + 1%<\/div><div class=\"step-item\">流动性风险补偿率 = 9% − 8% = <strong>1.0%<\/strong><\/div>", "answer": "1.0%", "tip": "注意 Q35 坑：纯利率受资金供求影响而变动，<strong>不是稳定不变的<\/strong>！"}, {"id": "inf_cred", "group": "env", "name": "通胀影响与信用风险", "supplemented": false, "table_formula_html": "通胀 ↑ → 资金需求 ↑、利率 ↑", "alt_html": "信用越高 → 违约风险越低 → 利率<strong>越低<\/strong>", "desc": "违约风险 ≠ 流动性风险（Q46、Q61、Q62、Q68、Q71）", "scene": "宏观环境 · 借钱贵贱", "question": "同期限下，AAA 级央企发债利率 2.8%，而某高负债民企发债利率 8.5%。这种利差主要补偿什么风险？信用越好利率会越高吗？", "givens": ["AAA 央企 2.8% vs 高负债民企 8.5%"], "steps_html": "<div class=\"step-item\">利差主要弥补债务人可能无法按时还本付息的<strong>违约风险<\/strong>。<\/div><div class=\"step-item\">信用等级越高、违约风险越低，筹资利率<strong>越低<\/strong>（反向关系，Q62 易错！）。<\/div>", "answer": "主要补偿违约风险；信用越高利率越低", "tip": "顺口溜：“还不起 = 违约；卖不掉 = 流动性；时间长 = 期限；通胀涨 = 钱更贵”。"}];
+  const modal = document.getElementById("formulaModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBadges = document.getElementById("modalBadges");
+  const modalFormula = document.getElementById("modalFormula");
+  const modalQuestion = document.getElementById("modalQuestion");
+  const modalGivens = document.getElementById("modalGivens");
+  const toggleSolBtn = document.getElementById("toggleSolBtn");
+  const modalSolution = document.getElementById("modalSolution");
+  const modalSteps = document.getElementById("modalSteps");
+  const modalAnswer = document.getElementById("modalAnswer");
+  const modalTip = document.getElementById("modalTip");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const prevBtn = document.getElementById("prevFormulaBtn");
+  const nextBtn = document.getElementById("nextFormulaBtn");
+
+  let currentIdx = -1;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    const f = FORMULAS[idx];
+    if (!f) return;
+    currentIdx = idx;
+
+    const badges = [
+      `<span class="badge badge-demo">[自编演示题]</span>`,
+      `<span class="badge badge-scene">${f.scene}</span>`
+    ];
+    if (f.supplemented) {
+      badges.unshift(`<span class="badge badge-sup">[补全]</span>`);
+    }
+    modalBadges.innerHTML = badges.join("");
+    modalTitle.textContent = f.name;
+    modalFormula.innerHTML = f.modal_formula_html || f.table_formula_html;
+    modalQuestion.innerHTML = f.question;
+    modalGivens.innerHTML = f.givens.map(g => `<span class="given-chip">${g}</span>`).join("");
+
+    modalSolution.classList.remove("show");
+    toggleSolBtn.textContent = "显示分步解析";
+
+    modalSteps.innerHTML = f.steps_html;
+    modalAnswer.innerHTML = "最终答案：" + f.answer;
+    modalTip.innerHTML = "直觉提示：" + f.tip;
+
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= FORMULAS.length - 1;
+  }
+
+  function openModalById(fid, triggerEl) {
+    const idx = FORMULAS.findIndex(item => item.id === fid);
+    if (idx === -1) return;
+    lastTrigger = triggerEl || null;
+    renderModal(idx);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", () => openModalById(row.dataset.fid, row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModalById(row.dataset.fid, row);
+      }
+    });
+  });
+
+  toggleSolBtn.addEventListener("click", () => {
+    const opened = modalSolution.classList.toggle("show");
+    toggleSolBtn.textContent = opened ? "收起分步解析" : "显示分步解析";
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIdx > 0) renderModal(currentIdx - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft" && currentIdx > 0) renderModal(currentIdx - 1);
+    if (e.key === "ArrowRight" && currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  const allDetails = () => document.querySelectorAll("details.ans-box");
+  const expandBtn = document.getElementById("expandAllBtn");
+  const collapseBtn = document.getElementById("collapseAllBtn");
+  if (expandBtn) expandBtn.addEventListener("click", () => allDetails().forEach(d => d.open = true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => allDetails().forEach(d => d.open = false));
+
+  // Mask Formula Recall Toggle
+  const formulasSec = document.getElementById("formulas");
+  const maskToggleBtn = document.getElementById("maskToggleBtn");
+  if (formulasSec && maskToggleBtn) {
+    const maskCells = () => formulasSec.querySelectorAll(".formula-row td.col-formula, .formula-row td.col-alt");
+    maskToggleBtn.addEventListener("click", () => {
+      const on = formulasSec.classList.toggle("mask-on");
+      maskToggleBtn.classList.toggle("active", on);
+      maskToggleBtn.setAttribute("aria-pressed", String(on));
+      maskToggleBtn.textContent = on ? "退出遮盖自测" : "遮盖关键词自测";
+      maskCells().forEach(td => td.classList.remove("revealed"));
+    });
+    maskCells().forEach(td => {
+      td.addEventListener("click", e => {
+        if (!formulasSec.classList.contains("mask-on")) return;
+        e.stopPropagation();
+        td.classList.toggle("revealed");
+      });
+    });
+  }
+
+  // Goal & Conflict Quick-Judge Wizard
+  const CW_CASES = {
+    c1: {
+      tag: "冲突类型：股东 vs 经营者（委托-代理问题）",
+      body: "<strong>症结：</strong>行为目标不一致（Q25），管理层追求规模政绩或个人在职消费，损害股东长期财富。<br><strong>协调措施：</strong>① <strong>监督</strong>（解聘、派财务总监、第三方审计）；② <strong>激励</strong>（股票期权、绩效股绑定）；③ <strong>市场约束</strong>（经理人市场竞争、接管威胁）。最佳点是三项成本与损失之和最小（Q9、Q32）。"
+    },
+    c2: {
+      tag: "冲突类型：股东 vs 债权人（风险转移）",
+      body: "<strong>症结：</strong>借款收益封顶但风险上行全由债权人分担，股东借此“赌一把”（Q42）。<br><strong>协调措施：</strong>事前在借款合同加入<strong>限制性条款</strong>（限制资金用途/投资风险）；事中发现违约风险骤增时<strong>提前收回或停止借款</strong>（Q18、Q47）。"
+    },
+    c3: {
+      tag: "冲突类型：股东 vs 债权人（稀释旧债价值）",
+      body: "<strong>症结：</strong>未经原债权人同意举借新债，导致企业负债率飙升、旧债清偿保障被稀释（Q42）。<br><strong>协调措施：</strong>在债务契约中约定<strong>举债上限、维持最低流动比率等限制性条款</strong>，必要时拒绝再提供贷款（Q18）。"
+    },
+    c4: {
+      tag: "目标缺陷：利润最大化的“短期行为”",
+      body: "<strong>症结：</strong>只追求当期会计净利润，忽略时间价值、风险和长期竞争力（Q38、Q70、Q85）。<br><strong>改进方向：</strong>转向<strong>股东财富最大化</strong>（上市企业，股价反映长期预期与风险）或<strong>企业价值最大化</strong>（最优目标，兼顾长期现金流与多方利益）。"
+    },
+    c5: {
+      tag: "组织形式瓶颈：个人独资 → 有限责任公司（个转企）",
+      body: "<strong>症结：</strong>个人独资虽税负低、设立简，但承担无限责任且筹资能力极弱（Q13）。<br><strong>升级方向：</strong>转型为<strong>公司制企业（有限责任公司）</strong>——实现股东有限责任与风险隔离，显著提升商业信誉与融资能力；代价是面临<strong>双重征税</strong>（Q23、Q52、Q67）。"
+    }
+  };
+  const cwBtns = document.querySelectorAll(".cw-btn");
+  const cwOutput = document.getElementById("cwOutput");
+  function renderCW(key) {
+    const c = CW_CASES[key];
+    if (!c || !cwOutput) return;
+    cwOutput.innerHTML = `<div class="cw-tag">${c.tag}</div><div class="cw-desc">${c.body}</div>`;
+  }
+  cwBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      cwBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCW(btn.dataset.case);
+    });
+  });
+  renderCW("c1");
+
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 1;
+  const QB_STORAGE_KEY = "cfnote_qb_ch1";
+  const QB_REV_TAGS = 0;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "企业价值最大化目标强调的是企业（ ）", "options": {"A": "预期获利能力", "B": "实际获利能力", "C": "现有生产能力", "D": "潜在销售能力"}, "answer": "A", "analysis": "企业价值是未来预期现金流量按风险折现的现值，强调的是预期获利能力，而不是现有或实际获利能力。", "is_revised": false}, {"id": 2, "type": "单选", "stem": "下列各项中，()不是合伙企业的缺点。", "options": {"A": "责任无限", "B": "双重课税", "C": "权力分散", "D": "产权转让困难"}, "answer": "B", "analysis": "“双重课税”是公司制企业的缺点；责任无限、权力分散、产权转让困难才是合伙企业的缺点。", "is_revised": false}, {"id": 3, "type": "单选", "stem": "企业支付利息给债权人属于财务管理中的( )。", "options": {"A": "筹资活动", "B": "投资活动", "C": "运营活动", "D": "利润分配活动"}, "answer": "A", "analysis": "支付利息属于借款筹资付出的代价，因此归入筹资活动。", "is_revised": false}, {"id": 4, "type": "单选", "stem": "企业与其债权人之间的财务关系反映的是( )。", "options": {"A": "经营权与所有权关系", "B": "债权债务关系", "C": "投资与受资关系", "D": "债务债权关系"}, "answer": "D", "analysis": "企业向债权人借款，企业是债务人，因此体现债务与债权关系。", "is_revised": false}, {"id": 5, "type": "单选", "stem": "企业与其所有者之间的财务关系反映的是( )。", "options": {"A": "经营权与所有权关系", "B": "债权债务关系", "C": "投资与受资关系", "D": "债务债权关系"}, "answer": "A", "analysis": "所有者向企业投资，企业拥有经营权、所有者拥有所有权，体现经营权与所有权关系。", "is_revised": false}, {"id": 6, "type": "单选", "stem": "企业与其债务人之间的财务关系反映的是( )。", "options": {"A": "经营权与所有权关系", "B": "债权债务关系", "C": "投资与受资关系", "D": "债务债权关系"}, "answer": "B", "analysis": "企业是债权人、对方是债务人，因此体现债权与债务关系。", "is_revised": false}, {"id": 7, "type": "单选", "stem": "企业财务管理的对象是( )。", "options": {"A": "资金及其运动", "B": "资金的数量增减变动", "C": "现金管理", "D": "财务关系"}, "answer": "A", "analysis": "财务管理是资金管理，其对象就是资金及其运动。", "is_revised": false}, {"id": 8, "type": "单选", "stem": "若国债利率为5%,纯利率为4%,则下列说法中，正确的是( )。", "options": {"A": "可以判断目前不存在通货膨胀", "B": "可以判断目前存在通货膨胀，但是不能判断通货膨胀补偿率的大小", "C": "无法判断是否存在通货膨胀", "D": "可以判断目前存在通货膨胀，且通货膨胀补偿率为1%"}, "answer": "D", "analysis": "无违约风险的国债利率≈纯利率+通货膨胀补偿率，5%−4%=1%，说明存在1%的通货膨胀补偿。", "is_revised": false}, {"id": 9, "type": "单选", "stem": "股东协调自己和经营者目标的最佳办法是( )", "options": {"A": "采取监督方式", "B": "采取激励方式", "C": "同时采取监督和激励方式", "D": "使监督成本、激励成本和偏离股东目标的损失三者之和最小的办法"}, "answer": "D", "analysis": "股东应选择使监督成本、激励成本和偏离股东目标的损失三者之和最小的办法。", "is_revised": false}, {"id": 10, "type": "单选", "stem": "下列企业各利益相关者中，承担最大风险并可能获得最大报酬的是( )", "options": {"A": "股东", "B": "债权人", "C": "经营者", "D": "供应商"}, "answer": "A", "analysis": "股东在企业中承担的风险最大，剩余收益归股东，因此可能获得最大报酬。", "is_revised": false}, {"id": 11, "type": "单选", "stem": "承担有限债务责任的企业组织形式是( )。", "options": {"A": "个人独资企业", "B": "合伙企业", "C": "个体工商户", "D": "公司制企业"}, "answer": "D", "analysis": "公司制企业的股东以出资额为限承担有限责任，个人独资、合伙企业、个体工商户承担无限责任。", "is_revised": false}, {"id": 12, "type": "单选", "stem": "企业与其被投资单位之间的财务关系反映的是( )。", "options": {"A": "经营权与所有权关系", "B": "债权债务关系", "C": "投资与受资关系", "D": "债务债权关系"}, "answer": "C", "analysis": "企业向被投资单位出资，形成的是投资与受资关系。", "is_revised": false}, {"id": 13, "type": "单选", "stem": "独资企业和合伙企业的所有者用于承担企业财务风险的资产是( )", "options": {"A": "注册资本", "B": "法定资本", "C": "个人全部财产", "D": "实际投入资本"}, "answer": "C", "analysis": "独资企业和合伙企业不具备法人资格，所有者须以个人全部财产承担企业财务风险。", "is_revised": false}, {"id": 14, "type": "单选", "stem": "在下列各项中，从甲公司的角度看，能够形成“本企业与债务人之间财务关系”的业务是( )。", "options": {"A": "甲公司购买乙公司发行的债券", "B": "甲公司归还所欠丙公司的货款", "C": "甲公司从丁公司赊购产品", "D": "甲公司向戊公司支付利息"}, "answer": "A", "analysis": "购买乙公司债券后甲公司成为乙公司的债权人，形成本企业与债务人之间的财务关系。", "is_revised": false}, {"id": 15, "type": "单选", "stem": "企业同其被投资单位之间的财务关系反映的是( )。", "options": {"A": "受资与投资关系", "B": "债权与债务关系", "C": "投资与受资关系", "D": "债务与债权关系"}, "answer": "C", "analysis": "企业同被投资单位之间是投资与受资关系。", "is_revised": false}, {"id": 16, "type": "单选", "stem": "下列各项中，( )是影响企业财务管理的最主要的环境因素。", "options": {"A": "法律环境", "B": "经济环境", "C": "金融市场环境", "D": "企业内部环境"}, "answer": "B", "analysis": "经济环境（经济周期、经济发展水平、经济政策等）是影响财务管理的最主要环境因素。", "is_revised": false}, {"id": 17, "type": "单选", "stem": "以每股收益最大化作为财务管理目标，其优点是( )。", "options": {"A": "考虑了资金的时间价值", "B": "考虑了投资的风险价值", "C": "有利于企业克服短期行为", "D": "考虑了投资额与利润的关系"}, "answer": "D", "analysis": "每股收益=净利润÷股本数，把利润与投入的股本联系起来；但它仍未考虑时间价值和风险。", "is_revised": false}, {"id": 18, "type": "单选", "stem": "下列各项中，能够用于解决企业所有者与企业债权人矛盾的方法是( )", "options": {"A": "解聘", "B": "接收", "C": "激励", "D": "停止借款"}, "answer": "D", "analysis": "停止借款（不再提供新贷款、提前收回借款、加限制性条款）是解决所有者与债权人矛盾的办法；A、B、C针对的是股东与经营者。", "is_revised": false}, {"id": 19, "type": "单选", "stem": "影响企业财务管理的法律环境的是( )。", "options": {"A": "企业组织法规", "B": "通货膨胀状况", "C": "经济发展水平", "D": "资本市场"}, "answer": "A", "analysis": "企业组织法规（公司法、合伙企业法等）属于法律环境；B、C、D分别属经济环境和金融市场环境。", "is_revised": false}, {"id": 20, "type": "单选", "stem": "企业财务管理是( )的一项综合性管理工作。", "options": {"A": "组织财务活动", "B": "处理企业和各方面财务关系", "C": "组织财务活动、处理财务关系", "D": "组织企业经济效益核算"}, "answer": "C", "analysis": "财务管理是组织财务活动、处理财务关系的一项综合性管理工作。", "is_revised": false}, {"id": 21, "type": "单选", "stem": "财务管理的最优目标是( )。", "options": {"A": "股东财富最大化", "B": "利润最大化", "C": "每股收益最大化", "D": "企业价值最大化"}, "answer": "D", "analysis": "财务管理的最优目标是企业价值最大化（同时也兼顾了相关者利益与长期发展）。", "is_revised": false}, {"id": 22, "type": "单选", "stem": "由企业经营引起的财务活动是( )。", "options": {"A": "投资活动", "B": "筹资活动", "C": "营运活动", "D": "分配活动"}, "answer": "C", "analysis": "企业经营引起的财务活动是营运活动，主要涉及流动资产和流动负债。", "is_revised": false}, {"id": 23, "type": "单选", "stem": "( )组织形式最具优势，成为企业普遍采用的组织形式。", "options": {"A": "普通合伙企业", "B": "公司制企业", "C": "独资企业", "D": "有限合伙企业"}, "answer": "B", "analysis": "公司制企业在筹资、产权转让、有限责任等方面优势明显，是现代企业普遍采用的组织形式。", "is_revised": false}, {"id": 24, "type": "单选", "stem": "下列各项中，体现债权与债务关系的是( )", "options": {"A": "企业与债权人之间的财务关系", "B": "企业与受资者之间的财务关系", "C": "企业与债务人之间的财务关系", "D": "企业与政府之间的财务关系"}, "answer": "C", "analysis": "企业与债务人之间，企业是债权人，体现债权与债务关系。", "is_revised": false}, {"id": 25, "type": "单选", "stem": "股东与经营者发生冲突的原因可归结为（ ）", "options": {"A": "信息不对称", "B": "权益不同", "C": "地位不同", "D": "行为目标不同"}, "answer": "D", "analysis": "股东与经营者的冲突归根结底是行为目标不同：股东追求财富最大化，经营者追求报酬、闲暇与风险规避。", "is_revised": false}, {"id": 26, "type": "单选", "stem": "股份制公司财务管理的最佳目标是( )。", "options": {"A": "总产值最大化", "B": "利润最大化", "C": "企业价值最大化", "D": "股东财富最大化"}, "answer": "C", "analysis": "股份制公司财务管理的最佳目标是企业价值最大化。", "is_revised": false}, {"id": 27, "type": "单选", "stem": "对企业净资产的分配权是( )", "options": {"A": "国家的基本权利", "B": "所有者的基本权利", "C": "债权人的基本权利", "D": "经营者的基本权利"}, "answer": "B", "analysis": "企业净资产在清偿债务后归所有者所有，对净资产的分配权是所有者的基本权利。", "is_revised": false}, {"id": 28, "type": "单选", "stem": "下列各项中，纯利率受( )影响。", "options": {"A": "通货膨胀", "B": "违约风险", "C": "货币的供求关系", "D": "流动性风险"}, "answer": "C", "analysis": "纯利率只受货币供求关系影响；通货膨胀、违约风险、流动性风险属于风险报酬的构成。", "is_revised": false}, {"id": 29, "type": "单选", "stem": "下列各项中，( )的利率，在没有通货膨胀的情况下，可视为纯利率。", "options": {"A": "国债", "B": "公司债券", "C": "银行借款", "D": "金融债券"}, "answer": "A", "analysis": "国债通常被视为无违约风险，在没有通货膨胀时其利率可视为纯利率。", "is_revised": false}, {"id": 30, "type": "多选", "stem": "投资者与企业之间通常发生( )财务关系。", "options": {"A": "投资者可以对企业进行一定程度的控制或施加影响。", "B": "投资者可以参与企业净利润的分配", "C": "投资者对企业的剩余资产享有索取权", "D": "投资者对企业承担一定的经济法律责任"}, "answer": "ABCD", "analysis": "投资者与企业之间：可对企业实施控制或施加影响、参与净利润分配、对剩余资产享有索取权、承担一定经济法律责任。", "is_revised": false}, {"id": 31, "type": "多选", "stem": "下列各项中，属于经营活动的有( )。", "options": {"A": "采购原材料", "B": "购买国债", "C": "销售商品", "D": "支付现金股利"}, "answer": "AC", "analysis": "采购原材料、销售商品属于经营活动；购买国债是投资活动，支付现金股利是分配活动。", "is_revised": false}, {"id": 32, "type": "多选", "stem": "为确保企业财务目标的实现，下列各项中，可用于协调经营者与所有者之间的矛盾的措施有( )。", "options": {"A": "所有者解聘经营者", "B": "所有者向企业派遣财务总监", "C": "在债务合同中预先加入限制条款", "D": "所有者给经营者以股票期权"}, "answer": "ABD", "analysis": "解聘、派遣财务总监属于监督，股票期权属于激励；C是协调所有者与债权人矛盾的措施。", "is_revised": false}, {"id": 33, "type": "多选", "stem": "风险报酬率包括( )。", "options": {"A": "通货膨胀补偿率", "B": "违约风险报酬率", "C": "流动性风险报酬率", "D": "期限风险报酬率"}, "answer": "BCD", "analysis": "风险报酬率包括违约风险报酬率、流动性风险报酬率和期限风险报酬率；通货膨胀补偿率不属于风险报酬。", "is_revised": false}, {"id": 34, "type": "多选", "stem": "在经济繁荣阶段，市场需求旺盛，企业应( )。", "options": {"A": "扩大生产规模", "B": "增加投资", "C": "减少投资", "D": "增加员工"}, "answer": "ABD", "analysis": "经济繁荣阶段需求旺盛，企业应扩大生产规模、增加投资、增加员工。", "is_revised": false}, {"id": 35, "type": "多选", "stem": "下列说法中正确的有( )。", "options": {"A": "影响纯利率的因素是资金供应量和需求量", "B": "纯利率是稳定不变的", "C": "无风险证券的利率除纯利率外，还应加上通货膨胀因素", "D": "资金的利率由三部分构成:纯利率、通货膨胀补偿和风险报酬", "E": "为了弥补违约风险，必须提高利率"}, "answer": "ACDE", "analysis": "纯利率受资金供求影响会变动，B错；无风险利率=纯利率+通胀补偿，违约风险需提高利率补偿。", "is_revised": false}, {"id": 36, "type": "多选", "stem": "金融市场利率由( )构成。", "options": {"A": "贷款利率", "B": "纯利率", "C": "通货膨胀率", "D": "风险报酬"}, "answer": "BCD", "analysis": "利率=纯利率+通货膨胀补偿+风险报酬。", "is_revised": false}, {"id": 37, "type": "多选", "stem": "企业的财务活动包括( )", "options": {"A": "企业筹资引起的财务活动", "B": "企业投资引起的财务活动", "C": "企业经营引起的财务活动", "D": "企业分配引起的财务活动", "E": "企业管理引起的财务活动"}, "answer": "ABCD", "analysis": "财务活动包括筹资、投资、经营（营运）和分配引起的财务活动；管理本身不是财务活动。", "is_revised": false}, {"id": 38, "type": "多选", "stem": "以利润最大化作为财务管理的目标，其缺陷有( )。", "options": {"A": "没有考虑货币的时间价值", "B": "没有考虑获取利润和所承担风险的关系", "C": "往往会使财务决策带有短期行为倾向", "D": "没有考虑投入资本和获利之间的关系"}, "answer": "ABCD", "analysis": "利润最大化没有考虑时间价值、风险、投入产出关系，且易导致短期行为。", "is_revised": false}, {"id": 39, "type": "多选", "stem": "下列各项中，属于政策性银行的有( )。", "options": {"A": "中国人民银行", "B": "中国农业发展银行", "C": "中国农业银行", "D": "中国进出口银行"}, "answer": "BD", "analysis": "中国农业发展银行、中国进出口银行属于政策性银行；中国人民银行是央行，农业银行是商业银行。", "is_revised": false}, {"id": 40, "type": "多选", "stem": "企业财务关系包括( )", "options": {"A": "企业与国家的财务关系", "B": "企业与投资者、受资者的财务关系", "C": "企业与债权人、债务人的财务关系", "D": "企业与职工之间的财务关系"}, "answer": "ABCD", "analysis": "财务关系包括企业与国家、投资者与受资者、债权人与债务人、职工之间的财务关系。", "is_revised": false}, {"id": 41, "type": "多选", "stem": "为协调经营者与所有者之间的矛盾，股东必须支付( )。", "options": {"A": "沉没成本", "B": "监督成本", "C": "激励成本", "D": "经营成本"}, "answer": "BC", "analysis": "协调股东与经营者矛盾，股东要支付监督成本和激励成本。", "is_revised": false}, {"id": 42, "type": "多选", "stem": "股东通过经营者侵害债权人利益的常用方式有( )。", "options": {"A": "不经债权人的同意，投资比债权人预期风险要高的新项目", "B": "不顾工人的健康和利益", "C": "不征得债权人同意而发行新债", "D": "不是尽最大努力去实现企业财务管理目标"}, "answer": "AC", "analysis": "股东通过经营者侵害债权人利益的常见方式是投资高风险新项目、未经同意发行新债。", "is_revised": false}, {"id": 43, "type": "多选", "stem": "以股东财富最大化作为财务管理的目标，其优点有( )。", "options": {"A": "考虑了风险因素", "B": "一定程度上能够克服企业在追求利润上的短期行为", "C": "比较容易量化，便于考核和奖惩", "D": "只适用于上市公司，对非上市公司则很难适用"}, "answer": "ABC", "analysis": "股东财富最大化考虑了风险、能克服短期行为、便于量化；D是它的缺点而非优点。", "is_revised": false}, {"id": 44, "type": "多选", "stem": "下列各项中，属于财务管理内容的有( )。", "options": {"A": "投资管理", "B": "产品质量管理", "C": "筹集资金", "D": "营运管理"}, "answer": "ACD", "analysis": "财务管理内容包括筹资、投资、营运管理和分配管理；产品质量管理属于生产管理。", "is_revised": false}, {"id": 45, "type": "多选", "stem": "企业投资报酬率的构成内容有( )。", "options": {"A": "平均资金利润率", "B": "纯利率", "C": "通货膨胀补偿率", "D": "风险报酬率"}, "answer": "BCD", "analysis": "投资报酬率=纯利率+通货膨胀补偿率+风险报酬率。", "is_revised": false}, {"id": 46, "type": "多选", "stem": "通货膨胀对企业财务活动的影响主要体现为( )。", "options": {"A": "减少资金占用量", "B": "增加企业的资金需求", "C": "降低企业的资本成本", "D": "引起利率的上升", "E": "企业筹资更加容易"}, "answer": "BD", "analysis": "通货膨胀会增加企业资金需求、引起利率上升；不会减少资金占用或使筹资更容易。", "is_revised": false}, {"id": 47, "type": "多选", "stem": "所有者与债权人的矛盾解决方式有( )。", "options": {"A": "解聘", "B": "限制性借款", "C": "收回借款", "D": "激励"}, "answer": "BC", "analysis": "限制性借款、收回借款是解决所有者与债权人矛盾的方式；解聘、激励针对经营者。", "is_revised": false}, {"id": 48, "type": "多选", "stem": "每股收益最大化观点将企业的利润与投入的股本联系起来，但是每股收益最大化也存在不足，其缺点有( )。", "options": {"A": "没有考虑资金的时间价值", "B": "没有考虑利润与所承担风险的关系", "C": "可能造成经营行为短期化", "D": "衡量比较困难"}, "answer": "ABC", "analysis": "每股收益最大化没考虑时间价值、风险，也可能造成短期行为。", "is_revised": false}, {"id": 49, "type": "多选", "stem": "下列各项中，属于对内投资的有( )。", "options": {"A": "与其他企业联营", "B": "购买无形资产", "C": "购买国债", "D": "购买零件"}, "answer": "BD", "analysis": "购买无形资产、购买零件属于企业内部生产经营投资；联营、购买国债属于对外投资。", "is_revised": false}, {"id": 50, "type": "多选", "stem": "影响企业财务管理的经济环境因素主要包括( )。", "options": {"A": "企业组织法规", "B": "经济周期", "C": "经济发展水平", "D": "经济政策"}, "answer": "BCD", "analysis": "经济环境包括经济周期、经济发展水平、经济政策等；企业组织法规属于法律环境。", "is_revised": false}, {"id": 51, "type": "多选", "stem": "下列经济行为中，属于企业投资活动的有( )。", "options": {"A": "企业购置无形资产", "B": "企业提取盈余公积金", "C": "支付股息", "D": "企业购买股票"}, "answer": "AD", "analysis": "购置无形资产、购买股票属于投资活动；提取盈余公积、支付股利属于分配活动。", "is_revised": false}, {"id": 52, "type": "多选", "stem": "相对于其他企业而言，公司制企业的优点包括( )。", "options": {"A": "产权容易转移", "B": "筹资便利", "C": "承担有限责任", "D": "利润分配不受任何限制"}, "answer": "ABC", "analysis": "公司制企业产权容易转移、筹资便利、承担有限责任；其利润分配并非不受限制。", "is_revised": false}, {"id": 53, "type": "判断", "stem": "金融市场是以货币为交易对象的市场。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "金融市场是以金融资产（资金、有价证券等）为交易对象的市场，而不是以货币为交易对象。", "is_revised": false}, {"id": 54, "type": "判断", "stem": "流通市场是指从事新证券和票据等金融工具买卖的市场。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "新证券的发行买卖是发行市场，流通市场是已发行证券的转让市场。", "is_revised": false}, {"id": 55, "type": "判断", "stem": "从资金的借贷关系来看，利率是一定时期运用资金资源的交易价格。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "利率是资金这种特殊商品的交易价格，即使用资金所付的代价。", "is_revised": false}, {"id": 56, "type": "判断", "stem": "企业价值与企业获利能力成正比，与企业风险成反比。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "企业价值是预期收益的现值，收益越高价值越大，风险越高折现率越高、价值越小。", "is_revised": false}, {"id": 57, "type": "判断", "stem": "股东财富由股东所拥有的股票数量和股票市场价格两方面来决定。如果股票数量一定，当股票价格达到最高时，股东财富也达到最大。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股东财富=持股数量×股票价格，持股数量既定时股价最高则财富最大。", "is_revised": false}, {"id": 58, "type": "判断", "stem": "在市场经济条件下，风险与报酬是成反比的，即投资风险越大，获取的报酬越小。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "风险与报酬成正比，风险越大要求的报酬越高。", "is_revised": false}, {"id": 59, "type": "判断", "stem": "普通合伙企业的合伙人必须对合伙企业的债务承担无限连带责任。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "普通合伙企业合伙人对企业债务承担无限连带责任。", "is_revised": false}, {"id": 60, "type": "判断", "stem": "短期证券市场由于交易对象易于变成货币或作为货币使用，所以也称资本市场。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "短期证券市场是货币市场，不是资本市场。", "is_revised": false}, {"id": 61, "type": "判断", "stem": "金融市场利率波动与通货膨胀有关，后者起伏不定，利率也随之而起落。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "通货膨胀起伏不定会使利率随之波动。", "is_revised": false}, {"id": 62, "type": "判断", "stem": "企业的信用程度可分为若干等级，等级越高，信用越好，违约风险越低，筹资利率水平越高。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "信用等级越高、违约风险越低，要求的利率越低而不是越高。", "is_revised": false}, {"id": 63, "type": "判断", "stem": "主张股东财富最大化，不必考虑利益相关者的利益。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股东财富最大化也强调考虑其他利益相关者的利益，并非不必考虑。", "is_revised": false}, {"id": 64, "type": "判断", "stem": "企业与受资者之间的财务关系体现债权性质的投资与受资关系。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "企业与受资者之间是投资与受资（所有权性质）关系，不是债权性质。", "is_revised": false}, {"id": 65, "type": "判断", "stem": "财务管理主要是资金管理，其对象是资金及其运动。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "财务管理主要是资金管理，对象是资金及其运动。", "is_revised": false}, {"id": 66, "type": "判断", "stem": "金融市场的主体就是金融机构。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "金融市场主体包括企业、政府、个人、金融机构等，金融机构只是其中重要的参与者和中介。", "is_revised": false}, {"id": 67, "type": "判断", "stem": "公司制企业与独资企业和合伙企业相比具有对公司收益重复纳税的缺点。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公司制企业需缴纳企业所得税，股东取得股利还要缴个人所得税，存在重复纳税。", "is_revised": false}, {"id": 68, "type": "判断", "stem": "一项负债到期日越长，债权人承受的不确定因素越多，承担的风险也越大。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "债务期限越长，不确定因素越多，债权人承担的风险越大，要求的期限风险报酬越高。", "is_revised": false}, {"id": 69, "type": "判断", "stem": "财务管理的主要内容是投资、筹资和股利分配，因此，财务管理一般不会涉及成本问题。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "财务管理涉及成本费用管理（如资本成本、营运成本等），“不会涉及成本问题”错误。", "is_revised": false}, {"id": 70, "type": "判断", "stem": "以利润最大化作为财务管理目标可能导致管理者的短期行为。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "利润最大化易使管理者只顾当期利润而忽视长远发展，产生短期行为。", "is_revised": false}, {"id": 71, "type": "判断", "stem": "流动性风险收益率是指为了弥补债务人无法按时还本付息而带来的风险，由债权人要求提高的利率。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "题目描述的是违约风险收益率；流动性风险收益率是为弥补资产变现能力差而要求的补偿。", "is_revised": false}, {"id": 72, "type": "判断", "stem": "股东与管理层之间存在着委托—代理关系，由于双方目标存在差异，所以不可避免地会产生冲突。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股东与管理层是委托—代理关系，目标差异导致冲突不可避免。", "is_revised": false}, {"id": 73, "type": "判断", "stem": "股东财富可以用公司股票价格来计量。( )", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "上市公司的股东财富可以用股票市场价格来计量。", "is_revised": false}, {"id": 74, "type": "判断", "stem": "企业与政府之间的财务关系体现为一种投资与受资关系。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "企业与政府之间是依法纳税的税收征纳关系，不是投资与受资关系。", "is_revised": false}, {"id": 75, "type": "判断", "stem": "金融市场的主体是指银行和非银行金融机构。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "银行和非银行金融机构是金融市场的中介，不是全部主体。", "is_revised": false}, {"id": 76, "type": "判断", "stem": "在企业经营引起的财务活动中，主要涉及的是固定资产和长期负债的管理问题，其中关键是资本结构的确定。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "企业经营引起的财务活动主要涉及流动资产和流动负债的管理，题目描述的是筹资活动的内容。", "is_revised": false}, {"id": 77, "type": "判断", "stem": "只要能够获取最大的利润，就可以使企业价值最大化。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "利润最大不等于价值最大：还要考虑时间价值、风险以及利润与投入的关系。", "is_revised": false}, {"id": 78, "type": "判断", "stem": "货币市场是不同货币进行交易的市场。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "货币市场是短期金融资产（期限一年以内）交易的市场，不是不同货币交易的市场。", "is_revised": false}, {"id": 79, "type": "判断", "stem": "股东财富最大化目标充分考虑了众多相关利益主体的不同利益。( )", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股东财富最大化主要维护股东利益，并未充分考虑所有相关利益主体的不同利益。", "is_revised": false}, {"id": 80, "type": "简答", "stem": "简述与利润最大化目标相比，以股东财富最大化为企业财务管理目标的优点。", "options": {}, "answer": "与利润最大化相比，股东财富最大化考虑了风险因素；能在一定程度上克服追求利润的短期行为；股东财富容易用股票价格量化，便于考核和奖惩。", "analysis": "利润最大化的三大缺陷（时间价值、风险、短期行为）正好对应股东财富最大化的优点，答题按这三条展开即可。", "is_revised": false}, {"id": 81, "type": "简答", "stem": "利息率由哪些因素构成？如何测算？", "options": {}, "answer": "利率由三部分构成：纯利率、通货膨胀补偿率和风险报酬率（含违约风险、流动性风险、期限风险报酬）。测算公式：利率=纯利率+通货膨胀补偿率+违约风险报酬率+流动性风险报酬率+期限风险报酬率。", "analysis": "纯利率是基础，通货膨胀补偿弥补货币贬值，风险报酬补偿各类风险，三项相加即为名义利率。", "is_revised": false}, {"id": 82, "type": "简答", "stem": "简述企业的财务关系。", "options": {}, "answer": "企业与国家之间的税收征纳关系；企业与投资者、受资者之间的投资与受资关系；企业与债权人、债务人之间的债权债务关系；企业与职工之间的劳动报酬关系；企业与客户、供应商之间的结算关系等。", "analysis": "按“资金往来对象”分类记忆：国家、投资者/受资者、债权人/债务人、职工。", "is_revised": false}, {"id": 83, "type": "简答", "stem": "简述企业财务管理的特点。", "options": {}, "answer": "财务管理的特点包括：涉及面广（渗透企业各项经营活动）；综合性强（用价值形式综合反映企业经营成果）；灵敏度高（资金指标能灵敏反映企业经营状况）。", "analysis": "三个关键词“广、综合、灵敏”，都是围绕价值管理和资金运动展开的。", "is_revised": false}, {"id": 84, "type": "简答", "stem": "简述企业的财务活动。", "options": {}, "answer": "企业财务活动包括：筹资引起的财务活动、投资引起的财务活动、经营（营运）引起的财务活动、分配引起的财务活动。", "analysis": "对应财务管理的四个内容：筹资、投资、营运、分配。", "is_revised": false}, {"id": 85, "type": "简答", "stem": "简述以利润最大化作为企业财务管理目标的合理性及局限性。", "options": {}, "answer": "合理性：利润最大化是企业的基本目标，简单直观、容易计量，能促使企业讲求经济核算、改善经营管理。局限性：没有考虑货币时间价值；没有考虑获取利润与所承担风险的关系；没有考虑投入资本与获利的关系；容易导致短期行为。", "analysis": "答“合理2点+局限4点”，局限是考试重点，可联系股东财富最大化目标的优点来对照记忆。", "is_revised": false}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+
+  let state = {
+    answers: {},     // qid -> { chosen: "A" | "AD" | "self", correct: true|false }
+    flagged: {},     // qid -> true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {
+      // Ignore offline file:// localStorage restrictions gracefully
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz"; // "quiz" | "memo"
+  const multiDraft = {};  // qid -> Set of chosen option keys
+  const subjOpen = {};    // qid -> true
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtText(str) {
+    return escHtml(str).replace(/\r?\n/g, "<br>");
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") {
+      return chosen === getJudgeLetter(q);
+    }
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    const done = ansKeys.length;
+    let objDone = 0, objOk = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++;
+        if (rec.correct) objOk++;
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML =
+      `已做 <strong>${done} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) {
+        typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+      }
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterType = btn.dataset.type;
+        renderAll();
+      });
+    });
+    document.getElementById("qbRevBtn").addEventListener("click", () => {
+      onlyRevised = !onlyRevised;
+      renderAll();
+    });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => {
+      onlyFlagged = !onlyFlagged;
+      renderAll();
+    });
+
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) {
+      badges += `<span class="badge badge-rev">【修订】</span>`;
+    }
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded
+        ? new Set(String(rec.chosen || "").toUpperCase().split(""))
+        : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) {
+          if (correctLetters.has(k)) cls += " correct";
+        } else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) {
+          cls += " selected";
+        }
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span>` +
+          `</div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button>` +
+          `</div>`;
+      }
+    } else {
+      // Subjective: 简答 / 计算
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) {
+        bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      }
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button>` +
+        `</div>`;
+    }
+
+    // Feedback / Analysis
+    let fbCls = "qb-feedback";
+    if (showAns) fbCls += " show";
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const fbHtml = `<div class="${fbCls}">` +
+      `<div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div>` +
+      `<div>${fmtText(q.analysis || "暂无解析")}</div>` +
+      `</div>`;
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head">` +
+      `<div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button>` +
+      `</div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      bodyHtml + fbHtml + `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    // Bind option clicks
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    // Bind multi submit
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) {
+          alert("请先至少勾选一个选项再提交核对。");
+          return;
+        }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind redo
+    listEl.querySelectorAll("[data-redo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.redo);
+        delete state.answers[qid];
+        delete multiDraft[qid];
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind subjective toggle
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.toggleSubj);
+        subjOpen[qid] = !subjOpen[qid];
+        renderAll();
+      });
+    });
+
+    // Bind self-rating (已掌握 / 待二刷)
+    listEl.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.rate);
+        const ok = btn.dataset.val === "ok";
+        state.answers[qid] = { chosen: "self", correct: ok };
+        if (ok) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind manual flag button
+    listEl.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.flag);
+        if (state.flagged[qid]) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+  }
+
+  // Mode toggle
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+
+  // Reset progress with confirmation
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Dual tab switch
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  // Init
+  loadState();
+  updateStats();
+  renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+</body>
+</html>

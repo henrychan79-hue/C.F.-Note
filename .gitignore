@@ -1,0 +1,22 @@
+# 备份与重复分享副本
+_backup_before_sig/
+*_bak.html
+*备份.html
+C.F. Note_分享版/
+C.F. Note_shareable_version/
+*.zip
+
+# 原始大文件（如后续想一起存进 Private，再手动注释掉）
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.doc
+
+# 敏感配置与临时文件
+.env
+*.env
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
