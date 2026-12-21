@@ -1619,6 +1619,59 @@ footer.cf-sig-footer .cf-footer-copy {
     color: #666666 !important;
   }
 }
+
+/* cf-back-index */
+.topbar-inner {
+  gap: 12px;
+}
+.topbar-inner .brand {
+  margin-right: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  margin-right: 0;
+  border-right: 1px solid var(--hairline);
+  background: none;
+  border-radius: 0;
+  transition: color 0.16s ease;
+}
+.back-index-link:hover {
+  color: var(--primary);
+}
+.topbar .nav-links {
+  gap: 1px;
+}
+.topbar .nav-links a {
+  padding: 5px 6px;
+}
+@media (max-width: 720px) {
+  .topbar-inner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .topbar-inner .brand {
+    font-size: 12.5px;
+  }
+  .back-index-link {
+    font-size: 12px;
+    padding: 3px 8px 3px 0;
+  }
+}
+@media print {
+  .back-index-link {
+    display: none !important;
+  }
+}
 </style>
 <meta name="author" content="Beria">
 </head>
@@ -1626,6 +1679,7 @@ footer.cf-sig-footer .cf-footer-copy {
 
 <header class="topbar">
   <div class="topbar-inner">
+    <a class="back-index-link" data-cf-back="index" href="./index.html" title="返回总目录（需与 index.html 放在同一文件夹）">← 目录</a>
     <div class="brand">C.F. Note · <span>第 1 章</span></div>
     <!-- === QB-INJECT-TABS-START === -->
     <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
