@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3章 长期筹资方式 · 交互版复习笔记</title>
+<style>
+/* ============================================================================
+ * C.F. Note — Warm Paper Editorial Theme (Reusable Skin for Chapters 1–7)
+ * Refined v3:
+ *   - Claude DESIGN.md warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & compound/annuity slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Compound / Annuity Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover {
+  color: var(--ink, #141413);
+}
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links {
+  display: none;
+}
+body.mode-qb #tabPanelNotes {
+  display: none;
+}
+#tabPanelQB {
+  display: none;
+}
+body.mode-qb #tabPanelQB {
+  display: block;
+}
+
+/* QB Main Container (aligned to 820px reading column) */
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle {
+  font-size: 13.5px;
+  color: var(--muted, #6c6a64);
+}
+
+/* Filter & Control Bar */
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-chip.active {
+  background: var(--ink, #141413);
+  border-color: var(--ink, #141413);
+  color: var(--canvas, #faf9f5);
+}
+.qb-chip.chip-accent.active {
+  background: var(--primary, #cc785c);
+  border-color: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-chip.chip-rev.active {
+  background: var(--accent-success, #467353);
+  border-color: var(--accent-success, #467353);
+  color: #ffffff;
+}
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active {
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-stats-line {
+  font-size: 13px;
+  color: var(--body, #3d3d3a);
+  font-variant-numeric: tabular-nums;
+}
+.qb-stats-line strong {
+  color: var(--ink, #141413);
+  font-weight: 600;
+}
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover {
+  border-color: var(--accent-error, #9c4242);
+  color: var(--accent-error, #9c4242);
+}
+
+/* Question Cards */
+.qb-card {
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+  padding: 22px 0 24px;
+}
+.qb-card:last-child {
+  border-bottom: none;
+}
+.qb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.qb-qid {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem {
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong, #252523);
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+/* Dynamic Options List */
+.qb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.06));
+}
+.qb-opt-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #6c6a64);
+  min-width: 18px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.qb-opt.selected {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.08));
+  color: var(--ink, #141413);
+}
+.qb-opt.selected .qb-opt-key {
+  color: var(--primary-active, #a9583e);
+}
+.qb-opt.correct {
+  border-color: #467353;
+  background: #f2f7f3;
+  color: #1f3d28;
+}
+.qb-opt.correct .qb-opt-key {
+  color: #467353;
+}
+.qb-opt.wrong {
+  border-color: #9c4242;
+  background: #fbf3f3;
+  color: #5e2222;
+}
+.qb-opt.wrong .qb-opt-key {
+  color: #9c4242;
+}
+.qb-opt:disabled {
+  cursor: default;
+}
+
+/* Multi & Subjective Actions */
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover {
+  background: var(--primary-active, #a9583e);
+  border-color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub.active-ok {
+  background: #f2f7f3;
+  border-color: #467353;
+  color: #2c5238;
+}
+.qb-btn-sub.active-bad {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+
+/* Feedback & Analysis Panel */
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show {
+  display: block;
+}
+.qb-feedback.ok {
+  border-left-color: #467353;
+}
+.qb-feedback.bad {
+  border-left-color: #9c4242;
+}
+.qb-ans-line {
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 5px;
+}
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+}
+/* === QB-INJECT-STYLE-END === */
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.cf-sig-colophon {
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.85;
+}
+@media print {
+  footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-colophon {
+    display: inline !important;
+    opacity: 1 !important;
+    color: #666666 !important;
+  }
+}
+
+/* cf-back-index */
+.topbar-inner {
+  gap: 12px;
+}
+.topbar-inner .brand {
+  margin-right: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  margin-right: 0;
+  border-right: 1px solid var(--hairline);
+  background: none;
+  border-radius: 0;
+  transition: color 0.16s ease;
+}
+.back-index-link:hover {
+  color: var(--primary);
+}
+.topbar .nav-links {
+  gap: 1px;
+}
+.topbar .nav-links a {
+  padding: 5px 6px;
+}
+@media (max-width: 720px) {
+  .topbar-inner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .topbar-inner .brand {
+    font-size: 12.5px;
+  }
+  .back-index-link {
+    font-size: 12px;
+    padding: 3px 8px 3px 0;
+  }
+}
+@media print {
+  .back-index-link {
+    display: none !important;
+  }
+}
+
+/* cf-qb-ux */
+#qbList .qb-card {
+  padding-left: 14px;
+  padding-right: 12px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-left: 2px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#qbList .qb-card.cf-kbd-focus {
+  border-left-color: var(--primary, #cc785c);
+  background: rgba(204, 120, 92, 0.035);
+}
+.cf-kbd-hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-soft, #8e8b82);
+  letter-spacing: 0.02em;
+}
+.cf-kbd-pop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: none;
+  width: min(300px, calc(100vw - 40px));
+  background: rgba(250, 249, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+  font-size: 12.5px;
+  color: var(--body, #3d3d3a);
+}
+.cf-kbd-pop.open { display: block; }
+.cf-kbd-pop-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 8px;
+}
+.cf-kbd-pop-close {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: none;
+  color: var(--muted, #6c6a64);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.cf-kbd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--hairline-soft, #ebe6df);
+}
+.cf-kbd-row:last-child { border-bottom: none; }
+.cf-kbd-pop kbd {
+  font-family: var(--font-mono, Consolas, monospace);
+  font-size: 11px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 3px;
+  padding: 0 5px;
+  color: var(--ink, #141413);
+}
+@media (max-width: 720px) {
+  .cf-kbd-hint, .cf-kbd-pop { display: none !important; }
+}
+@media print {
+  .cf-kbd-hint, .cf-kbd-pop { display: none !important; }
+  #qbList .qb-card.cf-kbd-focus { background: none !important; border-left-color: transparent !important; }
+}
+</style>
+<meta name="author" content="Beria">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-index-link" data-cf-back="index" href="./index.html" title="返回总目录（需与 index.html 放在同一文件夹）">← 目录</a>
+    <div class="brand">C.F. Note · <span>第 3 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(92)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">鸟瞰</a>
+      <a href="#stats">考情</a>
+      <a href="#concepts">概念与定价</a>
+      <a href="#flowchart">全景图</a>
+      <a href="#formulas">公式规则</a>
+      <a href="#pitfalls">避坑</a>
+      <a href="#practice">真题</a>
+      <a href="#appendix">附录</a>
+    </nav>
+  </div>
+</header>
+
+<div id="tabPanelNotes">
+<main class="container">
+
+  <section class="hero">
+    <h1>第 3 章　长期筹资方式</h1>
+    <div class="hero-meta">财务管理 · 第 3 章 · 92 题统计 / 14 条公式与规则可点击练题 / 2 题【修订】</div>
+    <p>本页以修订版题库 <strong>财务管理第三章题库（修订版）</strong> 为主要依据，结合课件《3 长期筹资方式》去重整理六大长期筹资方式、法规边界与反补缺失的债券定价公式；内置固定坐标轴的债券发行价格试算曲线（溢价 / 平价 / 折价），并覆盖 Q45、Q47 两道【修订】题与 8 项多选 Q27。</p>
+  </section>
+
+
+  <section class="section-card section-wide" id="mindmap">
+    <h2><span class="sec-num">00</span>章节鸟瞰（知识框架）</h2>
+    <div class="mindmap-grid">
+      <div class="mm-root">第 3 章 长期筹资方式 — 92 题 · 2 题【修订】 · 14 条公式与规则可点击练题</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>概述与股权筹资</span><span class="mm-count">53 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">1. 概述、动机渠道与资本分类（19 题）</div>
+          <ul class="mm-list">
+            <li>动机：创立 / 扩张 / 调整 / 混合（Q3、Q74、Q84）</li>
+            <li>直接筹资（股/债）vs 间接筹资（借款/租赁）（Q19、Q92）</li>
+            <li>长期债务性资本识别（Q27：8 项多选 ABDH）</li>
+            <li>股权资本四构成（含盈余公积，Q80）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">2. 股权筹资：投入资本与普通股（34 题）</div>
+          <ul class="mm-list">
+            <li>投入资本（非股份制）≠ 发行股票（Q47 修订）</li>
+            <li>现行《公司法》取消溢价发行审批（Q45 修订）</li>
+            <li>股票严禁折价；普通股无到期压力但稀释控制权</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>债务筹资与混合筹资</span><span class="mm-count">39 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">3. 债务筹资（32 题）</div>
+          <ul class="mm-list">
+            <li>银行借款（8 题）：速度快成本低、补偿性余额、限制条款</li>
+            <li>公司债券（14 题）：定价公式 [补全]、溢平折价、40% 上限</li>
+            <li>融资 vs 经营租赁（10 题）：期长不可撤、必影响资本结构</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">4. 混合筹资（7 题）</div>
+          <ul class="mm-list">
+            <li>优先股（股息固定、优先分配、表决受限）</li>
+            <li>永续债（顺位介于债股间，Q54）</li>
+            <li>可转债（债底+期权）与认股权证（辅助筹资，Q71）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="stats">
+    <h2><span class="sec-num">01</span>高频考点与题型分布（92 题统计）</h2>
+    <h3>1.1 题库题型分布（共 92 题，无独立计算大题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题型</th><th class="center">题号范围</th><th class="center">题量</th><th class="center">占比</th><th>备考重心</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单选题</strong></td><td class="center">1–23</td><td class="center">23</td><td class="center">25.0%</td><td>筹资动机、债券定价公式与溢价方向、40% 上限、直接/间接</td></tr>
+          <tr><td><strong>多选题</strong></td><td class="center">24–45</td><td class="center">22</td><td class="center">23.9%</td><td><strong>21 道 5 项 + 1 道 8 项（Q27）</strong>；股票定价（Q45 修订）</td></tr>
+          <tr><td><strong>判断题</strong></td><td class="center">46–81</td><td class="center">36</td><td class="center">39.1%</td><td><strong>占比最高！</strong> 溢折价规则、投入资本边界（Q47 修订）、租赁</td></tr>
+          <tr><td><strong>简答题</strong></td><td class="center">82–92</td><td class="center">11</td><td class="center">12.0%</td><td>融资/经营租赁、上市利弊、银行信用条件、普通股优缺点</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.2 核心考点频次与星级</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核心考点</th><th class="center">题数</th><th class="center">占比</th><th class="center">星级</th><th>代表题号</th></tr></thead>
+        <tbody>
+          <tr><td>股权筹资（吸收直接投资与普通股）</td><td class="center">34</td><td class="center">37.0%</td><td class="center stars">★★★★★</td><td>Q4、Q14、Q31、Q45（修订）、Q47（修订）、Q57、Q91</td></tr>
+          <tr><td>长期筹资概述、渠道动机与资本分类</td><td class="center">19</td><td class="center">20.7%</td><td class="center stars">★★★★★</td><td>Q3、Q19、Q26、Q27（8 项）、Q74、Q80、Q84、Q92</td></tr>
+          <tr><td>公司债券筹资与发行定价</td><td class="center">14</td><td class="center">15.2%</td><td class="center stars">★★★★★</td><td>Q9、Q11、Q21、Q53、Q63、Q67、Q72、Q78</td></tr>
+          <tr><td>融资租赁与经营租赁</td><td class="center">10</td><td class="center">10.9%</td><td class="center stars">★★★★☆</td><td>Q1、Q5、Q40、Q50、Q65、Q75、Q79、Q82、Q89</td></tr>
+          <tr><td>银行长期借款与信用条件</td><td class="center">8</td><td class="center">8.7%</td><td class="center stars">★★★☆☆</td><td>Q17、Q18、Q39、Q60、Q69、Q90</td></tr>
+          <tr><td>混合筹资（优先股/永续债/可转债/权证）</td><td class="center">7</td><td class="center">7.6%</td><td class="center stars">★★★☆☆</td><td>Q29、Q49、Q54、Q64、Q68、Q71、Q88</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.3 本章题库【修订】题目速览（2 题 / 2 处）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="center">题号</th><th class="center">题型</th><th>原题问题点</th><th>修订后正确口径</th></tr></thead>
+        <tbody>
+          <tr><td class="center"><strong>Q45</strong></td><td class="center">多选</td><td>原 D 项“溢价发行须经国务院证券管理部门批准”按旧法判对</td><td>现行《公司法》已取消该审批，答案改为 <strong>ABC</strong></td></tr>
+          <tr><td class="center"><strong>Q47</strong></td><td class="center">判断</td><td>“筹集投入资本也可通过发行股票取得”原答案误标对</td><td>二者并列不同，与 Q4/Q51/Q55 冲突，改为 <strong>错误</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-card" id="concepts">
+    <h2><span class="sec-num">02</span>核心概念与框架</h2>
+
+    <h3>2.1 六大长期筹资方式全景对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>筹资方式</th><th class="center">属性</th><th class="center">成本</th><th class="center">风险</th><th class="center">控制权稀释</th><th class="center">抵税</th><th>核心适用特征</th></tr></thead>
+        <tbody>
+          <tr><td><strong>吸收直接投资</strong></td><td class="center">股权</td><td class="center">较高</td><td class="center">低</td><td class="center">高</td><td class="center">否</td><td>仅限非股份制（Q4、Q47 修订）</td></tr>
+          <tr><td><strong>普通股</strong></td><td class="center">股权</td><td class="center"><strong>最高</strong></td><td class="center">最低</td><td class="center">高</td><td class="center">否</td><td>无还本压力，增强信用（Q91）</td></tr>
+          <tr><td><strong>留存收益</strong></td><td class="center">股权</td><td class="center">较高</td><td class="center">最低</td><td class="center">无</td><td class="center">否</td><td>内部留存，免发行费（F = 0）</td></tr>
+          <tr><td><strong>长期借款</strong></td><td class="center">债务</td><td class="center"><strong>最低</strong></td><td class="center">较高</td><td class="center">无</td><td class="center"><strong>能</strong></td><td>速度快、弹性强、费用低（Q17）</td></tr>
+          <tr><td><strong>公司债券</strong></td><td class="center">债务</td><td class="center">较低</td><td class="center">较高</td><td class="center">无</td><td class="center"><strong>能</strong></td><td>额大期长，累计 ≤ 净资产 40%（Q21）</td></tr>
+          <tr><td><strong>融资租赁</strong></td><td class="center">债务</td><td class="center">偏高</td><td class="center">较高</td><td class="center">无</td><td class="center"><strong>能</strong></td><td>筹资融物合一，影响资本结构（Q79）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>股权筹资像“拉合伙人一起开店”——不欠债睡得香，但利润和话语权要分出去；债务筹资像“借钱扩店”——店归你、利息还能抵税，但不管赚亏到期都得还本付息。</p>
+    </div>
+
+    <h3>2.2 股票 / 优先股 / 债券 &amp; 融资 / 经营租赁对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>普通股</th><th>优先股（混合）</th><th>公司债券</th></tr></thead>
+        <tbody>
+          <tr><td><strong>折价发行</strong></td><td><strong>禁止折价</strong>（Q57）</td><td>通常不折价</td><td><strong>允许溢/平/折价</strong>（Q72）</td></tr>
+          <tr><td><strong>收益与税务</strong></td><td>不固定，税后分配</td><td>通常固定，优先分配</td><td>固定利息，税前抵税</td></tr>
+          <tr><td><strong>表决权 / 顺位</strong></td><td>完整表决，清偿最后</td><td>表决受限，优先于普通股</td><td>无表决权，最先受偿</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>融资租赁（财务租赁）</th><th>经营租赁（服务租赁）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>租期与维修</strong></td><td>期长（近寿命），承租人自修</td><td>期短，出租人负责维修培训（Q1）</td></tr>
+          <tr><td><strong>撤销与期满</strong></td><td>一般不可撤销，多留购/续租</td><td>可提前解除，期满退还</td></tr>
+          <tr><td><strong>报表影响</strong></td><td>形成租赁负债，必影响资本结构（Q79）</td><td>传统视角费用化灵活周转</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span><strong>票面利率 &gt; 市场利率 → 溢价</strong>；相等 → 平价；<strong>&lt; 市场利率 → 折价</strong>。且市场利率越高或期限越长，债券发行价越低（Q53、Q67）。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><span class="callout-title">高频坑 · </span>股票<strong>严禁折价发行</strong>，但<strong>债券可以折价</strong>（Q57、Q72）；且股权资本包括股本、资本公积、<strong>盈余公积</strong>和未分配利润四部分（Q80）。</p>
+    </div>
+
+    <!-- INTERACTIVE SANDBOX: BOND ISSUE PRICE + FIXED-AXIS SVG CURVE -->
+    <div class="sandbox" id="bondSandbox">
+      <div class="sandbox-head">
+        <div>
+          <div class="sandbox-title">债券发行价格（溢价 / 平价 / 折价）试算滑块</div>
+          <div class="sandbox-sub">默认对应 Q11（面值 1,000、票面 8%、市场 6%、5 年）；固定坐标轴 k ∈ [2%, 12%]、P ∈ [600, 1400]，虚线为默认基准曲线</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="seg-toggle" id="bondFreqToggle">
+            <button type="button" class="seg-btn active" data-freq="1">年付</button>
+            <button type="button" class="seg-btn" data-freq="2">半年付</button>
+            <button type="button" class="seg-btn" data-freq="0">到期付</button>
+          </div>
+          <button type="button" id="bondResetBtn" style="padding:4px 10px;border:1px solid #d8d0c5;border-radius:6px;background:#faf9f5;color:#3d3d3a;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;">重置 Q11</button>
+        </div>
+      </div>
+      <div class="sandbox-controls" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="ctrl-item">
+          <label for="bdF"><span>债券面值 F</span><span class="ctrl-val" id="bdFVal">1,000 元</span></label>
+          <input type="range" id="bdF" min="600" max="1300" step="100" value="1000">
+        </div>
+        <div class="ctrl-item">
+          <label for="bdC"><span>票面年利率 c</span><span class="ctrl-val" id="bdCVal">8.0%</span></label>
+          <input type="range" id="bdC" min="2" max="12" step="0.5" value="8">
+        </div>
+        <div class="ctrl-item">
+          <label for="bdK"><span>市场折现率 k</span><span class="ctrl-val" id="bdKVal">6.0%</span></label>
+          <input type="range" id="bdK" min="2" max="12" step="0.5" value="6">
+        </div>
+        <div class="ctrl-item">
+          <label for="bdN"><span>债券期限 n</span><span class="ctrl-val" id="bdNVal">5 年</span></label>
+          <input type="range" id="bdN" min="1" max="15" step="1" value="5">
+        </div>
+      </div>
+      <div class="sandbox-results" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="res-box res-accent">
+          <div class="res-label">发行价格 P <span class="badge badge-rev" id="bdTag" style="margin-left:4px;">溢价发行</span></div>
+          <div class="res-num" id="bdPrice">—</div>
+          <div class="res-note" id="bdReason">—</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">利息现值之和</div>
+          <div class="res-num" id="bdPVC">—</div>
+          <div class="res-note" id="bdPVCNote">—</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">本金面值现值</div>
+          <div class="res-num" id="bdPVF">—</div>
+          <div class="res-note">到期偿还面值折现</div>
+        </div>
+      </div>
+      <div class="svg-wrap" style="margin:14px 0 0;padding:10px;">
+        <svg id="bondSvg" viewBox="0 0 700 242" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <defs>
+            <clipPath id="bondPlotClip">
+              <rect x="68" y="22" width="584" height="173"/>
+            </clipPath>
+          </defs>
+          <rect x="0" y="0" width="700" height="242" fill="#ffffff"/>
+          <g id="bondGrid"></g>
+          <g clip-path="url(#bondPlotClip)">
+            <line id="bdFaceLine" x1="68" y1="108.5" x2="652" y2="108.5" stroke="#9b6b2f" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <path id="bdBaseCurve" fill="none" stroke="#c8c2b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+            <path id="bdCurCurve" fill="none" stroke="#cc785c" stroke-width="2.4"/>
+            <line id="bdDropLine" x1="0" y1="0" x2="0" y2="195" stroke="#cc785c" stroke-width="1.2" stroke-dasharray="3,3"/>
+            <circle id="bdCurDot" cx="0" cy="0" r="5" fill="#cc785c" stroke="#ffffff" stroke-width="1.4"/>
+          </g>
+          <line x1="68" y1="195" x2="652" y2="195" stroke="#3d3d3a" stroke-width="1.3"/>
+          <line x1="68" y1="22" x2="68" y2="195" stroke="#3d3d3a" stroke-width="1.3"/>
+          <text x="658" y="199" font-size="10.8" fill="#3d3d3a">k(%)</text>
+          <text x="68" y="15" font-size="10.8" fill="#3d3d3a" text-anchor="middle">发行价(元)</text>
+          <text id="bdFaceLabel" x="648" y="103" font-size="9.8" fill="#9b6b2f" text-anchor="end">面值 F</text>
+          <text id="bdCurLabel" x="0" y="0" font-size="10.5" font-weight="600" fill="#a9583e" text-anchor="middle"></text>
+          <g font-size="10.2">
+            <rect x="444" y="18" width="206" height="54" rx="5" fill="#faf9f5" fill-opacity="0.92" stroke="#e6dfd8"/>
+            <line x1="454" y1="31" x2="478" y2="31" stroke="#cc785c" stroke-width="2.4"/>
+            <text x="484" y="35" fill="#141413">当前参数价格曲线</text>
+            <line x1="454" y1="47" x2="478" y2="47" stroke="#c8c2b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+            <text x="484" y="51" fill="#6c6a64">默认基准 (Q11: 1000/8%/5年)</text>
+            <line x1="454" y1="62" x2="478" y2="62" stroke="#9b6b2f" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="484" y="65" fill="#9b6b2f">当前面值平价线</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="flowchart">
+    <h2><span class="sec-num">03</span>筹资逻辑导航（两张全景图）</h2>
+    <div class="svg-wrap" style="margin-bottom:20px;">
+      <svg viewBox="0 0 880 205" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c6a64"/></marker></defs>
+        <rect x="0" y="0" width="880" height="205" fill="#ffffff"/>
+        <text x="440" y="24" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">图 1 · 长期筹资方式与直间接路径全景分类图</text>
+        <rect x="24" y="82" width="136" height="58" rx="8" fill="#181715"/>
+        <text x="92" y="108" font-size="12.5" font-weight="600" fill="#faf9f5" text-anchor="middle">长期筹资</text>
+        <text x="92" y="126" font-size="10.2" fill="#d8d0c5" text-anchor="middle">直接 vs 间接</text>
+        <path d="M160,96 L210,60 L240,60" fill="none" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <line x1="160" y1="111" x2="240" y2="111" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <path d="M160,126 L210,162 L240,162" fill="none" stroke="#6c6a64" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <rect x="240" y="38" width="612" height="44" rx="7" fill="#f5f0e8" stroke="#d8d0c5"/>
+        <text x="260" y="64" font-size="11.8" fill="#141413"><strong>股权筹资：</strong>吸收直接投资（非股份制）｜普通股（上市/非上市）｜留存收益（免发行费）</text>
+        <rect x="240" y="89" width="612" height="44" rx="7" fill="#faf9f5" stroke="#cc785c" stroke-width="1.4"/>
+        <text x="260" y="115" font-size="11.8" fill="#141413"><strong>债务筹资：</strong>长期借款（间接）｜公司债券（直接，≤净资产40%）｜融资租赁（间接，影响结构）</text>
+        <rect x="240" y="140" width="612" height="44" rx="7" fill="#f5f0e8" stroke="#d8d0c5"/>
+        <text x="260" y="166" font-size="11.8" fill="#141413"><strong>混合筹资：</strong>优先股（固定息/表决受限）｜永续债｜可转换债券（债底+期权）｜认股权证</text>
+      </svg>
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 220" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <rect x="0" y="0" width="880" height="220" fill="#ffffff"/>
+        <text x="440" y="24" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">图 2 · 成本—风险—控制权权衡象限（横轴财务风险，纵轴资本成本）</text>
+        <line x1="110" y1="184" x2="800" y2="184" stroke="#3d3d3a" stroke-width="1.4"/>
+        <line x1="110" y1="184" x2="110" y2="42" stroke="#3d3d3a" stroke-width="1.4"/>
+        <text x="808" y="188" font-size="10.8" fill="#3d3d3a">财务风险 ↑</text>
+        <text x="110" y="36" font-size="10.8" fill="#3d3d3a" text-anchor="middle">资本成本 ↑</text>
+        <line x1="455" y1="44" x2="455" y2="184" stroke="#ebe6df" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="110" y1="113" x2="800" y2="113" stroke="#ebe6df" stroke-width="1" stroke-dasharray="4,4"/>
+        <!-- Bubbles -->
+        <circle cx="195" cy="68" r="24" fill="#181715" fill-opacity="0.88"/>
+        <text x="195" y="72" font-size="10.5" fill="#faf9f5" text-anchor="middle">普通股</text>
+        <text x="195" y="102" font-size="9.5" fill="#6c6a64" text-anchor="middle">稀释控制权</text>
+        <circle cx="315" cy="88" r="22" fill="#6c6a64" fill-opacity="0.88"/>
+        <text x="315" y="92" font-size="10.2" fill="#faf9f5" text-anchor="middle">吸收直投</text>
+        <circle cx="395" cy="118" r="21" fill="#9b6b2f" fill-opacity="0.85"/>
+        <text x="395" y="122" font-size="10.2" fill="#ffffff" text-anchor="middle">优先股</text>
+        <text x="455" y="148" font-size="9.4" fill="#8e8b82" text-anchor="middle">混合区（可转债）</text>
+        <circle cx="620" cy="150" r="21" fill="#cc785c"/>
+        <text x="620" y="154" font-size="10.2" fill="#ffffff" text-anchor="middle">公司债券</text>
+        <circle cx="715" cy="160" r="20" fill="#a9583e"/>
+        <text x="715" y="164" font-size="10.2" fill="#ffffff" text-anchor="middle">长期借款</text>
+        <circle cx="665" cy="96" r="19" fill="#b48a5f"/>
+        <text x="665" y="100" font-size="10" fill="#ffffff" text-anchor="middle">融资租赁</text>
+        <text x="715" y="133" font-size="9.5" fill="#a9583e" text-anchor="middle">不稀释控制 · 抵税</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section-card section-wide" id="formulas">
+    <div class="section-head-row">
+      <h2><span class="sec-num">04</span>核心公式与关键规则速查表（14 条 · 点击弹例题）</h2>
+      <button type="button" class="btn-mask" id="maskToggleBtn" aria-pressed="false">遮盖公式自测</button>
+    </div>
+    <div class="mask-status">默写模式已开启：单击模糊格可临时揭晓核对，点击名称列仍可弹出例题窗口。</div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">提示</span>
+      <span>点击下方任意一条行项，都会弹出生活化 <span class="badge badge-demo">[自编演示题]</span> 弹窗，按 <code>ESC</code> 或点击遮罩层可关闭。</span>
+    </div>
+
+    <h3>4.1 债券发行定价公式（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>标准公式</th><th>等价变形 / 记忆点</th><th>适用说明</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="bond_p" role="button" tabindex="0" aria-label="查看债券发行价格（年付）例题">
+              <td class="col-name">
+                <div class="fname">债券发行价格（年付） <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i> = <span class="sum-wrap"><span class="sum-op"><span class="sum-hi"><i>n</i></span><span class="sum-sym">∑</span><span class="sum-lo"><i>t</i>=1</span></span><span class="frac"><span class="num"><i>I</i></span><span class="den">(1+<i>k</i>)<sup><i>t</i></sup></span></span></span> + <span class="frac"><span class="num"><i>F</i></span><span class="den">(1+<i>k</i>)<sup><i>n</i></sup></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>I</i>·PVIFA(<i>k</i>,<i>n</i>) + <i>F</i>·PVIF(<i>k</i>,<i>n</i>)</span></td>
+              <td class="col-desc">未来利息与本金折现之和（原课件 L710–715 缺，Q9/Q11）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bond_semi" role="button" tabindex="0" aria-label="查看半年付息债券定价例题">
+              <td class="col-name">
+                <div class="fname">半年付息债券定价 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i> = <span class="sum-wrap"><span class="sum-op"><span class="sum-hi">2<i>n</i></span><span class="sum-sym">∑</span><span class="sum-lo"><i>t</i>=1</span></span><span class="frac"><span class="num"><i>I</i>/2</span><span class="den">(1+<i>k</i>/2)<sup><i>t</i></sup></span></span></span> + <span class="frac"><span class="num"><i>F</i></span><span class="den">(1+<i>k</i>/2)<sup>2<i>n</i></sup></span></span></span></td>
+              <td class="col-alt"><span class="m">期数 × 2，每期利息与折现率 ÷ 2</span></td>
+              <td class="col-desc">半年付息一次时的折现调整</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bond_mat" role="button" tabindex="0" aria-label="查看到期一次还本付息例题">
+              <td class="col-name">
+                <div class="fname">到期一次还本付息 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i> = <span class="frac"><span class="num"><i>F</i>(1 + <i>n</i> · <i>i</i>)</span><span class="den">(1 + <i>k</i>)<sup><i>n</i></sup></span></span></span></td>
+              <td class="col-alt"><span class="m">单利到期总支付一次性折现</span></td>
+              <td class="col-desc">无中间付息现金流的债券定价</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bond_zero" role="button" tabindex="0" aria-label="查看零息 / 贴现债券定价例题">
+              <td class="col-name">
+                <div class="fname">零息 / 贴现债券定价 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>P</i> = <span class="frac"><span class="num"><i>F</i></span><span class="den">(1 + <i>k</i>)<sup><i>n</i></sup></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>F</i> · PVIF(<i>k</i>, <i>n</i>)（恒折价）</span></td>
+              <td class="col-desc">不付票息，靠低于面值发行赚差价</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.2 筹资数量预测、借款与租赁（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>标准公式 / 规则</th><th>等价变形 / 记忆点</th><th>适用说明</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="efn" role="button" tabindex="0" aria-label="查看外部筹资需求额（EFN）例题">
+              <td class="col-name">
+                <div class="fname">外部筹资需求额（EFN） <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>EFN</i> = Δ<i>S</i>(<i>A</i>% − <i>L</i>%) − <i>S</i><sub>1</sub>·<i>m</i>·<i>b</i></span></td>
+              <td class="col-alt"><span class="m"><i>m</i>=销售净利率，<i>b</i>=利润留存率</span></td>
+              <td class="col-desc">销售百分比法预测外部资金缺口</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="cb_rate" role="button" tabindex="0" aria-label="查看补偿性余额有效年利率例题">
+              <td class="col-name">
+                <div class="fname">补偿性余额有效年利率 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>r</i><sub>eff</sub> = <span class="frac"><span class="num"><i>r</i></span><span class="den">1 − <i>CB</i></span></span></span></td>
+              <td class="col-alt"><span class="m">实际可用资金 = 借款额 × (1 − <i>CB</i>)</span></td>
+              <td class="col-desc">银行信用条件对真实成本的影响（Q90）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="lease_r" role="button" tabindex="0" aria-label="查看融资租赁等额租金例题">
+              <td class="col-name">
+                <div class="fname">融资租赁等额租金 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>R</i> = <span class="frac"><span class="num"><i>C</i> − <i>PV</i>(<i>S</i>)</span><span class="den">PVIFA(<i>k</i>, <i>n</i>)</span></span></span></td>
+              <td class="col-alt"><span class="m">无残值期末付租：<i>C</i> ÷ PVIFA(<i>k</i>, <i>n</i>)</span></td>
+              <td class="col-desc">后付年金法测算每期应付租金（Q40、Q82）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bond_cap" role="button" tabindex="0" aria-label="查看累计债券余额法定上限例题">
+              <td class="col-name">
+                <div class="fname">累计债券余额法定上限</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">累计债券余额 ≤ <strong>40% × 净资产</strong></span></td>
+              <td class="col-alt"><span class="m">《公司法》硬性红线（Q21）</span></td>
+              <td class="col-desc">防止企业过度发债失控</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.3 股票与混合筹资规则/公式（6 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>核心规则 / 公式</th><th>易混对比 / 记忆点</th><th>适用说明</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="stock_law" role="button" tabindex="0" aria-label="查看股票发行定价原则例题">
+              <td class="col-name">
+                <div class="fname">股票发行定价原则</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">同次同价 · 同股同价 · <strong>不得折价</strong></span></td>
+              <td class="col-alt"><span class="m">现行《公司法》<strong>已取消溢价审批</strong></span></td>
+              <td class="col-desc">Q45【修订】核心法规考点（Q57、Q72）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="direct_vs_stock" role="button" tabindex="0" aria-label="查看投入资本 vs 发行股票例题">
+              <td class="col-name">
+                <div class="fname">投入资本 vs 发行股票</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><strong>并列</strong>的两种股权筹资方式</span></td>
+              <td class="col-alt"><span class="m">投入资本限<strong>非股份制企业</strong></span></td>
+              <td class="col-desc">Q47【修订】必考判断辨析（Q4、Q51、Q55）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="pref_val" role="button" tabindex="0" aria-label="查看优先股内在价值例题">
+              <td class="col-name">
+                <div class="fname">优先股内在价值 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>V</i><sub><i>p</i></sub> = <span class="frac"><span class="num"><i>D</i><sub><i>p</i></sub></span><span class="den"><i>K</i><sub><i>p</i></sub></span></span></span></td>
+              <td class="col-alt"><span class="m">永续固定股息 ÷ 要求报酬率</span></td>
+              <td class="col-desc">优先股永续年金现值定价模型</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="conv_ratio" role="button" tabindex="0" aria-label="查看可转债转换比率例题">
+              <td class="col-name">
+                <div class="fname">可转债转换比率 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">转换比率 = <span class="frac"><span class="num">债券面值</span><span class="den">转换价格</span></span></span></td>
+              <td class="col-alt"><span class="m">可转债 = 债券 + 看涨转股期权</span></td>
+              <td class="col-desc">混合筹资债转股核心公式（Q68）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="eq_comp" role="button" tabindex="0" aria-label="查看股权资本四构成例题">
+              <td class="col-name">
+                <div class="fname">股权资本四构成</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">股本 + 资本公积 + <strong>盈余公积</strong> + 未分配利润</span></td>
+              <td class="col-alt"><span class="m">共<strong>四部分</strong>，切勿漏盈余公积</span></td>
+              <td class="col-desc">高频判断偷漏陷阱（Q80）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="direct_ind" role="button" tabindex="0" aria-label="查看直接筹资 vs 间接筹资例题">
+              <td class="col-name">
+                <div class="fname">直接筹资 vs 间接筹资</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m">不经中介 = <strong>直接</strong>；经中介 = <strong>间接</strong></span></td>
+              <td class="col-alt"><span class="m">股/债属直接；借款/租赁属间接</span></td>
+              <td class="col-desc">高频单选与简答对比（Q19、Q92）</td>
+            </tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="section-card" id="pitfalls">
+    <h2><span class="sec-num">05</span>高频避坑指南（10 条常见混淆陷阱）</h2>
+    <div class="callout callout-warn"><p><strong>高频坑 1（折价边界）：</strong>股票<strong>不得折价</strong>（Q57），债券<strong>可以折价</strong>（Q72）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 2（Q45 修订）：</strong>现行《公司法》已取消“溢价发行股票须经国务院证券管理部门批准”条款。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 3（Q47 修订）：</strong>筹集投入资本面向非股份制企业，不能通过发行股票取得（Q4、Q47、Q51）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 4（股权资本四部分）：</strong>漏掉<strong>盈余公积</strong>的说法一律判错（Q80）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 5（利率与期限影响）：</strong>市场利率越高、期限越长，债券发行价越低（Q53、Q67）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 6（融资租赁入表）：</strong>视同自有固定资产管理，<strong>必然影响资本结构</strong>（Q79）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 7（Q27 科目识别）：</strong>长期借款、应付债券、租赁负债、长期应付款属长期债务性资本；预计负债/递延收益/应付票据/合同负债不属于。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 8（优先股与混合证券）：</strong>优先股并非“回报更优厚”（Q49 错）；优先股与可转债兼具股债双性（Q68 对）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 9（认股权证）：</strong>主要功能是辅助股权筹资，<strong>不直接</strong>筹措现金（Q71）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 10（筹资动机）：</strong>扩产供不应求属<strong>扩张性</strong>，借新还旧稳结构才是<strong>调整性</strong>（Q3、Q74）。</p></div>
+  </section>
+
+  <section class="section-card" id="practice">
+    <h2><span class="sec-num">06</span>真题实战精选（14 题：含全部 2 道【修订】+ 8 项 Q27）</h2>
+    <div class="practice-toolbar">
+      <span style="font-size:13.5px;color:var(--muted);">建议先独立判断再展开核对，全量 92 题请切换顶栏「全量题库」。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" type="button" id="expandAllBtn">展开全部解析</button>
+        <button class="btn-sm" type="button" id="collapseAllBtn">收起全部解析</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>1 · Q45（多选 · 5 项）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">《公司法》等规定股票发行定价的原则有：A. 同次同价　B. 同股同价　C. 不得低于面值　D. 超过面值须经国务院证券管理部门批准　E. 企业可自行决定。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：ABC</div><p>【修订】现行《公司法》已取消“溢价发行须经批准”，删除 D。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>2 · Q47（判断）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">筹集投入资本也可以通过发行股票的方式取得。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>【修订】二者是并列的不同股权筹资方式，原答案“对”与同章口径冲突。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>3 · Q27（多选 · 8 项）</span><span class="badge badge-scene">长期债务资本</span></div>
+      <div class="q-stem">属于长期债务性资本的有：A. 长期借款 B. 应付债券 C. 预计负债 D. 租赁负债 E. 递延收益 F. 应付票据 G. 合同负债 H. 长期应付款。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：ABDH</div><p>C/E/F/G 不属于长期债务性资本。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>4 · Q9（单选）</span><span class="badge badge-scene">债券定价公式</span></div>
+      <div class="q-stem">债券发行价格的计算公式为（ ）。A. 利息现值之和 + 面额现值　B. 减面额　C. 乘面额　D. 除面额</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A</div><p>∑年利息/(1+市场利率)<sup>t</sup> + 面额/(1+市场利率)<sup>n</sup>。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>5 · Q11（单选）</span><span class="badge badge-scene">溢价判断</span></div>
+      <div class="q-stem">面值 1,000 元，票面 8%，5 年期，市场利率 6%，债券发行价为（ ）。A. 高于 1000 元　B. 低于 1000 元　C. 等于 1000 元　D. 以上不对</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：A（精确 1,084.25 元）</div><p>票面 8% &gt; 市场 6%，溢价发行。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>6 · Q17（单选）</span><span class="badge badge-scene">长期借款优势</span></div>
+      <div class="q-stem">兼具筹资速度快、费用和成本低、灵活性大的是（ ）。A. 发行股票　B. 融资租赁　C. 发行债券　D. 长期借款</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D</div><p>长期借款筹资速度快、费用低、弹性大。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>7 · Q21（单选）</span><span class="badge badge-scene">法定上限</span></div>
+      <div class="q-stem">流通在外的公司债券累计总额不超过公司净资产的（ ）。A. 60%　B. 无要求　C. 50%　D. 40%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：D（40%）</div><p>法规硬约束比例为 40%。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>8 · Q53（判断）</span><span class="badge badge-scene">期限与债价</span></div>
+      <div class="q-stem">其他条件相同时，债券期限越长，发行价格就可能越低。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：正确</div><p>期限越长，到期面值现值越低。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>9 · Q57（判断）</span><span class="badge badge-scene">股票禁折价</span></div>
+      <div class="q-stem">在我国，股票发行价格可平价、溢价或折价确定。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>股票不得低于票面金额发行。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>10 · Q67（判断）</span><span class="badge badge-scene">利率与债价</span></div>
+      <div class="q-stem">债券市场利率越高，发行价格越低。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：正确</div><p>折现率升高，现值下降。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>11 · Q72（判断）</span><span class="badge badge-scene">股债折价差异</span></div>
+      <div class="q-stem">债券与股票一样，只允许平价或溢价，不允许折价发行。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>债券可以折价、平价或溢价发行。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>12 · Q79（判断）</span><span class="badge badge-scene">融资租赁影响</span></div>
+      <div class="q-stem">融资租赁的固定资产视为企业自有管理，必然影响资本结构。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：正确</div><p>同时形成长期租赁负债，改变资本结构。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>13 · Q80（判断）</span><span class="badge badge-scene">股权资本构成</span></div>
+      <div class="q-stem">股权资本由投入资本（或股本）、资本公积和未分配利润三部分组成。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">答案：错误</div><p>漏了<strong>盈余公积</strong>，应为四部分。</p></div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>14 · Q82（简答）</span><span class="badge badge-scene">融资租赁特点</span></div>
+      <div class="q-stem">试说明融资租赁的特点。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body"><div class="ans-pill">期长 + 期满留购 + 自修 + 不可撤</div><p>① 租期接近寿命；② 期满多归承租方或留购；③ 出租人一般不负责维修保养；④ 租金较高且一般不可撤销。</p></div></details>
+    </div>
+  </section>
+
+  <section class="section-card" id="appendix">
+    <h2><span class="sec-num">07</span>勘误与附录说明 <span class="badge badge-sup">[补全]</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>来源位置</th><th>原始问题</th><th>本版核对与处理结果</th></tr></thead>
+        <tbody>
+          <tr><td>课件 <strong>L710–715</strong></td><td>缺<strong>债券发行价格计算公式</strong>（仅文字说明）</td><td>已反补分期 / 半年 / 到期 / 零息 4 条定价公式，标 [补全]</td></tr>
+          <tr><td>课件 L304–524 / L549–813</td><td>长期借款与融资租赁章节在提取稿中重复出现</td><td>已去重整合为清晰对比表，不改动源文件</td></tr>
+          <tr><td>课件 L721</td><td>穆迪（Moody's）简写误作 M&amp;P</td><td>核查确认并提醒修正</td></tr>
+          <tr><td>题库 <strong>Q45 / Q47【修订】</strong></td><td>Q45 旧法溢价审批取消；Q47 原判对与同章冲突</td><td>按修订口径采纳（Q45: ABC；Q47: 错误）</td></tr>
+          <tr><td>[补全] / [自编演示题]</td><td>EFN、补偿性余额有效率、租金、优先股价值、转换比率</td><td>统一标 [补全]，弹窗演示题均经 Python 验算</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：标注 <span class="badge badge-sup">[补全]</span> 的公式由题库及教材补齐原课件缺失项；标注 <span class="badge badge-rev">【修订】</span> 的结论优先采用修订版题库；弹窗演示题统一标注 <span class="badge badge-demo">[自编演示题]</span> 且数值经 Python 验算。本文件为纯本地离线单文件 HTML。</div>
+    <span class="cf-sig cf-sig-colophon" data-cf-sig="beria">— Beria</span>
+  </footer>
+
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 3 章 · 全量题库（共 92 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 92</strong></span>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qbList"></div>
+    <div class="cf-kbd-hint" data-cf-ux="kbd-hint">快捷键：A–D / 1–4 作答 · Space 解析 · Enter 提交/下一题 · J/K 或 ↑↓ 切题 · ? 帮助</div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="关闭窗口">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-formula"><span class="m" id="modalFormula"></span></div>
+      <div class="modal-q" id="modalQuestion"></div>
+      <div class="modal-givens" id="modalGivens"></div>
+      <button class="btn-toggle-sol" type="button" id="toggleSolBtn">显示分步解析</button>
+      <div class="modal-solution" id="modalSolution">
+        <div id="modalSteps"></div>
+        <div class="final-ans" id="modalAnswer"></div>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="nav-fbtn" type="button" id="prevFormulaBtn">← 上一条公式</button>
+      <span class="modal-hint-kbd">按 ESC 或点击空白处关闭</span>
+      <button class="nav-fbtn" type="button" id="nextFormulaBtn">下一条公式 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FORMULAS = [{"id": "bond_p", "group": "bond", "name": "债券发行价格（年付）", "supplemented": true, "table_formula_html": "<i>P<\/i> = <span class=\"sum-wrap\"><span class=\"sum-op\"><span class=\"sum-hi\"><i>n<\/i><\/span><span class=\"sum-sym\">∑<\/span><span class=\"sum-lo\"><i>t<\/i>=1<\/span><\/span><span class=\"frac\"><span class=\"num\"><i>I<\/i><\/span><span class=\"den\">(1+<i>k<\/i>)<sup><i>t<\/i><\/sup><\/span><\/span><\/span> + <span class=\"frac\"><span class=\"num\"><i>F<\/i><\/span><span class=\"den\">(1+<i>k<\/i>)<sup><i>n<\/i><\/sup><\/span><\/span>", "alt_html": "<i>I<\/i>·PVIFA(<i>k<\/i>,<i>n<\/i>) + <i>F<\/i>·PVIF(<i>k<\/i>,<i>n<\/i>)", "desc": "未来利息与本金折现之和（原课件 L710–715 缺，Q9/Q11）", "scene": "发债定价 · 溢价实算", "question": "某公司发行面值 1,000 元、票面年利率 8%、5 年期、每年付息一次的债券。发行时市场利率 6%。求债券理论发行价格。", "givens": ["F = 1,000 元", "I = 80 元/年", "n = 5, k = 6%"], "steps_html": "<div class=\"step-item\"><strong>利息现值：<\/strong>80 × PVIFA<sub>6%,5<\/sub> = 80 × 4.21236 ≈ <strong>336.99 元<\/strong><\/div><div class=\"step-item\"><strong>本金现值：<\/strong>1,000 × PVIF<sub>6%,5<\/sub> = 1,000 × 0.74726 ≈ <strong>747.26 元<\/strong><\/div><div class=\"step-item\"><strong>发行价：<\/strong>336.99 + 747.26 = <strong>1,084.25 元<\/strong>（溢价）<\/div>", "answer": "1,084.25 元（溢价发行）", "tip": "票面 8% 高于市场 6%，这只债券更值钱，所以发行价高于 1,000 元！"}, {"id": "bond_semi", "group": "bond", "name": "半年付息债券定价", "supplemented": true, "table_formula_html": "<i>P<\/i> = <span class=\"sum-wrap\"><span class=\"sum-op\"><span class=\"sum-hi\">2<i>n<\/i><\/span><span class=\"sum-sym\">∑<\/span><span class=\"sum-lo\"><i>t<\/i>=1<\/span><\/span><span class=\"frac\"><span class=\"num\"><i>I<\/i>/2<\/span><span class=\"den\">(1+<i>k<\/i>/2)<sup><i>t<\/i><\/sup><\/span><\/span><\/span> + <span class=\"frac\"><span class=\"num\"><i>F<\/i><\/span><span class=\"den\">(1+<i>k<\/i>/2)<sup>2<i>n<\/i><\/sup><\/span><\/span>", "alt_html": "期数 × 2，每期利息与折现率 ÷ 2", "desc": "半年付息一次时的折现调整", "scene": "付息频率 · 复利细化", "question": "接上题债券（面值 1,000 元，票面 8%，市场 6%，5 年），若改为<strong>每半年付息一次<\/strong>，发行价变成多少？", "givens": ["每期息 = 40 元", "每期率 = 3%", "总期数 = 10 期"], "steps_html": "<div class=\"step-item\"><strong>利息现值：<\/strong>40 × PVIFA<sub>3%,10<\/sub> ≈ <strong>341.21 元<\/strong><\/div><div class=\"step-item\"><strong>本金现值：<\/strong>1,000 × PVIF<sub>3%,10<\/sub> ≈ <strong>744.09 元<\/strong><\/div><div class=\"step-item\"><strong>发行价：<\/strong>341.21 + 744.09 = <strong>1,085.30 元<\/strong><\/div>", "answer": "1,085.30 元（比年付略高 1.05 元）", "tip": "票面 &gt; 市场时，付息越频繁，投资人越早拿到高息钱，溢价越高！"}, {"id": "bond_mat", "group": "bond", "name": "到期一次还本付息", "supplemented": true, "table_formula_html": "<i>P<\/i> = <span class=\"frac\"><span class=\"num\"><i>F<\/i>(1 + <i>n<\/i> · <i>i<\/i>)<\/span><span class=\"den\">(1 + <i>k<\/i>)<sup><i>n<\/i><\/sup><\/span><\/span>", "alt_html": "单利到期总支付一次性折现", "desc": "无中间付息现金流的债券定价", "scene": "到期结清 · 单笔复利折现", "question": "面值 1,000 元、票面单利 8%、5 年期到期一次还本付息债券，市场折现率 6%。求发行价。", "givens": ["到期总付 = 1,400 元", "k = 6%, n = 5"], "steps_html": "<div class=\"step-item\"><i>P<\/i> = <span class=\"frac\"><span class=\"num\">1,000 × (1 + 5 × 8%)<\/span><span class=\"den\">1.06<sup>5<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"num\">1,400<\/span><span class=\"den\">1.33823<\/span><\/span> ≈ <strong>1,046.16 元<\/strong><\/div>", "answer": "1,046.16 元", "tip": "中间没有利息再投资收益，所以比同等分期付息债券（1,084.25 元）便宜。"}, {"id": "bond_zero", "group": "bond", "name": "零息 / 贴现债券定价", "supplemented": true, "table_formula_html": "<i>P<\/i> = <span class=\"frac\"><span class=\"num\"><i>F<\/i><\/span><span class=\"den\">(1 + <i>k<\/i>)<sup><i>n<\/i><\/sup><\/span><\/span>", "alt_html": "<i>F<\/i> · PVIF(<i>k<\/i>, <i>n<\/i>)（恒折价）", "desc": "不付票息，靠低于面值发行赚差价", "scene": "折价发行 · 纯复利现值", "question": "一张 5 年期零息债券到期兑付 1,000 元，市场利率 6%，现发行价应定多少？", "givens": ["F = 1,000 元", "k = 6%, n = 5"], "steps_html": "<div class=\"step-item\"><i>P<\/i> = <span class=\"frac\"><span class=\"num\">1,000<\/span><span class=\"den\">1.06<sup>5<\/sup><\/span><\/span> = 1,000 × 0.74726 ≈ <strong>747.26 元<\/strong><\/div>", "answer": "747.26 元（折价 252.74 元）", "tip": "本质就是第 2 章学的“复利现值”，没有利息自然永远低于面值。"}, {"id": "efn", "group": "plan", "name": "外部筹资需求额（EFN）", "supplemented": true, "table_formula_html": "<i>EFN<\/i> = Δ<i>S<\/i>(<i>A<\/i>% − <i>L<\/i>%) − <i>S<\/i><sub>1<\/sub>·<i>m<\/i>·<i>b<\/i>", "alt_html": "<i>m<\/i>=销售净利率，<i>b<\/i>=利润留存率", "desc": "销售百分比法预测外部资金缺口", "scene": "扩张预算 · 还要融多少", "question": "某公司基期销售额 1,000 万，预计增长 20%（ΔS=200 万，S₁=1,200 万）。敏感资产占销 60%、敏感负债占销 20%，销售净利率 10%，利润留存率 40%。求需外部融资额。", "givens": ["ΔS=200, S₁=1,200", "A%=60%, L%=20%", "m=10%, b=40%"], "steps_html": "<div class=\"step-item\"><strong>需增资产−自发负债：<\/strong>200 × (60% − 20%) = <strong>80 万元<\/strong><\/div><div class=\"step-item\"><strong>内部留存供给：<\/strong>1,200 × 10% × 40% = <strong>48 万元<\/strong><\/div><div class=\"step-item\"><strong>外部缺口：<\/strong>80 − 48 = <strong>32 万元<\/strong><\/div>", "answer": "32 万元", "tip": "口诀：“增长需要的钱 − 自发欠款 − 自己攒下的钱 = 外部要借的钱”。"}, {"id": "cb_rate", "group": "plan", "name": "补偿性余额有效年利率", "supplemented": true, "table_formula_html": "<i>r<\/i><sub>eff<\/sub> = <span class=\"frac\"><span class=\"num\"><i>r<\/i><\/span><span class=\"den\">1 − <i>CB<\/i><\/span><\/span>", "alt_html": "实际可用资金 = 借款额 × (1 − <i>CB<\/i>)", "desc": "银行信用条件对真实成本的影响（Q90）", "scene": "银行贷款 · 隐形门槛", "question": "企业向银行借 1,000 万元，名义年利率 6%，银行要求留存 20% 补偿性余额。实际有效年利率是多少？", "givens": ["名义利率 r = 6%", "补偿性余额 CB = 20%"], "steps_html": "<div class=\"step-item\"><i>r<\/i><sub>eff<\/sub> = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">1 − 20%<\/span><\/span> = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">0.8<\/span><\/span> = <strong>7.50%<\/strong><\/div>", "answer": "7.50%", "tip": "交 1,000 万利息基数的钱，但实际只能动用 800 万，真实利率被悄悄抬高了 1.5%。"}, {"id": "lease_r", "group": "plan", "name": "融资租赁等额租金", "supplemented": true, "table_formula_html": "<i>R<\/i> = <span class=\"frac\"><span class=\"num\"><i>C<\/i> − <i>PV<\/i>(<i>S<\/i>)<\/span><span class=\"den\">PVIFA(<i>k<\/i>, <i>n<\/i>)<\/span><\/span>", "alt_html": "无残值期末付租：<i>C<\/i> ÷ PVIFA(<i>k<\/i>, <i>n<\/i>)", "desc": "后付年金法测算每期应付租金（Q40、Q82）", "scene": "租赁设备 · 每年付多少", "question": "某工厂融资租入价值 100 万元的生产线，租期 5 年、无残值，折现率（含利息与手续费）8%，每年末等额付租。求年租金。", "givens": ["C = 100 万", "n = 5, k = 8%, S = 0"], "steps_html": "<div class=\"step-item\">PVIFA<sub>8%,5<\/sub> ≈ <strong>3.9927<\/strong><\/div><div class=\"step-item\"><i>R<\/i> = <span class=\"frac\"><span class=\"num\">100<\/span><span class=\"den\">3.9927<\/span><\/span> ≈ <strong>25.05 万元/年<\/strong><\/div>", "answer": "约 25.05 万元/年", "tip": "融资租赁 5 年总付 125.25 万，高出的 25.25 万就是资金占用利息与费用。"}, {"id": "bond_cap", "group": "plan", "name": "累计债券余额法定上限", "supplemented": false, "table_formula_html": "累计债券余额 ≤ <strong>40% × 净资产<\/strong>", "alt_html": "《公司法》硬性红线（Q21）", "desc": "防止企业过度发债失控", "scene": "发债合规 · 额度红线", "question": "某股份公司净资产 5 亿元，此前已发行未到期公司债 1.2 亿元。按《公司法》旧题口径上限，最多还能新发多少公司债？", "givens": ["净资产 = 5 亿", "已发余额 = 1.2 亿"], "steps_html": "<div class=\"step-item\">法定上限 = 5 × 40% = <strong>2.0 亿元<\/strong><\/div><div class=\"step-item\">剩余额度 = 2.0 − 1.2 = <strong>0.8 亿元（8,000 万）<\/strong><\/div>", "answer": "最多再发 0.8 亿元（8,000 万元）", "tip": "本题库单选 Q21 明确考查上限比例 <strong>40%<\/strong>，务必记牢！"}, {"id": "stock_law", "group": "eq", "name": "股票发行定价原则", "supplemented": false, "table_formula_html": "同次同价 · 同股同价 · <strong>不得折价<\/strong>", "alt_html": "现行《公司法》<strong>已取消溢价审批<\/strong>", "desc": "Q45【修订】核心法规考点（Q57、Q72）", "scene": "IPO 法规 · 修订核对", "question": "某股份公司股票面值 1 元，拟以 12 元溢价发行。是否必须经国务院证券管理部门批准“溢价”？若市场冷清能否改以 0.8 元发行？", "givens": ["面值 = 1 元", "拟价 = 12 元 / 0.8 元"], "steps_html": "<div class=\"step-item\">现行《公司法》已取消“溢价发行须经国务院证券管理部门批准”的要求（<strong>Q45 修订<\/strong>）。<\/div><div class=\"step-item\">但我国法律严格禁止股票低于面值发行，故 <strong>0.8 元违法<\/strong>（Q57）。<\/div>", "answer": "无需单独批准溢价；绝不允许 0.8 元折价发行", "tip": "对比记住：<strong>债券可以折价，股票绝不可折价<\/strong>（Q72）。"}, {"id": "direct_vs_stock", "group": "eq", "name": "投入资本 vs 发行股票", "supplemented": false, "table_formula_html": "<strong>并列<\/strong>的两种股权筹资方式", "alt_html": "投入资本限<strong>非股份制企业<\/strong>", "desc": "Q47【修订】必考判断辨析（Q4、Q51、Q55）", "scene": "筹资分类 · 修订边界", "question": "判断题：某有限合伙或有限责任公司想筹集股权资本，说“既可以吸收直接投资，也可以公开发行股票。”对吗？", "givens": ["主体：非股份制企业", "关联：Q4、Q47 修订"], "steps_html": "<div class=\"step-item\">吸收直接投资（筹集投入资本）是非股份制企业的方式；<strong>发行股票仅限股份有限公司<\/strong>。<\/div><div class=\"step-item\">两者并列不包容，不能互相归入（<strong>Q47 修订判错<\/strong>）。<\/div>", "answer": "错误（发行股票仅限股份制企业）", "tip": "只要看到“筹集投入资本也能通过发股票”或“所有企业都能发股票”，一律判<strong>错误<\/strong>！"}, {"id": "pref_val", "group": "eq", "name": "优先股内在价值", "supplemented": true, "table_formula_html": "<i>V<\/i><sub><i>p<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>D<\/i><sub><i>p<\/i><\/sub><\/span><span class=\"den\"><i>K<\/i><sub><i>p<\/i><\/sub><\/span><\/span>", "alt_html": "永续固定股息 ÷ 要求报酬率", "desc": "优先股永续年金现值定价模型", "scene": "优先股 · 估值定价", "question": "某优先股每年固定派息 6 元/股，投资者要求报酬率 8%。该优先股理论价值是多少？", "givens": ["D_p = 6 元/年", "K_p = 8%"], "steps_html": "<div class=\"step-item\"><i>V<\/i><sub><i>p<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">6<\/span><span class=\"den\">8%<\/span><\/span> = <strong>75.00 元/股<\/strong><\/div>", "answer": "75.00 元/股", "tip": "优先股兼具股债双重性（Q68），但回报封顶不如普通股有爆发力（Q49）。"}, {"id": "conv_ratio", "group": "eq", "name": "可转债转换比率", "supplemented": true, "table_formula_html": "转换比率 = <span class=\"frac\"><span class=\"num\">债券面值<\/span><span class=\"den\">转换价格<\/span><\/span>", "alt_html": "可转债 = 债券 + 看涨转股期权", "desc": "混合筹资债转股核心公式（Q68）", "scene": "可转债 · 换多少股", "question": "某上市公司发行面值 100 元的可转换债券，约定转换价格为 20 元/股。每张可转债可转换成多少股普通股？", "givens": ["面值 = 100 元", "转换价 = 20 元/股"], "steps_html": "<div class=\"step-item\">转换比率 = <span class=\"frac\"><span class=\"num\">100<\/span><span class=\"den\">20<\/span><\/span> = <strong>5 股/张<\/strong><\/div>", "answer": "5 股/张", "tip": "股价涨超 20 元时转股就赚了；没涨时稳拿债息保底——进可攻退可守。"}, {"id": "eq_comp", "group": "eq", "name": "股权资本四构成", "supplemented": false, "table_formula_html": "股本 + 资本公积 + <strong>盈余公积<\/strong> + 未分配利润", "alt_html": "共<strong>四部分<\/strong>，切勿漏盈余公积", "desc": "高频判断偷漏陷阱（Q80）", "scene": "报表科目 · 完整清点", "question": "判断题：根据我国法规，企业股权资本由投入资本（或股本）、资本公积和未分配利润三部分构成。", "givens": ["原题对应：Q80"], "steps_html": "<div class=\"step-item\">少了法定/任意提取的<strong>盈余公积<\/strong>！正确应为四部分。<\/div>", "answer": "错误（漏了盈余公积）", "tip": "记住所有者权益“四大金刚”：实收资本(股本)、资本公积、盈余公积、未分配利润。"}, {"id": "direct_ind", "group": "eq", "name": "直接筹资 vs 间接筹资", "supplemented": false, "table_formula_html": "不经中介 = <strong>直接<\/strong>；经中介 = <strong>间接<\/strong>", "alt_html": "股/债属直接；借款/租赁属间接", "desc": "高频单选与简答对比（Q19、Q92）", "scene": "融资路径 · 是否过手", "question": "某科技公司同时做了两件事：① 公开发行 3 亿公司债；② 通过租赁公司融资租入 5,000 万检测设备。分别属于直接还是间接筹资？", "givens": ["① 发公司债", "② 融资租赁"], "steps_html": "<div class=\"step-item\">① 发行公司债/股票直接面向投资者 → <strong>直接筹资<\/strong>。<\/div><div class=\"step-item\">② 借助银行或租赁公司等金融中介 → <strong>间接筹资<\/strong>。<\/div>", "answer": "① 直接筹资；② 间接筹资", "tip": "间接筹资效率高、手续简、费用低，但渠道和方式相对受限（Q92）。"}];
+  const modal = document.getElementById("formulaModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBadges = document.getElementById("modalBadges");
+  const modalFormula = document.getElementById("modalFormula");
+  const modalQuestion = document.getElementById("modalQuestion");
+  const modalGivens = document.getElementById("modalGivens");
+  const toggleSolBtn = document.getElementById("toggleSolBtn");
+  const modalSolution = document.getElementById("modalSolution");
+  const modalSteps = document.getElementById("modalSteps");
+  const modalAnswer = document.getElementById("modalAnswer");
+  const modalTip = document.getElementById("modalTip");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const prevBtn = document.getElementById("prevFormulaBtn");
+  const nextBtn = document.getElementById("nextFormulaBtn");
+
+  let currentIdx = -1;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    const f = FORMULAS[idx];
+    if (!f) return;
+    currentIdx = idx;
+
+    const badges = [
+      `<span class="badge badge-demo">[自编演示题]</span>`,
+      `<span class="badge badge-scene">${f.scene}</span>`
+    ];
+    if (f.supplemented) {
+      badges.unshift(`<span class="badge badge-sup">[补全]</span>`);
+    }
+    modalBadges.innerHTML = badges.join("");
+    modalTitle.textContent = f.name;
+    modalFormula.innerHTML = f.modal_formula_html || f.table_formula_html;
+    modalQuestion.innerHTML = f.question;
+    modalGivens.innerHTML = f.givens.map(g => `<span class="given-chip">${g}</span>`).join("");
+
+    modalSolution.classList.remove("show");
+    toggleSolBtn.textContent = "显示分步解析";
+
+    modalSteps.innerHTML = f.steps_html;
+    modalAnswer.innerHTML = "最终答案：" + f.answer;
+    modalTip.innerHTML = "直觉提示：" + f.tip;
+
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= FORMULAS.length - 1;
+  }
+
+  function openModalById(fid, triggerEl) {
+    const idx = FORMULAS.findIndex(item => item.id === fid);
+    if (idx === -1) return;
+    lastTrigger = triggerEl || null;
+    renderModal(idx);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", () => openModalById(row.dataset.fid, row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModalById(row.dataset.fid, row);
+      }
+    });
+  });
+
+  toggleSolBtn.addEventListener("click", () => {
+    const opened = modalSolution.classList.toggle("show");
+    toggleSolBtn.textContent = opened ? "收起分步解析" : "显示分步解析";
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIdx > 0) renderModal(currentIdx - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft" && currentIdx > 0) renderModal(currentIdx - 1);
+    if (e.key === "ArrowRight" && currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  const allDetails = () => document.querySelectorAll("details.ans-box");
+  const expandBtn = document.getElementById("expandAllBtn");
+  const collapseBtn = document.getElementById("collapseAllBtn");
+  if (expandBtn) expandBtn.addEventListener("click", () => allDetails().forEach(d => d.open = true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => allDetails().forEach(d => d.open = false));
+
+  // Mask Formula Recall Toggle
+  const formulasSec = document.getElementById("formulas");
+  const maskToggleBtn = document.getElementById("maskToggleBtn");
+  if (formulasSec && maskToggleBtn) {
+    const maskCells = () => formulasSec.querySelectorAll(".formula-row td.col-formula, .formula-row td.col-alt");
+    maskToggleBtn.addEventListener("click", () => {
+      const on = formulasSec.classList.toggle("mask-on");
+      maskToggleBtn.classList.toggle("active", on);
+      maskToggleBtn.setAttribute("aria-pressed", String(on));
+      maskToggleBtn.textContent = on ? "退出遮盖自测" : "遮盖公式自测";
+      maskCells().forEach(td => td.classList.remove("revealed"));
+    });
+    maskCells().forEach(td => {
+      td.addEventListener("click", e => {
+        if (!formulasSec.classList.contains("mask-on")) return;
+        e.stopPropagation();
+        td.classList.toggle("revealed");
+      });
+    });
+  }
+
+  // Bond Issue Price Sandbox + Fixed-Axis SVG Curve (k in [2%, 12%], P in [600, 1400])
+  const bdF = document.getElementById("bdF");
+  const bdC = document.getElementById("bdC");
+  const bdK = document.getElementById("bdK");
+  const bdN = document.getElementById("bdN");
+  const bdFVal = document.getElementById("bdFVal");
+  const bdCVal = document.getElementById("bdCVal");
+  const bdKVal = document.getElementById("bdKVal");
+  const bdNVal = document.getElementById("bdNVal");
+  const bdTag = document.getElementById("bdTag");
+  const bdPrice = document.getElementById("bdPrice");
+  const bdReason = document.getElementById("bdReason");
+  const bdPVC = document.getElementById("bdPVC");
+  const bdPVCNote = document.getElementById("bdPVCNote");
+  const bdPVF = document.getElementById("bdPVF");
+  const bondResetBtn = document.getElementById("bondResetBtn");
+  const bondGrid = document.getElementById("bondGrid");
+  const bdFaceLine = document.getElementById("bdFaceLine");
+  const bdFaceLabel = document.getElementById("bdFaceLabel");
+  const bdBaseCurve = document.getElementById("bdBaseCurve");
+  const bdCurCurve = document.getElementById("bdCurCurve");
+  const bdDropLine = document.getElementById("bdDropLine");
+  const bdCurDot = document.getElementById("bdCurDot");
+  const bdCurLabel = document.getElementById("bdCurLabel");
+  const freqBtns = document.querySelectorAll("#bondFreqToggle .seg-btn");
+
+  const BOND_DEFAULTS = { F: 1000, cPct: 8, kPct: 6, n: 5, freq: 1 };
+  const BOND_PLOT = { x0: 68, x1: 652, yTop: 22, yBot: 195, kMin: 2, kMax: 12, pMin: 600, pMax: 1400 };
+  let bondFreq = 1;
+
+  function calcBond(F, cRate, kRate, n, freq) {
+    if (freq === 0) {
+      const totalAtMat = F * (1 + cRate * n);
+      const pvTotal = totalAtMat / Math.pow(1 + kRate, n);
+      const pvFace = F / Math.pow(1 + kRate, n);
+      return { price: pvTotal, pvC: pvTotal - pvFace, pvF: pvFace };
+    }
+    const pmt = (F * cRate) / freq;
+    const r = kRate / freq;
+    const N = n * freq;
+    let pvC = 0;
+    for (let t = 1; t <= N; t++) {
+      pvC += pmt / Math.pow(1 + r, t);
+    }
+    const pvF = F / Math.pow(1 + r, N);
+    return { price: pvC + pvF, pvC, pvF };
+  }
+
+  function bdPx(kp) {
+    const { x0, x1, kMin, kMax } = BOND_PLOT;
+    return x0 + ((kp - kMin) / (kMax - kMin)) * (x1 - x0);
+  }
+  function bdPy(p) {
+    const { yTop, yBot, pMin, pMax } = BOND_PLOT;
+    return yTop + ((pMax - p) / (pMax - pMin)) * (yBot - yTop);
+  }
+
+  function buildBondPath(F, cPct, n, freq) {
+    const cmds = [];
+    for (let s = 0; s <= 100; s++) {
+      const kp = 2 + (s / 100) * 10;
+      const res = calcBond(F, cPct / 100, kp / 100, n, freq);
+      cmds.push((s === 0 ? "M" : "L") + bdPx(kp).toFixed(1) + "," + bdPy(res.price).toFixed(1));
+    }
+    return cmds.join(" ");
+  }
+
+  function initBondStatic() {
+    const { x0, x1, yTop, yBot } = BOND_PLOT;
+    const parts = [];
+    for (const kp of [2, 4, 6, 8, 10, 12]) {
+      const gx = bdPx(kp).toFixed(1);
+      if (kp > 2) parts.push(`<line x1="${gx}" y1="${yTop}" x2="${gx}" y2="${yBot}" stroke="#efeae2" stroke-width="1"/>`);
+      parts.push(`<text x="${gx}" y="213" font-size="10" fill="#8b877f" text-anchor="middle">${kp}%</text>`);
+    }
+    for (const pv of [600, 800, 1000, 1200, 1400]) {
+      const gy = bdPy(pv).toFixed(1);
+      if (pv > 600) parts.push(`<line x1="${x0}" y1="${gy}" x2="${x1}" y2="${gy}" stroke="#efeae2" stroke-width="1"/>`);
+      parts.push(`<text x="${x0 - 8}" y="${(Number(gy) + 3.5).toFixed(1)}" font-size="10" fill="#8b877f" text-anchor="end">${pv}</text>`);
+    }
+    bondGrid.innerHTML = parts.join("");
+    bdBaseCurve.setAttribute("d", buildBondPath(BOND_DEFAULTS.F, BOND_DEFAULTS.cPct, BOND_DEFAULTS.n, BOND_DEFAULTS.freq));
+  }
+
+  function updateBond() {
+    const F = Number(bdF.value);
+    const cPct = Number(bdC.value);
+    const kPct = Number(bdK.value);
+    const n = Number(bdN.value);
+
+    bdFVal.textContent = F.toLocaleString("zh-CN") + " 元";
+    bdCVal.textContent = cPct.toFixed(1) + "%";
+    bdKVal.textContent = kPct.toFixed(1) + "%";
+    bdNVal.textContent = n + " 年";
+
+    const res = calcBond(F, cPct / 100, kPct / 100, n, bondFreq);
+    bdPrice.textContent = res.price.toFixed(2) + " 元";
+    bdPVC.textContent = res.pvC.toFixed(2) + " 元";
+    bdPVF.textContent = res.pvF.toFixed(2) + " 元";
+    bdPVCNote.textContent = bondFreq === 0 ? "到期单利累计利息折现" : (bondFreq === 2 ? `半年付 ${(F*cPct/100/2).toFixed(1)} 元 × ${2*n} 期` : `年付 ${(F*cPct/100).toFixed(1)} 元 × ${n} 期`);
+
+    if (res.price > F + 0.05) {
+      bdTag.textContent = "溢价发行";
+      bdTag.className = "badge badge-rev";
+      bdReason.textContent = `高于面值 +${(res.price - F).toFixed(2)} 元（票面较香）`;
+    } else if (res.price < F - 0.05) {
+      bdTag.textContent = "折价发行";
+      bdTag.className = "badge badge-demo";
+      bdReason.textContent = `低于面值 ${(res.price - F).toFixed(2)} 元（折价补偿）`;
+    } else {
+      bdTag.textContent = "平价发行";
+      bdTag.className = "badge badge-scene";
+      bdReason.textContent = "等于面值（票面与市场持平）";
+    }
+
+    const fy = bdPy(F).toFixed(1);
+    bdFaceLine.setAttribute("y1", fy);
+    bdFaceLine.setAttribute("y2", fy);
+    bdFaceLabel.setAttribute("y", (Math.max(BOND_PLOT.yTop + 12, Number(fy) - 5)).toFixed(1));
+    bdFaceLabel.textContent = `面值 F=${F}`;
+
+    bdCurCurve.setAttribute("d", buildBondPath(F, cPct, n, bondFreq));
+    const cx = bdPx(kPct);
+    const cy = bdPy(res.price);
+    bdDropLine.setAttribute("x1", cx.toFixed(1));
+    bdDropLine.setAttribute("x2", cx.toFixed(1));
+    bdDropLine.setAttribute("y1", Math.max(BOND_PLOT.yTop, Math.min(BOND_PLOT.yBot, cy)).toFixed(1));
+    bdDropLine.setAttribute("y2", String(BOND_PLOT.yBot));
+    bdCurDot.setAttribute("cx", cx.toFixed(1));
+    bdCurDot.setAttribute("cy", cy.toFixed(1));
+
+    const labelX = Math.max(BOND_PLOT.x0 + 48, Math.min(BOND_PLOT.x1 - 48, cx));
+    const labelY = cy < 48 ? cy + 19 : (cy > BOND_PLOT.yBot - 10 ? BOND_PLOT.yBot - 12 : cy - 11);
+    bdCurLabel.setAttribute("x", labelX.toFixed(1));
+    bdCurLabel.setAttribute("y", labelY.toFixed(1));
+    bdCurLabel.textContent = `${kPct.toFixed(1)}%: ${res.price.toFixed(0)}元`;
+  }
+
+  initBondStatic();
+  [bdF, bdC, bdK, bdN].forEach(el => el.addEventListener("input", updateBond));
+  freqBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      freqBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      bondFreq = Number(btn.dataset.freq);
+      updateBond();
+    });
+  });
+  if (bondResetBtn) {
+    bondResetBtn.addEventListener("click", () => {
+      bdF.value = String(BOND_DEFAULTS.F);
+      bdC.value = String(BOND_DEFAULTS.cPct);
+      bdK.value = String(BOND_DEFAULTS.kPct);
+      bdN.value = String(BOND_DEFAULTS.n);
+      bondFreq = BOND_DEFAULTS.freq;
+      freqBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.freq) === bondFreq));
+      updateBond();
+    });
+  }
+  updateBond();
+
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 3;
+  const QB_STORAGE_KEY = "cfnote_qb_ch3";
+  const QB_REV_TAGS = 2;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "由出租人向承租企业提供租赁设备，并提供设备维修保养和人员培训等的服务性业务，这种租赁形式称为（ ）", "options": {"A": "融资租赁", "B": "经营租赁", "C": "直接租赁", "D": "资本租赁"}, "answer": "B", "analysis": "出租人既提供设备又提供维修保养、人员培训等服务，租赁期满设备收回，属于经营租赁。", "is_revised": false}, {"id": 2, "type": "单选", "stem": "无记名股票中，不记载的内容是（ ）。", "options": {"A": "股票数量", "B": "编号", "C": "发行日期", "D": "股东的名字或名称"}, "answer": "D", "analysis": "无记名股票不记载股东姓名或名称，谁持有股票谁就是股东。", "is_revised": false}, {"id": 3, "type": "单选", "stem": "当一些债务即将到期时，企业虽然有足够的偿债能力，但为了保持现有的资本结构，仍然举新债换旧债。这种筹资的动机是（ ）", "options": {"A": "扩张性筹资动机", "B": "混合性筹资动机", "C": "调整型筹资动机", "D": "创立性筹资动机"}, "answer": "C", "analysis": "举新债换旧债、维持原有资本结构，属于调整型筹资动机。", "is_revised": false}, {"id": 4, "type": "单选", "stem": "采用筹集投入资本方式筹措股权资本的企业不应该是（ ）", "options": {"A": "股份制企业", "B": "国有企业", "C": "集体企业", "D": "合资或合营企业"}, "answer": "A", "analysis": "筹集投入资本（吸收直接投资）适用于非股份制企业，股份制企业通过发行股票筹资。", "is_revised": false}, {"id": 5, "type": "单选", "stem": "融资租赁又称为财务租赁，有时也称为资本租赁。下列各项中不属于融资租赁范围的是（ ）。", "options": {"A": "根据协议，企业将某项资产卖给出租人，再将其租回使用", "B": "由租赁公司融资融物，由企业租入使用", "C": "租赁期满，租赁物一般归还给出租者", "D": "在租赁期间，出租人一般不提供维修设备的服务"}, "answer": "C", "analysis": "融资租赁期满租赁物一般归承租企业所有或留购，而不是归还出租者。", "is_revised": false}, {"id": 6, "type": "单选", "stem": "在股票发行的溢价发行方式下，发行公司获得发行价格超过股票面额的溢价款应列入（ ）。", "options": {"A": "资本公积", "B": "盈余公积", "C": "未分配利润", "D": "营业外收入"}, "answer": "A", "analysis": "溢价发行超过面值部分的溢价款计入资本公积。", "is_revised": false}, {"id": 7, "type": "单选", "stem": "根据我国《证券法》，证券发行注册制的核心要义在于（ ）", "options": {"A": "发行审核由证监会依法独立决定", "B": "发行人的发行行为必须符合法定条件", "C": "强制要求发行人聘请保荐人", "D": "发行审核过程以强制性信息披露为中心"}, "answer": "D", "analysis": "注册制的核心是以强制性信息披露为中心，把发行价值判断交给市场。", "is_revised": false}, {"id": 8, "type": "单选", "stem": "筹集股权资本是企业筹集（ ）", "options": {"A": "长期资本", "B": "短期资本", "C": "债权资本", "D": "以上都不是"}, "answer": "A", "analysis": "股权资本没有到期日，属于长期资本。", "is_revised": false}, {"id": 9, "type": "单选", "stem": "债券发行价格的计算公式为（ ）。", "options": {"A": "∑(t=1→n)年利息/(1+市场利率)^t + 债券面额/(1+市场利率)^n", "B": "∑(t=1→n)年利息/(1+市场利率)^t - 债券面额/(1+市场利率)^n", "C": "∑(t=1→n)年利息/(1+市场利率)^t × 债券面额/(1+市场利率)^n", "D": "∑(t=1→n)年利息/(1+市场利率)^t ÷ 债券面额/(1+市场利率)^n"}, "answer": "A", "analysis": "债券发行价格=各期利息现值之和+到期面值的现值。", "is_revised": false}, {"id": 10, "type": "单选", "stem": "《公司债券发行与交易管理办法》规定了公司公开发行债券的条件，其中不包括（ ）。", "options": {"A": "具备健全且运行良好的组织机构", "B": "最近3年平均可分配利润足以支付公司债券一年的利息", "C": "具有合理的资产负债结构和正常的现金流量", "D": "最近一期末净资产规模不少于250亿元"}, "answer": "D", "analysis": "“最近一期末净资产不少于250亿元”不是公开发行公司债券的条件。", "is_revised": false}, {"id": 11, "type": "单选", "stem": "某公司发行面值1000元，票面利率8%，5年期债券。发行时市场利率为6%。请问：债券会以什么价格发行？", "options": {"A": "高于1000元", "B": "低于1000元", "C": "等于1000元", "D": "以上都不对"}, "answer": "A", "analysis": "票面利率8%高于市场利率6%，债券溢价发行，价格高于面值1000元。", "is_revised": false}, {"id": 12, "type": "单选", "stem": "国内联营企业吸收参与联营的企事业单位各方的投资即形成联营企业资本金，这种资本金属于（ ）", "options": {"A": "国家资本金", "B": "法人资本金", "C": "个人资本金", "D": "外商资本金"}, "answer": "B", "analysis": "联营各方作为法人以其法人财产投资形成的资本金属于法人资本金。", "is_revised": false}, {"id": 13, "type": "单选", "stem": "筹集投入资本时，各国法规大多对（ ）的出资比例做出规定。", "options": {"A": "流动资产", "B": "固定资产", "C": "现金", "D": "无形资产"}, "answer": "D", "analysis": "无形资产比例过高会影响企业偿债能力，各国法规大多对其出资比例作出限制。", "is_revised": false}, {"id": 14, "type": "单选", "stem": "配股权证是确认股东配股权的证书，它按（ ）定向派发，赋予股东以优惠的价格认购发行公司一定份数的新股。", "options": {"A": "优先股的持有比例", "B": "公司债券的持有比例", "C": "公司管理层的级别", "D": "股东的持股比例"}, "answer": "D", "analysis": "配股权证按现有股东的持股比例定向派发。", "is_revised": false}, {"id": 15, "type": "单选", "stem": "根据《公司法》的规定，我国市场上的股票不包括（ ）。", "options": {"A": "记名股票", "B": "无记名股票", "C": "国家股", "D": "个人股"}, "answer": "B", "analysis": "我国《公司法》规定股票为记名股票，不存在无记名股票。", "is_revised": false}, {"id": 16, "type": "单选", "stem": "政府财政资本通常只有（ ）才能利用。", "options": {"A": "外资企业", "B": "民营企业", "C": "国有独资或国有控股企业", "D": "非营利组织"}, "answer": "C", "analysis": "政府财政资本主要投向国有独资或国有控股企业。", "is_revised": false}, {"id": 17, "type": "单选", "stem": "下列筹资方式中，兼具筹资速度快、筹资费用和资本成本低、对企业有较大灵活性等特点的是（ ）。", "options": {"A": "发行股票", "B": "融资租赁", "C": "发行债券", "D": "长期借款"}, "answer": "D", "analysis": "长期借款筹资速度快、筹资费用和资本成本较低、借款弹性大。", "is_revised": false}, {"id": 18, "type": "单选", "stem": "按照国际惯例，银行对借款企业通常都约定一些限制性条款，其中不包括（ ）。", "options": {"A": "一般性限制条款", "B": "附加性限制条款", "C": "例行性限制条款", "D": "特殊性限制条款"}, "answer": "B", "analysis": "长期借款的限制性条款包括一般性、例行性和特殊性限制条款，不包括“附加性限制条款”。", "is_revised": false}, {"id": 19, "type": "单选", "stem": "下列关于直接筹资和间接筹资的说法中，错误的是（ ）。", "options": {"A": "直接筹资是指企业不借助银行等金融机构，直接与资本所有者协商融通资本的一种筹资活动", "B": "间接筹资是指企业借助银行等金融机构融通资本的筹资活动", "C": "相对于间接筹资，直接筹资具有广阔的领域，可利用的筹资渠道和筹资方式比较多", "D": "间接筹资因程序较为繁杂，准备时间较长，故筹资效率较低，筹资费用较高的一种重要方式。"}, "answer": "D", "analysis": "程序繁杂、准备时间长、筹资效率低、费用高是直接筹资的特点；间接筹资程序简单、效率高、费用低。", "is_revised": false}, {"id": 20, "type": "单选", "stem": "在对企业筹集的无形资产估值时，可采用收益现值法的是（ ）", "options": {"A": "专利权", "B": "专有技术", "C": "租赁权", "D": "商誉"}, "answer": "D", "analysis": "商誉没有实物形态和可辨认成本，通常采用收益现值法估值。", "is_revised": false}, {"id": 21, "type": "单选", "stem": "根据《公司法》的规定，发行公司流通在外的债券累计总额不超过公司净资产的（ ）。", "options": {"A": "60%", "B": "无具体要求", "C": "50%", "D": "40%"}, "answer": "D", "analysis": "《公司法》规定累计债券余额不超过公司净资产的40%。", "is_revised": false}, {"id": 22, "type": "单选", "stem": "企业外部筹资的方式很多，但不包括（ ）方式", "options": {"A": "投入资本筹资", "B": "企业留用利润", "C": "发行股票筹资", "D": "长期借款筹资"}, "answer": "B", "analysis": "企业留用利润属于内部筹资，其余三项属于外部筹资。", "is_revised": false}, {"id": 23, "type": "单选", "stem": "证券发行申请未获核准的上市公司，自中国证监会作出不予核准的决定之日起（ ）个月后，可再次提出证券发行申请。", "options": {"A": "1", "B": "3", "C": "6", "D": "12"}, "answer": "C", "analysis": "发行申请未获核准的，自证监会作出不予核准决定之日起6个月后可再次提出申请。", "is_revised": false}, {"id": 24, "type": "多选", "stem": "根据《公司法》的规定，公司债券募集办法中应当载明的主要事项有（ ）。", "options": {"A": "发行公司名称", "B": "债券募集资金的用途", "C": "债券总额和债券的票面金额", "D": "债券利率的确定方式", "E": "还本付息的期限和方式"}, "answer": "ABCDE", "analysis": "公司债券募集办法应载明公司名称、募集资金用途、债券总额和票面金额、利率确定方式、还本付息期限和方式等事项。", "is_revised": false}, {"id": 25, "type": "多选", "stem": "筹集投入资本，（ ）应该采用一定的方法重新估值。", "options": {"A": "存货", "B": "无形资产", "C": "固定资产", "D": "应收账款", "E": "现金"}, "answer": "ABC", "analysis": "投入资本时，存货、固定资产、无形资产等实物和无形资产需要重新评估作价；现金按实际金额，应收账款按账面价值。", "is_revised": false}, {"id": 26, "type": "多选", "stem": "企业的长期筹资渠道包括（ ）。", "options": {"A": "政府财政资本", "B": "银行信贷资本", "C": "非银行金融机构", "D": "其他法人资本", "E": "民间资本"}, "answer": "ABCDE", "analysis": "长期筹资渠道包括政府财政资本、银行信贷资本、非银行金融机构资本、其他法人资本、民间资本等。", "is_revised": false}, {"id": 27, "type": "多选", "stem": "下列哪些科目属于长期债务性资本？", "options": {"A": "长期借款", "B": "应付债券", "C": "预计负债", "D": "租赁负债", "E": "递延收益", "F": "应付票据", "G": "合同负债", "H": "长期应付款"}, "answer": "ABDH", "analysis": "长期借款、应付债券、租赁负债、长期应付款属于长期债务资本；预计负债、递延收益、应付票据、合同负债不属于。", "is_revised": false}, {"id": 28, "type": "多选", "stem": "下列表述中，符合股票含义的有（ ）。", "options": {"A": "股票是有价证券", "B": "股票是物权凭证", "C": "股票是书面凭证", "D": "股票是债权凭证", "E": "股票是所有权凭证"}, "answer": "ACE", "analysis": "股票是证明股东所持股份的凭证，是有价证券、书面凭证和所有权凭证，不是物权凭证或债权凭证。", "is_revised": false}, {"id": 29, "type": "多选", "stem": "优先股按具体权利的不同，还可以进一步分为（ ）。", "options": {"A": "累积优先股和非累积优先股", "B": "参与优先股和非参与优先股", "C": "有表决权优先股和无表决权优先股", "D": "可转换优先股和不可转换优先股", "E": "可赎回优先股和不可赎回优先股"}, "answer": "ABCDE", "analysis": "优先股按累积、参与、表决权、转换、赎回等具体权利不同可分为以上五类。", "is_revised": false}, {"id": 30, "type": "多选", "stem": "企业借款应具备的基本条件为（ ）。", "options": {"A": "企业经营的合法性", "B": "企业经营的独立性", "C": "企业具有一定数量的自有资金", "D": "企业在银行开立基本账户", "E": "企业有按期还本付息的能力"}, "answer": "ABCDE", "analysis": "借款企业应具备经营合法、独立经营、有一定自有资金、在银行开立基本账户、有还本付息能力等条件。", "is_revised": false}, {"id": 31, "type": "多选", "stem": "普通股的特点包括（ ）。", "options": {"A": "普通股股东享有公司的经营管理权", "B": "公司解散清算时，普通股股东对公司剩余财产的请求权位于优先股之后", "C": "普通股股利分配在优先股之后进行，并依公司盈利情况而定", "D": "普通股一般不允许转让", "E": "公司增发新股时，普通股股东具有认购优先权，可以优先认购公司所发行的股票"}, "answer": "ABCE", "analysis": "普通股股东享有经营管理权、股利和剩余财产分配在优先股之后、增发新股时有优先认购权；普通股可以依法转让，D错。", "is_revised": false}, {"id": 32, "type": "多选", "stem": "筹集投入资本的具体形式有（ ）。", "options": {"A": "发行股票投资", "B": "吸收国家投资", "C": "吸收法人投资", "D": "吸收个人投资", "E": "吸收外商投资"}, "answer": "BCDE", "analysis": "筹集投入资本的具体形式包括吸收国家、法人、个人和外商投资；发行股票是与投入资本并列的另一种股权筹资方式。", "is_revised": false}, {"id": 33, "type": "多选", "stem": "股票按发行对象和上市地区的不同，可以分为（ ）。", "options": {"A": "A股", "B": "ST股", "C": "B股", "D": "N股", "E": "H股"}, "answer": "ACDE", "analysis": "按发行对象和上市地区分为A股、B股、H股、N股等；ST是特别处理标志，不是股票分类。", "is_revised": false}, {"id": 34, "type": "多选", "stem": "《上海证券交易所股票上市规则》和《深圳证券交易所股票上市规则》规定，股份有限公司申请首次公开发行股票并在主板上市，应当符合的条件包括（ ）。", "options": {"A": "发行后的股本总额不低于5000万元", "B": "公开发行的股份达到公司股份总数的25%以上，公司股本总额超过4亿元的，公开发行股份的比例为10%以上", "C": "最近1年净利润不低于6000万元", "D": "最近1年营业收入不低于3亿元", "E": "预计市值不低于人民币30亿元"}, "answer": "AB", "analysis": "主板上市要求发行后股本总额不低于5000万元，公开发行股份达25%以上（股本超4亿元的为10%以上）；C、D、E不是主板条件。", "is_revised": false}, {"id": 35, "type": "多选", "stem": "股票按股东权利和义务的不同可分为（ ）。", "options": {"A": "始发股", "B": "新股", "C": "普通股", "D": "优先股", "E": "法人股"}, "answer": "CD", "analysis": "按股东权利和义务不同分为普通股和优先股。", "is_revised": false}, {"id": 36, "type": "多选", "stem": "我国股票的发行程序主要包括（ ）。", "options": {"A": "公司董事会应当依法作出相关决议", "B": "公司股东大会就发行股票作出相关决定", "C": "公司申请公开发行股票或者非公开发行新股，应当由保荐人保荐，并向中国证监会申报", "D": "中国证监会依照相关程序审核发行证券的申请", "E": "自中国证监会核准发行之日起，公司应在6个月内发行证券"}, "answer": "ABCDE", "analysis": "我国股票发行程序包括董事会决议、股东大会决定、保荐申报、证监会审核、核准后6个月内发行等环节。", "is_revised": false}, {"id": 37, "type": "多选", "stem": "筹集投入资本，投资者的投资形式包括（ ）。", "options": {"A": "现金", "B": "有价证券", "C": "流动资产", "D": "固定资产", "E": "无形资产"}, "answer": "ACDE", "analysis": "投入资本的投资形式包括现金、流动资产、固定资产和无形资产等实物及无形资产；有价证券一般不能作为出资。", "is_revised": false}, {"id": 38, "type": "多选", "stem": "债券上市给发行公司和投资者带来的好处包括（ ）。", "options": {"A": "上市债券因其符合一定的标准，信用度较高，能卖较好的价格", "B": "债券上市有利于提高发行公司的知名度", "C": "上市债券成交速度快，变现能力强，更易于吸引投资者", "D": "上市债券的偿还风险更低", "E": "上市债券交易便利，成交价格比较合理，有利于公平筹资和投资"}, "answer": "ABCE", "analysis": "债券上市可提高信用度与发行价格、提升知名度、增强变现能力、使成交价格更合理；上市本身不降低偿还风险，D错。", "is_revised": false}, {"id": 39, "type": "多选", "stem": "企业偿还贷款的方式通常有（ ）。", "options": {"A": "到期一次偿还", "B": "定期偿还相等份额的本金，即在到期日之前定期偿还相同的金额，至贷款到期日还清全部本金", "C": "分批偿还，每批金额不等，便于企业灵活安排", "D": "展期一次偿还本息和", "E": "以上方式都可以"}, "answer": "ABC", "analysis": "偿还贷款通常有到期一次偿还、定期等额偿还、分批不等额偿还三种方式；展期是特殊安排，E错。", "is_revised": false}, {"id": 40, "type": "多选", "stem": "融资租赁租金的支付方式有（ ）。", "options": {"A": "按支付间隔期，分为年付、半年付、季付和月付", "B": "按在期初和期末支付，分为先付和后付", "C": "按支付次数，分为到期一次支付和租期内分次支付租金", "D": "按是否预付和延付，分为预付租金和延付租金", "E": "按每次是否等额支付，分为等额支付和不等额支付"}, "answer": "ABCDE", "analysis": "租金可按支付间隔期、期初期末、支付次数、是否预付延付、是否等额等方式分类。", "is_revised": false}, {"id": 41, "type": "多选", "stem": "长期借款的分类有（ ）。", "options": {"A": "按提供贷款的机构，分为政策性银行贷款、商业性银行贷款和其他金融机构贷款", "B": "按有无抵押品作担保，分为担保贷款和信用贷款", "C": "按贷款偿还的先后顺序，分为普通贷款和优先贷款", "D": "按贷款的用途，分为基本建设贷款、更新改造贷款、科研开发和新产品试制贷款", "E": "按贷款行业，分为工业贷款、农业贷款和商业贷款"}, "answer": "ABD", "analysis": "长期借款按提供贷款的机构、有无担保、贷款用途分类；按偿还先后分普通贷款和优先贷款、按行业分类不是教材分类。", "is_revised": false}, {"id": 42, "type": "多选", "stem": "融资租赁业务的程序主要有（ ）。", "options": {"A": "选择租赁公司", "B": "办理租赁委托", "C": "签订租赁合同", "D": "办理验货、付款与保险", "E": "支付租金"}, "answer": "ABCDE", "analysis": "融资租赁程序包括选择租赁公司、办理委托、签订合同、验货付款保险、支付租金（还有期满处理）。", "is_revised": false}, {"id": 43, "type": "多选", "stem": "企业需要长期资本的主要原因有（ ）。", "options": {"A": "构建固定资产", "B": "取得无形资产", "C": "支付职工的月工资", "D": "垫支长期流动资产等", "E": "开展长期投资"}, "answer": "ABDE", "analysis": "长期资本用于购建固定资产、取得无形资产、垫支长期流动资产、开展长期投资；支付月工资属短期资本用途。", "is_revised": false}, {"id": 44, "type": "多选", "stem": "与股票相比，债券的特点包括（ ）。", "options": {"A": "债券代表一种债权关系", "B": "债券的求偿权优先于股票", "C": "债券持有人无权参与企业决策", "D": "债券投资的风险小于股票", "E": "可转换债券按规定可转换为股票"}, "answer": "ABCDE", "analysis": "债券是债权凭证、求偿优先于股票、持有人不参与决策、风险小于股票，可转换债券还可转为股票。", "is_revised": false}, {"id": 45, "type": "多选", "stem": "《公司法》等法规规定了股票发行定价的原则要求，主要有（ ）。", "options": {"A": "同次发行的股票，每股发行价格应当相同", "B": "任何单位或个人所认购的股份，每股应当支付相同的价款", "C": "股票发行价格可以按票面金额，也可以超过票面金额，但不得低于票面金额", "D": "以超过票面金额为股票发行价格的，须经国务院证券管理部门批准", "E": "发行股票的企业都可以自行决定发行价格"}, "answer": "ABC", "analysis": "同次发行同价、同股同价、不得低于票面金额；溢价发行所得溢价计入资本公积。现行《公司法》已取消“溢价发行须经国务院证券管理部门批准”的规定，D不选；发行价格不能由企业自行随意决定，E错。【修订】D原按旧《公司法》列为正确，现删除；答案由A、B、C、D改为A、B、C。", "is_revised": true}, {"id": 46, "type": "判断", "stem": "抵押债券还可按抵押品的先后担保顺序分为第一抵押债券和第二抵押债券。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "抵押债券按抵押品担保先后顺序可分为第一抵押债券和第二抵押债券。", "is_revised": false}, {"id": 47, "type": "判断", "stem": "筹集投入资本也可以通过发行股票的方式取得。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "筹集投入资本（吸收直接投资）是非股份制企业筹措自有资本的基本形式；股份有限公司通过发行股票筹集股权资本，二者是并列的不同股权筹资方式，不能把发行股票归入“筹集投入资本”。【修订】原答案“对”与同章第4、51、55题及课件口径冲突，改为“错”。", "is_revised": true}, {"id": 48, "type": "判断", "stem": "上市公司发行证券，应当由证券公司承销。上市公司董事会决议提前确定全部发行对象的，可以由上市公司自行销售。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "上市公司发行证券原则上由证券公司承销，但董事会决议提前确定全部发行对象的可以自行销售。", "is_revised": false}, {"id": 49, "type": "判断", "stem": "对于股东而言，优先股比普通股有更优厚的回报，有更大的吸引力。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "优先股股利固定、风险较小但收益有限，对追求高收益的股东未必更有吸引力。", "is_revised": false}, {"id": 50, "type": "判断", "stem": "杠杆租赁中的出租人也是借款人，他既收取租金又偿付债务，从这个角度看，杠杆租赁与直接租赁是不同的。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "杠杆租赁中出租人只出部分资金，其余以设备抵押借款，既是出租人又是借款人，与直接租赁不同。", "is_revised": false}, {"id": 51, "type": "判断", "stem": "筹集投入资本是非股份制企业筹措自有资本的一种基本形式。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "筹集投入资本是非股份制企业筹措自有资本的基本形式。", "is_revised": false}, {"id": 52, "type": "判断", "stem": "资本是企业经营和投资活动的一种基本要素，是企业创建和生存发展的一个必要条件。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "资本是企业创建、生存和发展的必要条件。", "is_revised": false}, {"id": 53, "type": "判断", "stem": "当其他条件相同时，债券期限越长，债券的发行价格就可能越低；反之，发行价格就可能越高。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "期限越长，到期面值折现的现值越低，发行价格越低。", "is_revised": false}, {"id": 54, "type": "判断", "stem": "永续债偿还顺序在发行人普通债务、次级债务之后，股权资本之前。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "永续债清偿顺序位于普通债务和次级债务之后、股权资本之前。", "is_revised": false}, {"id": 55, "type": "判断", "stem": "所有企业都可以采用筹集投入资本的形式筹措自有资本。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "筹集投入资本主要适用于非股份制企业，并非所有企业都可采用。", "is_revised": false}, {"id": 56, "type": "判断", "stem": "股份公司无论面对什么样的财务状况，争取早日上市交易都是正确的选择。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "上市要综合权衡成本、信息披露和控股权等，并非任何财务状况下上市都是正确选择。", "is_revised": false}, {"id": 57, "type": "判断", "stem": "在我国，股票发行价格既可以按票面金额确定，也可以按超过票面金额或低于票面金额的价格确定。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股票发行价格可按票面金额或超过票面金额确定，但不得低于票面金额。", "is_revised": false}, {"id": 58, "type": "判断", "stem": "我国的B股股票仅供外国和我国港、澳、台地区的投资者购买，我国境内的个人、法人投资者目前无法购买。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "B股最初仅供境外投资者购买，2001年后境内居民也可用外币买卖B股。", "is_revised": false}, {"id": 59, "type": "判断", "stem": "在世界范围内，公司注册资本制度的模式主要有三种：实缴资本制、授权资本制和折中资本制。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "注册资本制度主要有实缴资本制、授权资本制和折中资本制三种。", "is_revised": false}, {"id": 60, "type": "判断", "stem": "一般情况下，长期借款无论是资本成本还是筹资费用都较股票、债券低。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "长期借款利息可税前扣除、无需发行费用，资本成本和筹资费用一般低于股票和债券。", "is_revised": false}, {"id": 61, "type": "判断", "stem": "发行股票是所有公司制企业筹措自有资本的基本方式。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "只有股份有限公司才能发行股票，并非所有公司制企业都能发行股票。", "is_revised": false}, {"id": 62, "type": "判断", "stem": "股票发行价格如果过低，可能加大投资者的风险，增大承销机构的发行风险和发行难度，抑制投资者的认购热情。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "发行价格过高才会抑制认购热情、加大承销风险；发行价格过低则可能损害原有股东利益和公司筹资额。", "is_revised": false}, {"id": 63, "type": "判断", "stem": "发行公司债券所筹集到的资金，公司不得随心所欲地使用，必须按审批机关批准的用途使用，不得用于弥补亏损和非生产性支出。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公司债券募集资金必须按核准用途使用，不得用于弥补亏损和非生产性支出。", "is_revised": false}, {"id": 64, "type": "判断", "stem": "长期认股权证的认股期限通常持续几年，有的是永久性的。短期认股权证的认股期限比较短，一般在90天以内。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "长期认股权证期限可达数年甚至永久，短期认股权证一般在90天以内。", "is_revised": false}, {"id": 65, "type": "判断", "stem": "融资租赁合同期满时，承租企业根据合同约定，可以对设备续租、退还或留购。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "融资租赁期满承租企业可按合同续租、退还或留购。", "is_revised": false}, {"id": 66, "type": "判断", "stem": "股票按发行时间的先后可分为始发股和新股，两者的股东权利和义务都是一样的。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "始发股和新股只是发行时间不同，股东权利义务相同。", "is_revised": false}, {"id": 67, "type": "判断", "stem": "一般来说，债券的市场利率越高，债券的发行价格越低；反之，发行价格就可能越高。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "市场利率越高，债券现金流现值越低，发行价格越低。", "is_revised": false}, {"id": 68, "type": "判断", "stem": "优先股和可转换债务既具有债务筹资性质，又具有股权筹资性质。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "优先股和可转换债券兼具债务与股权双重性质，属于混合证券。", "is_revised": false}, {"id": 69, "type": "判断", "stem": "借款合同应依法签订，它属于商业合约，不具有法律约束力。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "借款合同依法签订后具有法律约束力。", "is_revised": false}, {"id": 70, "type": "判断", "stem": "筹集国家的投入资本主要是通过国家银行获取贷款。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "国家投入资本主要通过财政拨款、国家投资等形式，而不是通过国家银行贷款。", "is_revised": false}, {"id": 71, "type": "判断", "stem": "发行认股权证是上市公司的一种特殊筹资手段，其主要功能是辅助公司的股权性筹资，但不可以直接筹措现金。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "认股权证主要功能是辅助股权性筹资，本身不能直接筹集现金。", "is_revised": false}, {"id": 72, "type": "判断", "stem": "债券的发行价格与股票的发行价格一样，只允许平价或溢价发行，不允许折价发行。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "债券可以折价、平价或溢价发行，股票才不允许折价发行。", "is_revised": false}, {"id": 73, "type": "判断", "stem": "在改革开放的条件下，国外以及我国香港、澳门和台湾地区的投资者持有的资本亦可加以吸收，从而形成外商投资企业的筹资渠道。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "境外及港澳台投资者资本可形成外商投资企业筹资渠道。", "is_revised": false}, {"id": 74, "type": "判断", "stem": "处于扩张期、具有良好发展前景的企业通常会产生调整性筹资动机。例如，企业产品供不应求，需要增加市场供应。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "产品供不应求、扩大市场供应属于扩张性筹资动机，不是调整性筹资动机。", "is_revised": false}, {"id": 75, "type": "判断", "stem": "融资租赁实际上就是由租赁公司筹资购物，由承租企业租入并支付租金。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "融资租赁就是租赁公司筹资购买设备，再租给承租企业使用并收取租金。", "is_revised": false}, {"id": 76, "type": "判断", "stem": "凡我国企业均可以发行公司债券。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "发行公司债券须符合《公司法》《证券法》规定的条件，不是所有企业都能发行。", "is_revised": false}, {"id": 77, "type": "判断", "stem": "处于成长期的企业面临资本短缺时，大多选择内部筹资以减少筹资费用。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "成长期企业资金需求大且内部积累有限，多选择外部筹资。", "is_revised": false}, {"id": 78, "type": "判断", "stem": "公司一般采用公募方式发行债券，即通过承销团将债券发售给投资者。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公司债券一般采用公募方式，通过承销团发售给投资者。", "is_revised": false}, {"id": 79, "type": "判断", "stem": "融资租赁的固定资产视为企业自有固定资产管理，因此，这种筹资方式必然会影响企业的资本结构。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "融资租赁租入固定资产视同自有资产管理，同时形成长期应付款，会影响资本结构。", "is_revised": false}, {"id": 80, "type": "判断", "stem": "根据我国有关法规制度，企业的股权资本由投入资本（或股本）、资本公积和未分配利润三部分组成。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "股权资本由投入资本（股本）、资本公积、盈余公积和未分配利润构成，题目漏了盈余公积。", "is_revised": false}, {"id": 81, "type": "判断", "stem": "在我国，非银行金融机构主要有租赁公司、保险公司、企业集团的财务公司以及信托投资公司、证券公司。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "非银行金融机构包括租赁公司、保险公司、财务公司、信托投资公司、证券公司等。", "is_revised": false}, {"id": 82, "type": "简答", "stem": "试说明融资租赁的特点。", "options": {}, "answer": "融资租赁特点：①租赁期较长，一般接近资产使用寿命；②租赁期满资产一般归承租企业所有或留购；③出租人一般不提供维修保养服务；④租金较高，租赁合同一般不可撤销。", "analysis": "抓住“期长、期满归承租方、不提供维护、不可撤销”四点。", "is_revised": false}, {"id": 83, "type": "简答", "stem": "试说明如何作出股票上市的决策。", "options": {}, "answer": "股票上市决策要考虑：上市是否符合公司发展战略；上市时机是否成熟；上市地点和板块选择；发行价格和发行规模；上市成本与收益权衡；公司控制权是否会被稀释等。", "analysis": "从“要不要上、何时上、在哪上、怎么上、代价收益”五方面组织答案。", "is_revised": false}, {"id": 84, "type": "简答", "stem": "试分析长期筹资的动机。", "options": {}, "answer": "长期筹资动机：创立性筹资动机（新建企业）；扩张性筹资动机（扩大经营规模）；调整性筹资动机（调整资本结构、举新债还旧债）；混合性筹资动机（既扩张又调整）。", "analysis": "四种动机可记成“创、扩、调、混”。", "is_revised": false}, {"id": 85, "type": "简答", "stem": "试说明股票上市对公司的利弊。", "options": {}, "answer": "利：便于筹集大量资金；提高股票流动性和知名度；便于确定公司价值，利于并购和股权激励；促使公司规范治理。弊：上市成本高；信息披露增加经营压力；控制权分散；股价波动影响公司声誉和再融资。", "analysis": "利在“筹资、流动性、知名度、治理”，弊在“成本、披露、控制权、股价”。", "is_revised": false}, {"id": 86, "type": "简答", "stem": "试说明普通股票发行的定价方式。", "options": {}, "answer": "普通股定价方式主要有：议价法（发行人与承销商协商定价）、竞价法（投资者竞价确定价格）、净资产倍率法、市盈率法等；我国现行新股定价主要采用询价制度，由网下机构投资者询价和市场询价确定发行价格。", "analysis": "答出议价、竞价、市盈率等定价方法，并提一句我国询价制度。", "is_revised": false}, {"id": 87, "type": "简答", "stem": "试说明长期筹资的原则。", "options": {}, "answer": "长期筹资原则：规模适度原则（筹资量与需求量匹配）；结构合理原则（保持合理资本结构）；成本效益原则（降低资本成本）；时机得当原则；来源合法原则（依法筹资）。", "analysis": "五个原则按“量、结构、成本、时机、合法”记忆。", "is_revised": false}, {"id": 88, "type": "简答", "stem": "试说明优先股的特点。", "options": {}, "answer": "优先股特点：①优先分配股利，股利通常固定；②优先分配剩余财产；③表决权受到限制，一般不参与公司经营管理；④风险小于普通股、大于债券；⑤属于混合性证券；⑥股利一般不能税前扣除；⑦通常有赎回、转换等条款。", "analysis": "一句话“两优先、一受限、混合性质”。", "is_revised": false}, {"id": 89, "type": "简答", "stem": "试说明经营租赁的特点。", "options": {}, "answer": "经营租赁特点：①租赁期较短，一般短于资产使用寿命；②出租人负责维修保养；③租赁合同可提前解除；④租赁期满设备一般退还出租人；⑤租金相对较高，租金可进入当期费用税前扣除。", "analysis": "与融资租赁对比记忆：期短、可解除、出租人维修、期满退还。", "is_revised": false}, {"id": 90, "type": "简答", "stem": "试说明银行借款的信用条件。", "options": {}, "answer": "银行借款信用条件：①信贷额度（授信额度）；②周转信用协议（具有法律约束力，需支付协议费）；③补偿性余额（按借款额一定比例留存银行）；④借款抵押；⑤其他条件（如要求提供财务报表、限制股利分派等）。", "analysis": "核心是“额度、周转协议、补偿性余额、抵押、其他限制”。", "is_revised": false}, {"id": 91, "type": "简答", "stem": "简述普通股筹资的优缺点。", "options": {}, "answer": "优点：①没有固定到期日，无需偿还本金；②没有固定股利负担；③增强公司资信和举债能力；④筹资风险相对较小；⑤容易吸收资金。缺点：①资本成本较高；②分散公司控制权；③可能稀释原有股东收益；④信息披露和监管要求高。", "analysis": "优点围绕“无还本付息压力、增强信用”，缺点围绕“成本高、稀释控制权”。", "is_revised": false}, {"id": 92, "type": "简答", "stem": "试说明直接筹资和间接筹资的区别。", "options": {}, "answer": "直接筹资：企业不通过银行等金融机构，直接与资本所有者协商筹资（如发行股票、债券），领域广、方式多、程序较复杂、费用较高。间接筹资：通过银行等金融机构筹资（如银行借款、融资租赁），程序简单、效率高、费用较低，但筹资领域和方式受限。", "analysis": "按“是否借助金融机构、领域方式、程序费用、效率”四方面对比。", "is_revised": false}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+
+  let state = {
+    answers: {},     // qid -> { chosen: "A" | "AD" | "self", correct: true|false }
+    flagged: {},     // qid -> true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {
+      // Ignore offline file:// localStorage restrictions gracefully
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz"; // "quiz" | "memo"
+  const multiDraft = {};  // qid -> Set of chosen option keys
+  const subjOpen = {};    // qid -> true
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtText(str) {
+    return escHtml(str).replace(/\r?\n/g, "<br>");
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") {
+      return chosen === getJudgeLetter(q);
+    }
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    const done = ansKeys.length;
+    let objDone = 0, objOk = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++;
+        if (rec.correct) objOk++;
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML =
+      `已做 <strong>${done} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) {
+        typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+      }
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterType = btn.dataset.type;
+        renderAll();
+      });
+    });
+    document.getElementById("qbRevBtn").addEventListener("click", () => {
+      onlyRevised = !onlyRevised;
+      renderAll();
+    });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => {
+      onlyFlagged = !onlyFlagged;
+      renderAll();
+    });
+
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) {
+      badges += `<span class="badge badge-rev">【修订】</span>`;
+    }
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded
+        ? new Set(String(rec.chosen || "").toUpperCase().split(""))
+        : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) {
+          if (correctLetters.has(k)) cls += " correct";
+        } else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) {
+          cls += " selected";
+        }
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span>` +
+          `</div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button>` +
+          `</div>`;
+      }
+    } else {
+      // Subjective: 简答 / 计算
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) {
+        bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      }
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button>` +
+        `</div>`;
+    }
+
+    // Feedback / Analysis
+    let fbCls = "qb-feedback";
+    if (showAns) fbCls += " show";
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const fbHtml = `<div class="${fbCls}">` +
+      `<div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div>` +
+      `<div>${fmtText(q.analysis || "暂无解析")}</div>` +
+      `</div>`;
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head">` +
+      `<div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button>` +
+      `</div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      bodyHtml + fbHtml + `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    // Bind option clicks
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    // Bind multi submit
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) {
+          alert("请先至少勾选一个选项再提交核对。");
+          return;
+        }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind redo
+    listEl.querySelectorAll("[data-redo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.redo);
+        delete state.answers[qid];
+        delete multiDraft[qid];
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind subjective toggle
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.toggleSubj);
+        subjOpen[qid] = !subjOpen[qid];
+        renderAll();
+      });
+    });
+
+    // Bind self-rating (已掌握 / 待二刷)
+    listEl.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.rate);
+        const ok = btn.dataset.val === "ok";
+        state.answers[qid] = { chosen: "self", correct: ok };
+        if (ok) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind manual flag button
+    listEl.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.flag);
+        if (state.flagged[qid]) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+  }
+
+  // Mode toggle
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+
+  // Reset progress with confirmation
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Dual tab switch
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  // Init
+  loadState();
+  updateStats();
+  renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+<div class="cf-kbd-pop" id="cfKbdPop" data-cf-ux="kbd-help">
+  <div class="cf-kbd-pop-title"><span>题库快捷键</span><button type="button" class="cf-kbd-pop-close" id="cfKbdClose">ESC</button></div>
+  <div class="cf-kbd-row"><span>选择选项（判断 1/A=对，2/B=错）</span><span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="cf-kbd-row"><span>展开 / 收起当前题解析</span><span><kbd>Space</kbd></span></div>
+  <div class="cf-kbd-row"><span>提交多选 / 跳至下一题</span><span><kbd>Enter</kbd></span></div>
+  <div class="cf-kbd-row"><span>上一题 / 下一题</span><span><kbd>K</kbd>/<kbd>J</kbd> · <kbd>↑</kbd>/<kbd>↓</kbd></span></div>
+  <div class="cf-kbd-row"><span>开关此帮助</span><span><kbd>?</kbd></span></div>
+</div>
+<script data-cf-ux="kbd">
+(function () {
+  var listEl = document.getElementById("qbList");
+  var popEl = document.getElementById("cfKbdPop");
+  var closeBtn = document.getElementById("cfKbdClose");
+  if (!listEl) return;
+
+  var focusedId = null;
+
+  function getCards() {
+    return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card"));
+  }
+
+  function applyFocus(scroll) {
+    var cards = getCards();
+    if (!cards.length) return null;
+    var target = null;
+    if (focusedId) {
+      target = cards.find(function (c) { return c.id === focusedId; }) || null;
+    }
+    if (!target) {
+      target = cards[0];
+      focusedId = target.id;
+    }
+    cards.forEach(function (c) { c.classList.toggle("cf-kbd-focus", c === target); });
+    if (scroll) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return target;
+  }
+
+  function stepFocus(delta) {
+    var cards = getCards();
+    if (!cards.length) return;
+    var idx = cards.findIndex(function (c) { return c.id === focusedId; });
+    if (idx === -1) idx = 0;
+    else idx = Math.max(0, Math.min(cards.length - 1, idx + delta));
+    focusedId = cards[idx].id;
+    applyFocus(true);
+  }
+
+  listEl.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (!card) return;
+    focusedId = card.id;
+    applyFocus(false);
+  });
+
+  if (typeof MutationObserver === "function") {
+    var obs = new MutationObserver(function () {
+      if (document.body.classList.contains("mode-qb")) applyFocus(false);
+    });
+    obs.observe(listEl, { childList: true });
+  }
+
+  if (closeBtn && popEl) {
+    closeBtn.addEventListener("click", function () { popEl.classList.remove("open"); });
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("mode-qb")) return;
+    var active = document.activeElement;
+    var tag = active && active.tagName ? active.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (active && active.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Escape") {
+      if (popEl && popEl.classList.contains("open")) {
+        popEl.classList.remove("open");
+        e.preventDefault();
+      }
+      return;
+    }
+    if (e.key === "?") {
+      if (popEl) { e.preventDefault(); popEl.classList.toggle("open"); }
+      return;
+    }
+
+    var cards = getCards();
+    if (!cards.length) return;
+    var card = applyFocus(false);
+    if (!card) return;
+    var k = e.key.toLowerCase();
+
+    if (k === "j" || e.key === "ArrowDown") {
+      e.preventDefault();
+      stepFocus(1);
+      return;
+    }
+    if (k === "k" || e.key === "ArrowUp") {
+      e.preventDefault();
+      stepFocus(-1);
+      return;
+    }
+    if (e.key === " ") {
+      e.preventDefault();
+      var subjBtn = card.querySelector("[data-toggle-subj]");
+      if (subjBtn) {
+        subjBtn.click();
+      } else {
+        var fb = card.querySelector(".qb-feedback");
+        if (fb) fb.classList.toggle("show");
+      }
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var multiBtn = card.querySelector("[data-submit-multi]");
+      if (multiBtn && card.querySelector(".qb-opt.selected")) {
+        multiBtn.click();
+      } else {
+        stepFocus(1);
+      }
+      return;
+    }
+
+    var numMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+    var letter = numMap[k] || (["a", "b", "c", "d"].indexOf(k) !== -1 ? k.toUpperCase() : null);
+    if (letter) {
+      var opts = Array.prototype.slice.call(card.querySelectorAll(".qb-opt:not(:disabled)"));
+      if (!opts.length) return;
+      var target = null;
+      if (opts.length === 2) {
+        // True / False alignment by actual option label
+        if (letter === "A") target = opts.find(function (b) { return /对|正确/.test(b.textContent); }) || opts[0];
+        if (letter === "B") target = opts.find(function (b) { return /错|错误/.test(b.textContent); }) || opts[1];
+      } else {
+        target = opts.find(function (b) { return b.dataset.opt === letter; }) || null;
+      }
+      if (target) {
+        e.preventDefault();
+        target.click();
+      }
+    }
+  });
+})();
+</script>
+<script data-cf-pwa="sw">
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4章 资本结构决策 · 交互版复习笔记</title>
+<style>
+/* ============================================================================
+ * C.F. Note — Warm Paper Editorial Theme (Reusable Skin for Chapters 1–7)
+ * Refined v3:
+ *   - Claude DESIGN.md warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & compound/annuity slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Compound / Annuity Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover {
+  color: var(--ink, #141413);
+}
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links {
+  display: none;
+}
+body.mode-qb #tabPanelNotes {
+  display: none;
+}
+#tabPanelQB {
+  display: none;
+}
+body.mode-qb #tabPanelQB {
+  display: block;
+}
+
+/* QB Main Container (aligned to 820px reading column) */
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle {
+  font-size: 13.5px;
+  color: var(--muted, #6c6a64);
+}
+
+/* Filter & Control Bar */
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-chip.active {
+  background: var(--ink, #141413);
+  border-color: var(--ink, #141413);
+  color: var(--canvas, #faf9f5);
+}
+.qb-chip.chip-accent.active {
+  background: var(--primary, #cc785c);
+  border-color: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-chip.chip-rev.active {
+  background: var(--accent-success, #467353);
+  border-color: var(--accent-success, #467353);
+  color: #ffffff;
+}
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active {
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+}
+.qb-stats-line {
+  font-size: 13px;
+  color: var(--body, #3d3d3a);
+  font-variant-numeric: tabular-nums;
+}
+.qb-stats-line strong {
+  color: var(--ink, #141413);
+  font-weight: 600;
+}
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover {
+  border-color: var(--accent-error, #9c4242);
+  color: var(--accent-error, #9c4242);
+}
+
+/* Question Cards */
+.qb-card {
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+  padding: 22px 0 24px;
+}
+.qb-card:last-child {
+  border-bottom: none;
+}
+.qb-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.qb-qid {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem {
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong, #252523);
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+/* Dynamic Options List */
+.qb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.06));
+}
+.qb-opt-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #6c6a64);
+  min-width: 18px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.qb-opt.selected {
+  border-color: var(--primary, #cc785c);
+  background: var(--primary-tint, rgba(204, 120, 92, 0.08));
+  color: var(--ink, #141413);
+}
+.qb-opt.selected .qb-opt-key {
+  color: var(--primary-active, #a9583e);
+}
+.qb-opt.correct {
+  border-color: #467353;
+  background: #f2f7f3;
+  color: #1f3d28;
+}
+.qb-opt.correct .qb-opt-key {
+  color: #467353;
+}
+.qb-opt.wrong {
+  border-color: #9c4242;
+  background: #fbf3f3;
+  color: #5e2222;
+}
+.qb-opt.wrong .qb-opt-key {
+  color: #9c4242;
+}
+.qb-opt:disabled {
+  cursor: default;
+}
+
+/* Multi & Subjective Actions */
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover {
+  background: var(--primary-active, #a9583e);
+  border-color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover {
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+.qb-btn-sub.active-ok {
+  background: #f2f7f3;
+  border-color: #467353;
+  color: #2c5238;
+}
+.qb-btn-sub.active-bad {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+}
+
+/* Feedback & Analysis Panel */
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show {
+  display: block;
+}
+.qb-feedback.ok {
+  border-left-color: #467353;
+}
+.qb-feedback.bad {
+  border-left-color: #9c4242;
+}
+.qb-ans-line {
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 5px;
+}
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+}
+/* === QB-INJECT-STYLE-END === */
+
+/* cf-sig-beria */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.cf-sig-colophon {
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-left: auto;
+  line-height: 1.85;
+}
+@media print {
+  footer.cf-sig-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cf-sig-colophon {
+    display: inline !important;
+    opacity: 1 !important;
+    color: #666666 !important;
+  }
+}
+
+/* cf-back-index */
+.topbar-inner {
+  gap: 12px;
+}
+.topbar-inner .brand {
+  margin-right: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  margin-right: 0;
+  border-right: 1px solid var(--hairline);
+  background: none;
+  border-radius: 0;
+  transition: color 0.16s ease;
+}
+.back-index-link:hover {
+  color: var(--primary);
+}
+.topbar .nav-links {
+  gap: 1px;
+}
+.topbar .nav-links a {
+  padding: 5px 6px;
+}
+@media (max-width: 720px) {
+  .topbar-inner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .topbar-inner .brand {
+    font-size: 12.5px;
+  }
+  .back-index-link {
+    font-size: 12px;
+    padding: 3px 8px 3px 0;
+  }
+}
+@media print {
+  .back-index-link {
+    display: none !important;
+  }
+}
+
+/* cf-qb-ux */
+#qbList .qb-card {
+  padding-left: 14px;
+  padding-right: 12px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-left: 2px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#qbList .qb-card.cf-kbd-focus {
+  border-left-color: var(--primary, #cc785c);
+  background: rgba(204, 120, 92, 0.035);
+}
+.cf-kbd-hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-soft, #8e8b82);
+  letter-spacing: 0.02em;
+}
+.cf-kbd-pop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: none;
+  width: min(300px, calc(100vw - 40px));
+  background: rgba(250, 249, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+  font-size: 12.5px;
+  color: var(--body, #3d3d3a);
+}
+.cf-kbd-pop.open { display: block; }
+.cf-kbd-pop-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 8px;
+}
+.cf-kbd-pop-close {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: none;
+  color: var(--muted, #6c6a64);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.cf-kbd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--hairline-soft, #ebe6df);
+}
+.cf-kbd-row:last-child { border-bottom: none; }
+.cf-kbd-pop kbd {
+  font-family: var(--font-mono, Consolas, monospace);
+  font-size: 11px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 3px;
+  padding: 0 5px;
+  color: var(--ink, #141413);
+}
+@media (max-width: 720px) {
+  .cf-kbd-hint, .cf-kbd-pop { display: none !important; }
+}
+@media print {
+  .cf-kbd-hint, .cf-kbd-pop { display: none !important; }
+  #qbList .qb-card.cf-kbd-focus { background: none !important; border-left-color: transparent !important; }
+}
+</style>
+<meta name="author" content="Beria">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-index-link" data-cf-back="index" href="./index.html" title="返回总目录（需与 index.html 放在同一文件夹）">← 目录</a>
+    <div class="brand">C.F. Note · <span>第 4 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(87)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">鸟瞰</a>
+      <a href="#stats">考情</a>
+      <a href="#concepts">概念与杠杆</a>
+      <a href="#flowchart">决策流</a>
+      <a href="#formulas">公式表</a>
+      <a href="#pitfalls">避坑</a>
+      <a href="#practice">真题</a>
+      <a href="#appendix">勘误</a>
+    </nav>
+  </div>
+</header>
+
+<div id="tabPanelNotes">
+<main class="container">
+
+  <section class="hero">
+    <h1>第 4 章　资本结构决策</h1>
+    <div class="hero-meta">财务管理 · 第 4 章 · 87 题统计 / 16 条公式可点击练题 / 1 题【修订】</div>
+    <p>本页以修订版题库 <strong>财务管理第四章题库（修订版）</strong> 为主要依据，结合课件《4 资本结构决策》反补 3 处缺失公式（个别通式、DOL、DFL）并重排打散表格；内置固定坐标轴的 DOL / DFL / DTL 杠杆试算对比图与 12 道典型真题折叠卡（含 Q37 修订）。</p>
+  </section>
+
+
+  <section class="section-card section-wide" id="mindmap">
+    <h2><span class="sec-num">00</span>章节鸟瞰（知识框架）</h2>
+    <div class="mindmap-grid">
+      <div class="mm-root">第 4 章 资本结构决策 — 87 题 · 1 题【修订】 · 16 条可点击公式</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>资本成本与理论基础</span><span class="mm-count">45 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">1. 资本成本测算与 BP / WACC（28 题）</div>
+          <ul class="mm-list">
+            <li>个别资本成本通式 [补全]：用资费 ÷ 净筹资额</li>
+            <li>债务成本（借款 / 债券）：乘 (1−T) 抵税</li>
+            <li>权益成本（优先股 / CAPM / DGM / 留存收益 F=0）</li>
+            <li>综合成本 WACC 与筹资突破点 BP = 限额 ÷ 权重</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">2. 理论演进、价值基础与结构调整（17 题）</div>
+          <ul class="mm-list">
+            <li>早期三大理论：净收益 / 净经营收益 / 传统折中</li>
+            <li>MM 无税无关与有税税盾、权衡理论最优区间</li>
+            <li>账面 / 市场 / 目标价值基础与存量 / 增量 / 减量调整</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title"><span>杠杆效应与决策方法</span><span class="mm-count">42 题</span></div>
+        <div class="mm-group">
+          <div class="mm-gname">3. 杠杆利益与风险（18 题）</div>
+          <ul class="mm-list">
+            <li>营业杠杆 DOL [补全]（固定经营成本 F 驱动）</li>
+            <li>财务杠杆 DFL [补全]（固定利息 I 驱动，无债 = 1）</li>
+            <li>联合杠杆 DTL = DOL × DFL（总风险放大器）</li>
+          </ul>
+        </div>
+        <div class="mm-group">
+          <div class="mm-gname">4. 资本结构决策三大方法（24 题）</div>
+          <ul class="mm-list">
+            <li>资本成本比较法：WACC 最小化</li>
+            <li>每股收益分析法：EBIT-EPS 无差别点</li>
+            <li>公司价值比较法：V = B + S 最大化</li>
+            <li>永续自由现金流联动：V = FCFF ÷ WACC（Q1）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="stats">
+    <h2><span class="sec-num">01</span>高频考点与题型分布（87 题统计）</h2>
+    <h3>1.1 题库题型分布（共 87 题，无独立计算大题）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题型</th><th class="center">题号范围</th><th class="center">题量</th><th class="center">占比</th><th>考查特征</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单选题</strong></td><td class="center">1–41</td><td class="center">41</td><td class="center">47.1%</td><td>债务/股权资本成本计算、DOL/DFL/DTL 测算、突破点 BP</td></tr>
+          <tr><td><strong>多选题</strong></td><td class="center">42–63</td><td class="center">22</td><td class="center">25.3%</td><td><strong>全部 22 题均为 5 选项（A–E）</strong>；方法优缺点、费用归类、MM 假设</td></tr>
+          <tr><td><strong>判断题</strong></td><td class="center">64–79</td><td class="center">16</td><td class="center">18.4%</td><td>利息抵税/股利不抵税、机会成本属性、理论正反陷阱</td></tr>
+          <tr><td><strong>简答题</strong></td><td class="center">80–87</td><td class="center">8</td><td class="center">9.2%</td><td>广义/狭义区别、价值基础、EPS 法与价值比较法原理</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.2 核心考点频次与星级</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>核心考点</th><th class="center">题数</th><th class="center">占比</th><th class="center">星级</th><th>代表题号</th></tr></thead>
+        <tbody>
+          <tr><td>资本成本测算与 BP / WACC</td><td class="center">28</td><td class="center">32.2%</td><td class="center stars">★★★★★</td><td>Q11、Q23、Q26、Q29、Q34、Q54、Q73、Q75</td></tr>
+          <tr><td>资本结构决策三大方法（WACC / EPS / 价值法）</td><td class="center">24</td><td class="center">27.6%</td><td class="center stars">★★★★★</td><td>Q1、Q2、Q15、Q31、Q42、Q49、Q74、Q80、Q83</td></tr>
+          <tr><td>杠杆效应与风险（DOL / DFL / DTL）</td><td class="center">18</td><td class="center">20.7%</td><td class="center stars">★★★★★</td><td>Q5、Q19、Q24、Q27、Q30、Q37（修订）、Q62</td></tr>
+          <tr><td>资本结构理论、价值基础与结构调整</td><td class="center">17</td><td class="center">19.5%</td><td class="center stars">★★★★☆</td><td>Q4、Q13、Q20、Q55、Q59、Q61、Q65、Q82</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>1.3 本章题库 <span class="badge badge-rev">【修订】</span> 题目速览（1 题 / 1 处）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="center">题号</th><th class="center">题型</th><th>修订内容</th><th>修正后正确结论</th></tr></thead>
+        <tbody>
+          <tr><td class="center"><strong>Q37</strong></td><td class="center">单选</td><td>原题干税后利润 300 万元与数据矛盾</td><td>改为 <strong>371.25 万元</strong>（(600−105)×0.75），DFL = 600÷495 ≈ <strong>1.21</strong>（选 B）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-card" id="concepts">
+    <h2><span class="sec-num">02</span>核心概念与框架</h2>
+
+    <h3>2.1 各类筹资来源资本成本与抵税属性</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>筹资方式</th><th class="center">抵税</th><th class="center">筹资费 F</th><th class="center">相对成本</th><th>核心计算提示</th></tr></thead>
+        <tbody>
+          <tr><td><strong>长期借款</strong></td><td class="center">可抵税</td><td class="center">较低</td><td class="center">最低</td><td>乘 (1−T) 享税盾（Q11、Q38）</td></tr>
+          <tr><td><strong>长期债券</strong></td><td class="center">可抵税</td><td class="center">适中</td><td class="center">次低</td><td>分子用面值利息，分母用实际发行价（Q26）</td></tr>
+          <tr><td><strong>优先股</strong></td><td class="center">不抵税</td><td class="center">有</td><td class="center">中等</td><td>股息税后发放，绝不乘 (1−T)（Q23、Q75）</td></tr>
+          <tr><td><strong>留存收益</strong></td><td class="center">不抵税</td><td class="center"><strong>F = 0</strong></td><td class="center">较高</td><td>内部机会成本，免筹资费（Q35）</td></tr>
+          <tr><td><strong>新发普通股</strong></td><td class="center">不抵税</td><td class="center">较高</td><td class="center"><strong>最高</strong></td><td>风险最高 + 需承担发行费（Q14、Q29）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>债务资本成本永远低于股权，靠的是“双buff”：① 债权人排在前面受偿、风险低；② 利息能税前扣除，相当于国家帮企业报销了一部分利息，而股利一分钱税都不能抵。</p>
+    </div>
+
+    <h3>2.2 营业风险 vs 财务风险及三大杠杆联动</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>杠杆</th><th>驱动成本</th><th>衡量风险</th><th>主公式 [补全]</th><th>关键规律</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DOL</strong></td><td>固定经营成本 F</td><td>经营风险</td><td>MC ÷ EBIT</td><td>F/V 大则上升；P/Q 大则下降（Q24、Q62）</td></tr>
+          <tr><td><strong>DFL</strong></td><td>固定利息 I</td><td>财务风险</td><td>EBIT ÷ (EBIT−I)</td><td>无债无优先股时 DFL = 1（Q19）</td></tr>
+          <tr><td><strong>DTL</strong></td><td>F 与 I 叠加</td><td>总风险</td><td>DOL × DFL</td><td>销量变 1%，EPS 同向变 DTL%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><span class="callout-title">高频坑提醒 · </span>资本成本率是投资者要求的<strong>必要报酬率（机会成本）</strong>，不是企业账面实际支付的钱（Q73）；且用资费用（利息/股利）与筹资费用（手续费/律师费/注册费）切勿混为一谈（Q54）。</p>
+    </div>
+
+    <h3>2.3 资本结构理论演进对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>理论</th><th>核心观点</th><th>最优资本结构</th><th>关键结论 / 公式</th></tr></thead>
+        <tbody>
+          <tr><td><strong>净收益理论</strong></td><td>债务与股权成本均固定不变</td><td>100% 负债</td><td>忽略高负债财务风险（Q65 反说陷阱）</td></tr>
+          <tr><td><strong>净经营收益理论</strong></td><td>WACC 固定不变</td><td><strong>不存在</strong>最优结构</td><td>债务低成本被股权成本上升完全抵消（Q71）</td></tr>
+          <tr><td><strong>传统折中理论</strong></td><td>适度负债降 WACC，过度抬升风险</td><td>存在最优区间</td><td>早期两种极端观点的折中（Q59）</td></tr>
+          <tr><td><strong>MM 理论（无税）</strong></td><td>企业价值与资本结构无关</td><td>无关（V<sub>L</sub> = V<sub>U</sub>）</td><td>r<sub>s</sub> = r<sub>0</sub> + (r<sub>0</sub>−r<sub>B</sub>)(B/S)（Q13、Q61）</td></tr>
+          <tr><td><strong>修正 MM（有税）</strong></td><td>利息税盾增加企业价值</td><td>理论上 100% 负债</td><td>V<sub>L</sub> = V<sub>U</sub> + T<sub>c</sub> × B [补全]</td></tr>
+          <tr><td><strong>权衡理论</strong></td><td>权衡税盾收益与财务困境/代理成本</td><td>边际税盾 = 边际困境成本</td><td>企业价值随负债率“先升后降”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="svg-wrap" style="margin:20px 0;">
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <rect x="0" y="0" width="760" height="280" fill="#ffffff"/>
+        <line x1="70" y1="230" x2="710" y2="230" stroke="#3d3d3a" stroke-width="1.8"/>
+        <line x1="70" y1="230" x2="70" y2="30" stroke="#3d3d3a" stroke-width="1.8"/>
+        <text x="716" y="234" font-size="12" fill="#3d3d3a">负债比例 B/V</text>
+        <text x="64" y="22" font-size="12" fill="#3d3d3a" text-anchor="middle">企业价值 V</text>
+        <line x1="70" y1="175" x2="680" y2="175" stroke="#c8bfb4" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <text x="684" y="179" font-size="11" fill="#6c6a64">VU (无税 MM)</text>
+        <line x1="70" y1="175" x2="640" y2="52" stroke="#8e8b82" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <text x="644" y="56" font-size="11" fill="#6c6a64">VU + T·B (有税 MM)</text>
+        <path d="M70,175 Q280,82 400,98 T670,210" fill="none" stroke="#cc785c" stroke-width="2.6"/>
+        <line x1="362" y1="100" x2="362" y2="230" stroke="#cc785c" stroke-width="1.4" stroke-dasharray="4,4"/>
+        <circle cx="362" cy="100" r="5" fill="#cc785c"/>
+        <rect x="296" y="64" width="132" height="24" rx="5" fill="#f5f0e8" stroke="#cc785c" stroke-width="1"/>
+        <text x="362" y="80" font-size="11.5" font-weight="600" fill="#a9583e" text-anchor="middle">最优资本结构点</text>
+        <text x="362" y="248" font-size="11" fill="#a9583e" text-anchor="middle">边际税盾 = 边际困境成本</text>
+        <text x="230" y="138" font-size="11" fill="#3d3d3a">税盾占主导（升）</text>
+        <text x="488" y="148" font-size="11" fill="#6c6a64">困境成本占主导（降）</text>
+        <text x="580" y="218" font-size="11" fill="#a9583e">权衡理论实际价值</text>
+      </svg>
+    </div>
+
+    <div class="callout callout-idea">
+      <p><span class="callout-title">人话理解 · </span>把资本结构想成“吃辣椒加饭”——适度借债像加点辣（利用税盾省税、放大 EPS），借太狠会“辣到胃穿孔”（困境成本飙升），中间那个既香又不伤胃的峰值就是最优资本结构。</p>
+    </div>
+
+    <h3>2.4 三大资本结构决策方法对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比较维度</th><th>资本成本比较法</th><th>每股收益分析法 (EPS)</th><th>公司价值比较法</th></tr></thead>
+        <tbody>
+          <tr><td><strong>核心目标</strong></td><td>WACC 最小化</td><td>每股收益（EPS）最大化</td><td>总价值 V = B + S 最大化</td></tr>
+          <tr><td><strong>主要优点</strong></td><td>测算简单、直观筛选</td><td>直观反映股东当期收益</td><td>理论最完善，兼顾成本与风险</td></tr>
+          <tr><td><strong>主要缺点</strong></td><td>忽视财务风险差异</td><td>未全面考虑风险与整体价值</td><td>模型复杂，参数难精确量化</td></tr>
+          <tr><td><strong>适用场景</strong></td><td>规模较小、结构简单企业</td><td>注重当期回报的上市公司</td><td>大型上市公司重大重组融资</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <p><span class="callout-title">核心结论 · </span>高 <strong>DOL</strong>（重资产自动化工厂）的企业经营波动已经很大，筹资时应控制低 <strong>DFL</strong>，避免固定经营成本与固定利息叠加引爆总风险。</p>
+    </div>
+
+    <!-- INTERACTIVE SANDBOX: LEVERAGE DOL / DFL / DTL + FIXED-AXIS BAR SVG -->
+    <div class="sandbox" id="levSandbox">
+      <div class="sandbox-head">
+        <div>
+          <div class="sandbox-title">杠杆效应 DOL / DFL / DTL 试算滑块 + 固定坐标对比图</div>
+          <div class="sandbox-sub">拖动参数观察哪项成本在放大波动（默认“飞跃”公司：DOL=2.67、DFL=1.50、DTL=4.00；纵轴固定 0–10×，虚线标出默认值）</div>
+        </div>
+        <button type="button" id="lvResetBtn" style="padding:3px 10px;border:1px solid #d8d0c5;border-radius:6px;background:#faf9f5;color:#3d3d3a;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;">重置默认</button>
+      </div>
+      <div class="sandbox-controls" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="ctrl-item">
+          <label for="lvQ"><span>产销量 Q</span><span class="ctrl-val" id="lvQVal">10,000 件</span></label>
+          <input type="range" id="lvQ" min="4000" max="25000" step="500" value="10000">
+        </div>
+        <div class="ctrl-item">
+          <label for="lvCM"><span>单位边际贡献 p−v</span><span class="ctrl-val" id="lvCMVal">80 元</span></label>
+          <input type="range" id="lvCM" min="30" max="150" step="5" value="80">
+        </div>
+        <div class="ctrl-item">
+          <label for="lvF"><span>固定经营成本 F</span><span class="ctrl-val" id="lvFVal">500,000 元</span></label>
+          <input type="range" id="lvF" min="100000" max="900000" step="20000" value="500000">
+        </div>
+        <div class="ctrl-item">
+          <label for="lvI"><span>固定利息费用 I</span><span class="ctrl-val" id="lvIVal">100,000 元</span></label>
+          <input type="range" id="lvI" min="0" max="400000" step="10000" value="100000">
+        </div>
+      </div>
+      <div class="sandbox-results">
+        <div class="res-box">
+          <div class="res-label">息税前利润 EBIT</div>
+          <div class="res-num" id="lvEBIT">—</div>
+          <div class="res-note" id="lvMC">MC = —</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">营业杠杆 DOL</div>
+          <div class="res-num" id="lvDOL">—</div>
+          <div class="res-note">固定成本 F 驱动</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">财务杠杆 DFL</div>
+          <div class="res-num" id="lvDFL">—</div>
+          <div class="res-note">固定利息 I 驱动</div>
+        </div>
+        <div class="res-box res-accent">
+          <div class="res-label">联合杠杆 DTL</div>
+          <div class="res-num" id="lvDTL">—</div>
+          <div class="res-note">DOL × DFL</div>
+        </div>
+      </div>
+      <div class="svg-wrap" style="margin:14px 0 8px;padding:10px;">
+        <svg id="levSvg" viewBox="0 0 680 206" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <defs>
+            <clipPath id="levBarClip">
+              <rect x="64" y="20" width="580" height="148"/>
+            </clipPath>
+          </defs>
+          <rect x="0" y="0" width="680" height="206" fill="#ffffff"/>
+          <g id="levGrid"></g>
+          <g clip-path="url(#levBarClip)">
+            <rect id="lvBarDOL" x="128" y="168" width="90" height="0" rx="4" fill="#6c6a64"/>
+            <rect id="lvBarDFL" x="309" y="168" width="90" height="0" rx="4" fill="#9b6b2f"/>
+            <rect id="lvBarDTL" x="490" y="168" width="90" height="0" rx="4" fill="#cc785c"/>
+            <line id="lvBaseDOL" x1="120" y1="128.5" x2="226" y2="128.5" stroke="#3d3d3a" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line id="lvBaseDFL" x1="301" y1="145.8" x2="407" y2="145.8" stroke="#3d3d3a" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line id="lvBaseDTL" x1="482" y1="108.8" x2="588" y2="108.8" stroke="#3d3d3a" stroke-width="1.3" stroke-dasharray="4,3"/>
+          </g>
+          <line x1="64" y1="168" x2="644" y2="168" stroke="#3d3d3a" stroke-width="1.3"/>
+          <line x1="64" y1="20" x2="64" y2="168" stroke="#3d3d3a" stroke-width="1.3"/>
+          <text x="64" y="14" font-size="10.5" fill="#3d3d3a" text-anchor="middle">倍数 (×)</text>
+          <text x="173" y="186" font-size="11.5" font-weight="600" fill="#3d3d3a" text-anchor="middle">营业杠杆 DOL</text>
+          <text x="354" y="186" font-size="11.5" font-weight="600" fill="#3d3d3a" text-anchor="middle">财务杠杆 DFL</text>
+          <text x="535" y="186" font-size="11.5" font-weight="600" fill="#a9583e" text-anchor="middle">联合杠杆 DTL</text>
+          <text id="lvValDOL" x="173" y="162" font-size="11" font-weight="600" fill="#3d3d3a" text-anchor="middle"></text>
+          <text id="lvValDFL" x="354" y="162" font-size="11" font-weight="600" fill="#9b6b2f" text-anchor="middle"></text>
+          <text id="lvValDTL" x="535" y="162" font-size="11" font-weight="600" fill="#a9583e" text-anchor="middle"></text>
+          <text x="640" y="200" font-size="9.8" fill="#8e8b82" text-anchor="end">--- 虚线 = 默认值基准（2.67 / 1.50 / 4.00）</text>
+        </svg>
+      </div>
+      <div class="sandbox-footnote" id="lvHint">—</div>
+    </div>
+  </section>
+
+  <section class="section-card" id="flowchart">
+    <h2><span class="sec-num">03</span>解题导航（看到题目怎么选公式）</h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+        <defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c6a64"/></marker></defs>
+        <rect x="20" y="135" width="160" height="62" rx="10" fill="#181715"/>
+        <text x="100" y="162" font-size="13" font-weight="600" fill="#faf9f5" text-anchor="middle">第 4 章计算题</text>
+        <text x="100" y="182" font-size="11" fill="#d8d0c5" text-anchor="middle">先判断考哪一类？</text>
+        <path d="M180,152 L250,62 L290,62" fill="none" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <path d="M180,166 L290,166" fill="none" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <path d="M180,180 L250,270 L290,270" fill="none" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <rect x="290" y="20" width="210" height="84" rx="10" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.6"/>
+        <text x="395" y="45" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">求资本成本 / BP</text>
+        <text x="395" y="67" font-size="11" fill="#3d3d3a" text-anchor="middle">债：乘 (1−T) 享税盾</text>
+        <text x="395" y="86" font-size="11" fill="#3d3d3a" text-anchor="middle">股：不抵税，留存收益 F=0</text>
+        <line x1="500" y1="62" x2="560" y2="62" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <rect x="560" y="20" width="335" height="84" rx="10" fill="#faf9f5" stroke="#e6dfd8" stroke-width="1.6"/>
+        <text x="578" y="46" font-size="11.5" fill="#141413">• 借款/债券：面值利息×(1−T) ÷ 发行净价</text>
+        <text x="578" y="67" font-size="11.5" fill="#141413">• 普通股：CAPM 或 D₁/[P₀(1−F)] + g</text>
+        <text x="578" y="88" font-size="11.5" fill="#a9583e">• WACC = ΣKᵢWᵢ；突破点 BP = 限额 ÷ 权重</text>
+        <rect x="290" y="124" width="210" height="84" rx="10" fill="#f5f0e8" stroke="#cc785c" stroke-width="1.8"/>
+        <text x="395" y="149" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">求杠杆系数 / 变动率</text>
+        <text x="395" y="171" font-size="11" fill="#3d3d3a" text-anchor="middle">先算 MC、EBIT、EBT</text>
+        <text x="395" y="190" font-size="11" fill="#a9583e" text-anchor="middle">（无债时 DFL = 1）</text>
+        <line x1="500" y1="166" x2="560" y2="166" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <rect x="560" y="124" width="335" height="84" rx="10" fill="#faf9f5" stroke="#e6dfd8" stroke-width="1.6"/>
+        <text x="578" y="150" font-size="11.5" fill="#141413">• DOL = MC ÷ EBIT（衡量经营风险）</text>
+        <text x="578" y="171" font-size="11.5" fill="#141413">• DFL = EBIT ÷ (EBIT − I)（衡量财务风险）</text>
+        <text x="578" y="192" font-size="11.5" fill="#a9583e">• DTL = DOL × DFL = MC ÷ (EBIT − I)</text>
+        <rect x="290" y="228" width="210" height="84" rx="10" fill="#f5f0e8" stroke="#d8d0c5" stroke-width="1.6"/>
+        <text x="395" y="253" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">选最优资本结构</text>
+        <text x="395" y="275" font-size="11" fill="#3d3d3a" text-anchor="middle">比成本 / 比 EPS / 比总价值</text>
+        <text x="395" y="294" font-size="11" fill="#6c6a64" text-anchor="middle">看题干指定方法</text>
+        <line x1="500" y1="270" x2="560" y2="270" stroke="#6c6a64" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <rect x="560" y="228" width="335" height="84" rx="10" fill="#faf9f5" stroke="#e6dfd8" stroke-width="1.6"/>
+        <text x="578" y="254" font-size="11.5" fill="#141413">• 成本法：选 WACC 最低</text>
+        <text x="578" y="275" font-size="11.5" fill="#141413">• EPS 法：预计 EBIT &gt; 无差别点选债，否则选股</text>
+        <text x="578" y="296" font-size="11.5" fill="#a9583e">• 价值法：选 V = B + S 最大（WACC 最低）</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section-card section-wide" id="formulas">
+    <div class="section-head-row">
+      <h2><span class="sec-num">04</span>核心公式速查表（16 条 · 点击任意公式弹例题）</h2>
+      <button type="button" class="btn-mask" id="maskToggleBtn" aria-pressed="false">遮盖公式自测</button>
+    </div>
+    <div class="mask-status">默写模式已开启：单击模糊的公式格可临时揭晓核对，点击公式名称列仍可弹出例题窗口。</div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">提示</span>
+      <span>点击下方任意一条公式行，都会弹出一个全新的生活化 <span class="badge badge-demo">[自编演示题]</span> 弹窗，按 <code>ESC</code> 或点击遮罩层可关闭。</span>
+    </div>
+
+    <h3>4.1 资本成本测算公式（9 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>公式名称</th><th>标准公式</th><th>等价变形 / 说明</th><th>适用场景</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="k_base" role="button" tabindex="0" aria-label="查看个别资本成本通式例题">
+              <td class="col-name">
+                <div class="fname">个别资本成本通式 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i> = <span class="frac"><span class="num"><i>D</i></span><span class="den"><i>P</i> − <i>f</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num"><i>D</i></span><span class="den"><i>P</i>(1 − <i>F</i>)</span></span></span></td>
+              <td class="col-desc"><i>D</i>=年用资费，<i>P</i>=筹资总额，<i>f</i>=筹资费额，<i>F</i>=费率（课件 L152–157 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_loan" role="button" tabindex="0" aria-label="查看长期借款资本成本例题">
+              <td class="col-name">
+                <div class="fname">长期借款资本成本</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>L</i></sub> = <span class="frac"><span class="num"><i>I</i>(1 − <i>T</i>)</span><span class="den"><i>L</i>(1 − <i>F</i><sub><i>L</i></sub>)</span></span></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num"><i>R</i><sub><i>L</i></sub>(1 − <i>T</i>)</span><span class="den">1 − <i>F</i><sub><i>L</i></sub></span></span></span></td>
+              <td class="col-desc">利息税前扣除享税盾（Q11、Q38）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_bond" role="button" tabindex="0" aria-label="查看长期债券资本成本例题">
+              <td class="col-name">
+                <div class="fname">长期债券资本成本</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>b</i></sub> = <span class="frac"><span class="num"><i>I</i>(1 − <i>T</i>)</span><span class="den"><i>B</i><sub>0</sub>(1 − <i>F</i><sub><i>b</i></sub>)</span></span></span></td>
+              <td class="col-alt"><span class="m">分子用<strong>面值利息</strong>；分母用<strong>发行价</strong></span></td>
+              <td class="col-desc">溢价/折价发行时口径分离必考（Q26）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_pref" role="button" tabindex="0" aria-label="查看优先股资本成本例题">
+              <td class="col-name">
+                <div class="fname">优先股资本成本</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>p</i></sub> = <span class="frac"><span class="num"><i>D</i><sub><i>p</i></sub></span><span class="den"><i>P</i><sub><i>p</i></sub>(1 − <i>F</i><sub><i>p</i></sub>)</span></span></span></td>
+              <td class="col-alt"><span class="m">股息<strong>不能抵税</strong>，不乘 (1−<i>T</i>)</span></td>
+              <td class="col-desc">固定股息不可抵税（Q23、Q75）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_capm" role="button" tabindex="0" aria-label="查看普通股成本（CAPM）例题">
+              <td class="col-name">
+                <div class="fname">普通股成本（CAPM）</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>s</i></sub> = <i>R</i><sub><i>f</i></sub> + <i>β</i>·(<i>R</i><sub><i>m</i></sub> − <i>R</i><sub><i>f</i></sub>)</span></td>
+              <td class="col-alt"><span class="m">不考虑筹资费，常用于留存收益</span></td>
+              <td class="col-desc">资本资产定价模型估算股权成本</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_dgm" role="button" tabindex="0" aria-label="查看普通股成本（股利增长）例题">
+              <td class="col-name">
+                <div class="fname">普通股成本（股利增长）</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>s</i></sub> = <span class="frac"><span class="num"><i>D</i><sub>1</sub></span><span class="den"><i>P</i><sub>0</sub>(1 − <i>F</i>)</span></span> + <i>g</i></span></td>
+              <td class="col-alt"><span class="m"><i>D</i><sub>1</sub> = <i>D</i><sub>0</sub>(1 + <i>g</i>)</span></td>
+              <td class="col-desc">区分刚发股利 D₀ 与预期 D₁（Q29、Q33）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="k_re" role="button" tabindex="0" aria-label="查看留存收益资本成本例题">
+              <td class="col-name">
+                <div class="fname">留存收益资本成本 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>e</i></sub> = <span class="frac"><span class="num"><i>D</i><sub>1</sub></span><span class="den"><i>P</i><sub>0</sub></span></span> + <i>g</i></span></td>
+              <td class="col-alt"><span class="m">或 CAPM；<strong>无筹资费 F = 0</strong></span></td>
+              <td class="col-desc">内部留存利润的机会成本（Q35）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="wacc" role="button" tabindex="0" aria-label="查看加权平均资本成本（WACC）例题">
+              <td class="col-name">
+                <div class="fname">加权平均资本成本（WACC）</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>K</i><sub><i>w</i></sub> = ∑ (<i>K</i><sub><i>i</i></sub> · <i>W</i><sub><i>i</i></sub>)</span></td>
+              <td class="col-alt"><span class="m"><i>K</i><sub><i>b</i></sub>(1−<i>T</i>)(<i>B/V</i>) + <i>K</i><sub><i>s</i></sub>(<i>S/V</i>)</span></td>
+              <td class="col-desc">资本结构整体综合成本（Q8、Q56、Q68）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="bp" role="button" tabindex="0" aria-label="查看筹资突破点（BP）例题">
+              <td class="col-name">
+                <div class="fname">筹资突破点（BP）</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>BP</i><sub><i>i</i></sub> = <span class="frac"><span class="num"><i>TF</i><sub><i>i</i></sub></span><span class="den"><i>W</i><sub><i>i</i></sub></span></span></span></td>
+              <td class="col-alt"><span class="m">某方式限额 ÷ 目标权重</span></td>
+              <td class="col-desc">边际资本成本 MCC 跳涨临界点（Q34）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.2 杠杆系数公式（3 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>公式名称</th><th>标准公式</th><th>等价变形 / 说明</th><th>适用场景</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="dol" role="button" tabindex="0" aria-label="查看营业杠杆系数（DOL）例题">
+              <td class="col-name">
+                <div class="fname">营业杠杆系数（DOL） <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>DOL</i> = <span class="frac"><span class="num"><i>Q</i>(<i>P</i> − <i>V</i>)</span><span class="den"><i>Q</i>(<i>P</i> − <i>V</i>) − <i>F</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num"><i>MC</i></span><span class="den"><i>EBIT</i></span></span> = <span class="frac"><span class="num">Δ<i>EBIT</i>/<i>EBIT</i></span><span class="den">Δ<i>Q</i>/<i>Q</i></span></span></span></td>
+              <td class="col-desc">衡量经营风险，源于固定成本 <i>F</i>（课件 L487–505 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="dfl" role="button" tabindex="0" aria-label="查看财务杠杆系数（DFL）例题">
+              <td class="col-name">
+                <div class="fname">财务杠杆系数（DFL） <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>DFL</i> = <span class="frac"><span class="num"><i>EBIT</i></span><span class="den"><i>EBIT</i> − <i>I</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num">Δ<i>EPS</i>/<i>EPS</i></span><span class="den">Δ<i>EBIT</i>/<i>EBIT</i></span></span>；无债 = 1</span></td>
+              <td class="col-desc">衡量财务风险，源于固定利息 <i>I</i>（课件 L586–599 缺）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="dtl" role="button" tabindex="0" aria-label="查看联合杠杆系数（DTL）例题">
+              <td class="col-name">
+                <div class="fname">联合杠杆系数（DTL）</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>DTL</i> = <i>DOL</i> × <i>DFL</i></span></td>
+              <td class="col-alt"><span class="m"><span class="frac"><span class="num"><i>MC</i></span><span class="den"><i>EBIT</i> − <i>I</i></span></span> = <span class="frac"><span class="num">Δ<i>EPS</i>/<i>EPS</i></span><span class="den">Δ<i>Q</i>/<i>Q</i></span></span></span></td>
+              <td class="col-desc">衡量企业总风险（Q5、Q45、Q57）</td>
+            </tr>
+    </tbody></table></div>
+
+    <h3>4.3 资本结构决策与估值公式（4 条）</h3>
+    <div class="table-wrap"><table><thead><tr><th>公式名称</th><th>标准公式</th><th>等价变形 / 说明</th><th>适用场景</th></tr></thead><tbody>
+
+            <tr class="formula-row" data-fid="ebit_eps" role="button" tabindex="0" aria-label="查看EPS 无差别点方程例题">
+              <td class="col-name">
+                <div class="fname">EPS 无差别点方程</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><span class="frac"><span class="num">(<i>EBIT</i>−<i>I</i><sub>1</sub>)(1−<i>T</i>)</span><span class="den"><i>N</i><sub>1</sub></span></span> = <span class="frac"><span class="num">(<i>EBIT</i>−<i>I</i><sub>2</sub>)(1−<i>T</i>)</span><span class="den"><i>N</i><sub>2</sub></span></span></span></td>
+              <td class="col-alt"><span class="m">无优先股时可约去 (1−<i>T</i>)</span></td>
+              <td class="col-desc">预计 EBIT &gt; 无差别点选债，否则选股（Q15、Q31）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="val_comp" role="button" tabindex="0" aria-label="查看公司价值比较法例题">
+              <td class="col-name">
+                <div class="fname">公司价值比较法</div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>V</i> = <i>B</i> + <i>S</i></span></td>
+              <td class="col-alt"><span class="m"><i>S</i> = <span class="frac"><span class="num">(<i>EBIT</i> − <i>I</i>)(1 − <i>T</i>)</span><span class="den"><i>K</i><sub><i>s</i></sub></span></span></span></td>
+              <td class="col-desc">选总价值 V 最大（且 WACC 最低）方案（Q2、Q74）</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="mm_tax" role="button" tabindex="0" aria-label="查看修正 MM 有税企业价值例题">
+              <td class="col-name">
+                <div class="fname">修正 MM 有税企业价值 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>V</i><sub><i>L</i></sub> = <i>V</i><sub><i>U</i></sub> + <i>T</i><sub><i>c</i></sub> · <i>B</i></span></td>
+              <td class="col-alt"><span class="m">税盾现值 = <i>T</i><sub><i>c</i></sub> × 永久债务 <i>B</i></span></td>
+              <td class="col-desc">考虑企业所得税后的杠杆企业理论价值</td>
+            </tr>
+
+            <tr class="formula-row" data-fid="fcff_v" role="button" tabindex="0" aria-label="查看永续自由现金流估值例题">
+              <td class="col-name">
+                <div class="fname">永续自由现金流估值 <span class="badge badge-sup">[补全]</span></div>
+                <span class="click-pill">点击看例题 →</span>
+              </td>
+              <td class="col-formula"><span class="m"><i>V</i> = <span class="frac"><span class="num"><i>FCFF</i></span><span class="den"><i>WACC</i></span></span></span></td>
+              <td class="col-alt"><span class="m"><i>FCFF</i> 恒定时，<i>WACC</i> 越低价值越高</span></td>
+              <td class="col-desc">直接对应题库 Q1 企业价值增量测算</td>
+            </tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="section-card" id="pitfalls">
+    <h2><span class="sec-num">05</span>高频避坑指南</h2>
+    <div class="callout callout-warn"><p><strong>高频坑 1：抵税只属于债务，不属于股权！</strong>借款/债券利息乘 (1−T)，优先股与普通股股利绝不乘 (1−T)（Q67、Q79）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 2：溢/折价债券分子分母口径分离！</strong>分子按面值×票面利率，分母按实际发行价（Q26）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 3：DGM 模型区分 D₀ 与 D₁！</strong>“刚刚支付”是 D₀，必须先乘 (1+g)（Q29）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 4：资本成本率是机会成本！</strong>不是企业实际支付的成本率（Q73）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 5：DOL 变动方向别记反！</strong>F、V 越大 → DOL 越大；P、Q 越大 → DOL 越小；无债无优先股 DFL = 1（Q19、Q24、Q62）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 6：EPS 法目标不是股东财富最大！</strong>它追求的是每股收益（会计指标）最大化（Q42、Q78）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 7：早期理论正反陷阱！</strong>净收益观点主张“高负债提价值”（Q65）；净营业收益观点主张“无关”（Q71）。</p></div>
+    <div class="callout callout-warn"><p><strong>高频坑 8：存量 / 增量 / 减量调整！</strong>债转股、增发还债属存量；提前归还借款属减量（Q4、Q20）。</p></div>
+  </section>
+
+  <section class="section-card" id="practice">
+    <h2><span class="sec-num">06</span>真题实战（精选 12 题：含 Q37【修订】、5 项多选与简答）</h2>
+    <div class="practice-toolbar">
+      <span style="font-size:13.5px;color:var(--muted);">建议先独立列式再展开核对，全量 87 题请切换顶栏「全量题库」。</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" type="button" id="expandAllBtn">展开全部解析</button>
+        <button class="btn-sm" type="button" id="collapseAllBtn">收起全部解析</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>1 · Q37（单选）</span><span class="badge badge-rev">【修订】</span></div>
+      <div class="q-stem">E 公司全部长期资本 5,000 万元，债务资本比率 0.3，债务年利率 7%，所得税率 25%。息税前利润 600 万元时，税后利润 371.25 万元，则 DFL 为（ ）。A. 1.09　B. 1.21　C. 1.32　D. 1.45</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：B（1.21）</div>
+        <p>利息 I = 5,000 × 0.3 × 7% = 105 万；验算税后利润 = (600−105)×0.75 = 371.25 万；DFL = 600 ÷ 495 ≈ <strong>1.21</strong>。【修订】原题干 300 万元与数据矛盾。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>2 · Q5（单选）</span><span class="badge badge-scene">杠杆联动反推</span></div>
+      <div class="q-stem">销售收入 800 万，变动成本率 40%，DOL = 2，DTL = 3。固定成本增加 80 万后，总杠杆系数变为（ ）。A. 3　B. 4　C. 5　D. 6</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：D（6）</div>
+        <p>原 MC = 480 万 → EBIT = 240 万、F = 240 万；由 DTL = 3 得 I = 80 万。新 F = 320 万 → 新 EBIT = 160 万 → 新 DTL = 480 ÷ (160−80) = <strong>6</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>3 · Q1（单选）</span><span class="badge badge-scene">FCFF / WACC 估值</span></div>
+      <div class="q-stem">每年恒定 FCFF 为 1,000 万元，WACC 从 10% 降至 8%，公司价值将增加（ ）万元。A. 2000　B. 2500　C. 4500　D. 无法计算</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：B（2,500）</div>
+        <p>V₁ = 1,000 ÷ 10% = 10,000 万；V₂ = 1,000 ÷ 8% = 12,500 万 → 增加 <strong>2,500 万元</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>4 · Q11（单选）</span><span class="badge badge-scene">长期借款成本</span></div>
+      <div class="q-stem">借款 500 万，手续费率 0.2%，年利率 6%，期限 2 年，税率 25%，求资本成本率。A. 3.5%　B. 3.75%　C. 4.25%　D. 4.51%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：D（4.51%）</div>
+        <p>K<sub>L</sub> = 6% × (1−25%) ÷ (1−0.2%) = 4.5% ÷ 0.998 ≈ <strong>4.51%</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>5 · Q26（单选）</span><span class="badge badge-scene">溢价债券成本</span></div>
+      <div class="q-stem">5 年期债券面值 1,000 元，票面利率 10%，发行价 1,100 元，筹资费率 3%，税率 25%，求资本成本。A. 9.37%　B. 7.03%　C. 7.36%　D. 6.66%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：B（7.03%）</div>
+        <p>K<sub>b</sub> = 1,000×10%×0.75 ÷ (1,100×0.97) = 75 ÷ 1,067 ≈ <strong>7.03%</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>6 · Q29（单选）</span><span class="badge badge-scene">普通股 DGM</span></div>
+      <div class="q-stem">股价 10 元，筹资费率 8%，刚刚支付股利 2 元，增长率 3%，求资本成本。A. 22.39%　B. 21.74%　C. 24.74%　D. 25.39%</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：D（25.39%）</div>
+        <p>K<sub>s</sub> = 2×(1+3%) ÷ (10×0.92) + 3% = 2.06 ÷ 9.2 + 3% ≈ <strong>25.39%</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>7 · Q34（单选）</span><span class="badge badge-scene">筹资突破点 BP</span></div>
+      <div class="q-stem">债券占总资金 40%，500 万元以下成本 4%，以上 6%，求筹资总额分界点。A. 1000　B. 1250　C. 1500　D. 1650</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：B（1,250 万元）</div>
+        <p>BP = 500 ÷ 40% = <strong>1,250 万元</strong>。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>8 · Q42（多选 · 5 项）</span><span class="badge badge-scene">决策方法辨析</span></div>
+      <div class="q-stem">关于资本成本比较法、EPS 分析法与公司价值比较法，正确的有：A. 成本法忽视财务风险差异　B. EPS 法本质追求会计利润最大　C. 预计 EBIT 极不稳定时价值法更稳健　D. 价值法在所有场景下都应完全替代前两者　E. 只有价值法纳入了财务困境成本。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：ABCE</div>
+        <p>D 说“在所有实务场景下都应完全替代前两者”过于绝对，错误。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>9 · Q54（多选 · 5 项）</span><span class="badge badge-scene">用资费用识别</span></div>
+      <div class="q-stem">下列属于资本成本率中用资费用的有：A. 债券利息　B. 股票股利　C. 借款手续费　D. 律师费　E. 发行注册费。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：AB</div>
+        <p>C、D、E 均属一次性筹资费用。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>10 · Q65（判断）</span><span class="badge badge-scene">早期理论陷阱</span></div>
+      <div class="q-stem">净收益观点认为，债务资本比例越小，公司价值越高。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：错误</div>
+        <p>说反了！净收益观点认为债务比例<strong>越高</strong>，公司价值越高。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>11 · Q73（判断）</span><span class="badge badge-scene">概念属性</span></div>
+      <div class="q-stem">资本成本率是企业实际支付的成本率。（ ）</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：错误</div>
+        <p>资本成本率是投资者要求的必要报酬率（机会成本），不是实际支付的成本率。</p>
+      </div></details>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span>12 · Q80（简答）</span><span class="badge badge-scene">EPS 分析法</span></div>
+      <div class="q-stem">试说明每股收益分析法的基本原理和决策标准。</div>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">算无差别点 EBIT* → 比预计 EBIT</div>
+        <p><strong>原理：</strong>求解不同筹资方案 EPS 相等时的息税前利润无差别点 EBIT*。<br>
+        <strong>决策标准：</strong>预计 EBIT &gt; EBIT* 选<strong>负债筹资</strong>；&lt; EBIT* 选<strong>股权筹资</strong>；等于时两者均可。</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="section-card" id="appendix">
+    <h2><span class="sec-num">07</span>勘误与附录说明 <span class="badge badge-sup">[补全]</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>来源位置</th><th>原始问题</th><th>本版核对与修正结果</th></tr></thead>
+        <tbody>
+          <tr><td>课件 L1</td><td>原 PPT 首页标为“第六章”</td><td>本课程统一按第 4 章归档，不改动源文件</td></tr>
+          <tr><td>课件 <strong>L152–157</strong></td><td>缺<strong>个别资本成本率基本测算通式</strong></td><td>已补全 K = D/(P−f) = D/[P(1−F)]，标 [补全]</td></tr>
+          <tr><td>课件 <strong>L487–505</strong></td><td>缺<strong>营业杠杆系数 DOL 主公式</strong></td><td>已补全 DOL = Q(P−V)/[Q(P−V)−F] = MC/EBIT，标 [补全]</td></tr>
+          <tr><td>课件 <strong>L586–599</strong></td><td>缺<strong>财务杠杆系数 DFL 主公式</strong></td><td>已补全 DFL = EBIT/(EBIT−I)，标 [补全]</td></tr>
+          <tr><td>课件多栏对比表</td><td>资本成本对比与决策方法表断行打散</td><td>已重排为 2.1–2.4 整洁对比表</td></tr>
+          <tr><td>题库 <strong>Q37【修订】</strong></td><td>原税后利润 300 万元与数据矛盾</td><td>采用修订口径 <strong>371.25 万元</strong>，DFL ≈ 1.21（选 B）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：标注 <span class="badge badge-sup">[补全]</span> 的公式由题库解析及通用教材补齐原课件缺失对象；标注 <span class="badge badge-rev">【修订】</span> 的结论优先采用修订版题库；弹窗演示题统一标注 <span class="badge badge-demo">[自编演示题]</span> 且数值已由 Python 验算。本文件为纯本地离线单文件 HTML。</div>
+    <span class="cf-sig cf-sig-colophon" data-cf-sig="beria">— Beria</span>
+  </footer>
+
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 4 章 · 全量题库（共 87 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 87</strong></span>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qbList"></div>
+    <div class="cf-kbd-hint" data-cf-ux="kbd-hint">快捷键：A–D / 1–4 作答 · Space 解析 · Enter 提交/下一题 · J/K 或 ↑↓ 切题 · ? 帮助</div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="关闭窗口">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-formula"><span class="m" id="modalFormula"></span></div>
+      <div class="modal-q" id="modalQuestion"></div>
+      <div class="modal-givens" id="modalGivens"></div>
+      <button class="btn-toggle-sol" type="button" id="toggleSolBtn">显示分步解析</button>
+      <div class="modal-solution" id="modalSolution">
+        <div id="modalSteps"></div>
+        <div class="final-ans" id="modalAnswer"></div>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="nav-fbtn" type="button" id="prevFormulaBtn">← 上一条公式</button>
+      <span class="modal-hint-kbd">按 ESC 或点击空白处关闭</span>
+      <button class="nav-fbtn" type="button" id="nextFormulaBtn">下一条公式 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FORMULAS = [{"id": "k_base", "group": "cost", "name": "个别资本成本通式", "supplemented": true, "table_formula_html": "<i>K<\/i> = <span class=\"frac\"><span class=\"num\"><i>D<\/i><\/span><span class=\"den\"><i>P<\/i> − <i>f<\/i><\/span><\/span>", "alt_html": "<span class=\"frac\"><span class=\"num\"><i>D<\/i><\/span><span class=\"den\"><i>P<\/i>(1 − <i>F<\/i>)<\/span><\/span>", "desc": "<i>D<\/i>=年用资费，<i>P<\/i>=筹资总额，<i>f<\/i>=筹资费额，<i>F<\/i>=费率（课件 L152–157 缺）", "scene": "通用 · 资金成本底账", "question": "一家咖啡连锁品牌外部募资 1,000 万元，每年支付用资回报 80 万元，一次性筹资费率 <i>F<\/i> = 2%。求实际年资本成本率。", "givens": ["D = 80 万/年", "P = 1,000 万", "F = 2%"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong>净筹资额 = 1,000 × (1 − 2%) = <strong>980 万元<\/strong><\/div><div class=\"step-item\"><strong>第 2 步：<\/strong><i>K<\/i> = <span class=\"frac\"><span class=\"num\">80<\/span><span class=\"den\">980<\/span><\/span> ≈ <strong>8.16%<\/strong><\/div>", "answer": "约 8.16%", "tip": "拿多少算多少：中介费扣掉后实际到手只有 980 万，所以成本高于表面上的 8%。"}, {"id": "k_loan", "group": "cost", "name": "长期借款资本成本", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>L<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>I<\/i>(1 − <i>T<\/i>)<\/span><span class=\"den\"><i>L<\/i>(1 − <i>F<\/i><sub><i>L<\/i><\/sub>)<\/span><\/span>", "alt_html": "<span class=\"frac\"><span class=\"num\"><i>R<\/i><sub><i>L<\/i><\/sub>(1 − <i>T<\/i>)<\/span><span class=\"den\">1 − <i>F<\/i><sub><i>L<\/i><\/sub><\/span><\/span>", "desc": "利息税前扣除享税盾（Q11、Q38）", "scene": "借款 · 税盾折算", "question": "银行长期借款年利率 6%，手续费率 0.5%，企业所得税率 25%。求税后资本成本率。", "givens": ["R_L = 6%", "F_L = 0.5%", "T = 25%"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>L<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">6% × (1 − 25%)<\/span><span class=\"den\">1 − 0.5%<\/span><\/span> = <span class=\"frac\"><span class=\"num\">4.50%<\/span><span class=\"den\">0.995<\/span><\/span> ≈ <strong>4.52%<\/strong><\/div>", "answer": "约 4.52%", "tip": "借款利息可抵税，实际利率直接打 (1−T) 折后再除以 (1−F)。"}, {"id": "k_bond", "group": "cost", "name": "长期债券资本成本", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>b<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>I<\/i>(1 − <i>T<\/i>)<\/span><span class=\"den\"><i>B<\/i><sub>0<\/sub>(1 − <i>F<\/i><sub><i>b<\/i><\/sub>)<\/span><\/span>", "alt_html": "分子用<strong>面值利息<\/strong>；分母用<strong>发行价<\/strong>", "desc": "溢价/折价发行时口径分离必考（Q26）", "scene": "债券 · 口径分离", "question": "面值 1,000 元、票面利率 8% 的债券按面值发行，发行费率 4%，税率 25%。求债券资本成本。", "givens": ["I = 80 元", "B₀ = 1,000 元", "F_b = 4%, T = 25%"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>b<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">80 × (1 − 25%)<\/span><span class=\"den\">1,000 × (1 − 4%)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">60<\/span><span class=\"den\">960<\/span><\/span> = <strong>6.25%<\/strong><\/div>", "answer": "6.25%", "tip": "若题干是溢价发行（如 Q26 发行 1,100 元），分母必须用 1,100，分子仍用面值 1,000×票面利率！"}, {"id": "k_pref", "group": "cost", "name": "优先股资本成本", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>p<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>D<\/i><sub><i>p<\/i><\/sub><\/span><span class=\"den\"><i>P<\/i><sub><i>p<\/i><\/sub>(1 − <i>F<\/i><sub><i>p<\/i><\/sub>)<\/span><\/span>", "alt_html": "股息<strong>不能抵税<\/strong>，不乘 (1−<i>T<\/i>)", "desc": "固定股息不可抵税（Q23、Q75）", "scene": "优先股 · 无税盾", "question": "优先股发行价 105 元/股，发行费率 2%，年固定股息 8 元/股。求优先股资本成本。", "givens": ["D_p = 8 元", "P_p = 105 元", "F_p = 2%"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>p<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">8<\/span><span class=\"den\">105 × (1 − 2%)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">8<\/span><span class=\"den\">102.9<\/span><\/span> ≈ <strong>7.77%<\/strong><\/div>", "answer": "约 7.77%", "tip": "千万别手滑乘 (1−T)！股利从税后利润分配，没有抵税效应。"}, {"id": "k_capm", "group": "cost", "name": "普通股成本（CAPM）", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>s<\/i><\/sub> = <i>R<\/i><sub><i>f<\/i><\/sub> + <i>β<\/i>·(<i>R<\/i><sub><i>m<\/i><\/sub> − <i>R<\/i><sub><i>f<\/i><\/sub>)", "alt_html": "不考虑筹资费，常用于留存收益", "desc": "资本资产定价模型估算股权成本", "scene": "股权 · 风险定价", "question": "无风险利率 4%，市场平均收益率 10%，公司股票 <i>β<\/i> = 1.5。求普通股资本成本。", "givens": ["R_f = 4%", "R_m = 10%", "β = 1.5"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>s<\/i><\/sub> = 4% + 1.5 × (10% − 4%) = 4% + 9% = <strong>13.00%<\/strong><\/div>", "answer": "13.00%", "tip": "市场风险溢价 (R_m − R_f) 是 6%；别误写成 β × R_m。"}, {"id": "k_dgm", "group": "cost", "name": "普通股成本（股利增长）", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>s<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>D<\/i><sub>1<\/sub><\/span><span class=\"den\"><i>P<\/i><sub>0<\/sub>(1 − <i>F<\/i>)<\/span><\/span> + <i>g<\/i>", "alt_html": "<i>D<\/i><sub>1<\/sub> = <i>D<\/i><sub>0<\/sub>(1 + <i>g<\/i>)", "desc": "区分刚发股利 D₀ 与预期 D₁（Q29、Q33）", "scene": "股权 · 增长模型", "question": "某股票当前股价 10 元，刚刚支付每股股利 0.50 元，年增长率 5%，发行筹资费率 5%。求新发普通股成本。", "givens": ["P₀ = 10 元, F = 5%", "D₀ = 0.50 元, g = 5%"], "steps_html": "<div class=\"step-item\"><strong>第 1 步：<\/strong>D₁ = 0.50 × (1 + 5%) = <strong>0.525 元<\/strong><\/div><div class=\"step-item\"><strong>第 2 步：<\/strong><i>K<\/i><sub><i>s<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">0.525<\/span><span class=\"den\">10 × 0.95<\/span><\/span> + 5% = 5.53% + 5% ≈ <strong>10.53%<\/strong><\/div>", "answer": "约 10.53%", "tip": "见“刚刚支付”先乘 (1+g) 变成 D₁，这是最容易丢分的小陷阱！"}, {"id": "k_re", "group": "cost", "name": "留存收益资本成本", "supplemented": true, "table_formula_html": "<i>K<\/i><sub><i>e<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>D<\/i><sub>1<\/sub><\/span><span class=\"den\"><i>P<\/i><sub>0<\/sub><\/span><\/span> + <i>g<\/i>", "alt_html": "或 CAPM；<strong>无筹资费 F = 0<\/strong>", "desc": "内部留存利润的机会成本（Q35）", "scene": "留存收益 · 免发行费", "question": "股价 10 元，预期下年每股股利 0.42 元，永续增长率 5%。求留存收益资本成本。", "givens": ["P₀ = 10 元", "D₁ = 0.42 元", "g = 5% (F=0)"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>e<\/i><\/sub> = <span class=\"frac\"><span class=\"num\">0.42<\/span><span class=\"den\">10<\/span><\/span> + 5% = 4.20% + 5% = <strong>9.20%<\/strong><\/div>", "answer": "9.20%", "tip": "留存收益就在自己账上，不用请投行发行，所以唯一不用扣筹资费 F。"}, {"id": "wacc", "group": "cost", "name": "加权平均资本成本（WACC）", "supplemented": false, "table_formula_html": "<i>K<\/i><sub><i>w<\/i><\/sub> = ∑ (<i>K<\/i><sub><i>i<\/i><\/sub> · <i>W<\/i><sub><i>i<\/i><\/sub>)", "alt_html": "<i>K<\/i><sub><i>b<\/i><\/sub>(1−<i>T<\/i>)(<i>B/V<\/i>) + <i>K<\/i><sub><i>s<\/i><\/sub>(<i>S/V<\/i>)", "desc": "资本结构整体综合成本（Q8、Q56、Q68）", "scene": "综合成本 · 投资门槛", "question": "某企业债务占比 40%（税后成本 5%），股权占比 60%（成本 11%）。计算 WACC。", "givens": ["W_b = 40%, K_b(1−T) = 5%", "W_s = 60%, K_s = 11%"], "steps_html": "<div class=\"step-item\"><i>K<\/i><sub><i>w<\/i><\/sub> = 5% × 0.4 + 11% × 0.6 = 2.0% + 6.6% = <strong>8.60%<\/strong><\/div>", "answer": "8.60%", "tip": "WACC 是新投资项目的最低收益及格线，高于它才创造价值。"}, {"id": "bp", "group": "cost", "name": "筹资突破点（BP）", "supplemented": false, "table_formula_html": "<i>BP<\/i><sub><i>i<\/i><\/sub> = <span class=\"frac\"><span class=\"num\"><i>TF<\/i><sub><i>i<\/i><\/sub><\/span><span class=\"den\"><i>W<\/i><sub><i>i<\/i><\/sub><\/span><\/span>", "alt_html": "某方式限额 ÷ 目标权重", "desc": "边际资本成本 MCC 跳涨临界点（Q34）", "scene": "筹资限额 · 总盘临界", "question": "目标债务比重 40%，低息借款最多只能借到 800 万元，超过则利率跳涨。求筹资总额突破点 BP。", "givens": ["TF_b = 800 万", "W_b = 40%"], "steps_html": "<div class=\"step-item\"><i>BP<\/i> = <span class=\"frac\"><span class=\"num\">800<\/span><span class=\"den\">40%<\/span><\/span> = <strong>2,000 万元<\/strong><\/div>", "answer": "2,000 万元", "tip": "保持 40% 目标权重时，借满 800 万正好对应总筹资 2,000 万。"}, {"id": "dol", "group": "lev", "name": "营业杠杆系数（DOL）", "supplemented": true, "table_formula_html": "<i>DOL<\/i> = <span class=\"frac\"><span class=\"num\"><i>Q<\/i>(<i>P<\/i> − <i>V<\/i>)<\/span><span class=\"den\"><i>Q<\/i>(<i>P<\/i> − <i>V<\/i>) − <i>F<\/i><\/span><\/span>", "alt_html": "<span class=\"frac\"><span class=\"num\"><i>MC<\/i><\/span><span class=\"den\"><i>EBIT<\/i><\/span><\/span> = <span class=\"frac\"><span class=\"num\">Δ<i>EBIT<\/i>/<i>EBIT<\/i><\/span><span class=\"den\">Δ<i>Q<\/i>/<i>Q<\/i><\/span><\/span>", "desc": "衡量经营风险，源于固定成本 <i>F<\/i>（课件 L487–505 缺）", "scene": "飞跃鞋厂 · 经营放大", "question": "飞跃鞋厂年销 10,000 件，单位边际贡献 80 元，固定经营成本 50 万元。求 DOL。", "givens": ["MC = 80 万", "F = 50 万", "EBIT = 30 万"], "steps_html": "<div class=\"step-item\"><i>DOL<\/i> = <span class=\"frac\"><span class=\"num\">80<\/span><span class=\"den\">80 − 50<\/span><\/span> = <span class=\"frac\"><span class=\"num\">80<\/span><span class=\"den\">30<\/span><\/span> ≈ <strong>2.67<\/strong><\/div>", "answer": "约 2.67", "tip": "销量每变动 1%，息税前利润 EBIT 同向波动约 2.67%！"}, {"id": "dfl", "group": "lev", "name": "财务杠杆系数（DFL）", "supplemented": true, "table_formula_html": "<i>DFL<\/i> = <span class=\"frac\"><span class=\"num\"><i>EBIT<\/i><\/span><span class=\"den\"><i>EBIT<\/i> − <i>I<\/i><\/span><\/span>", "alt_html": "<span class=\"frac\"><span class=\"num\">Δ<i>EPS<\/i>/<i>EPS<\/i><\/span><span class=\"den\">Δ<i>EBIT<\/i>/<i>EBIT<\/i><\/span><\/span>；无债 = 1", "desc": "衡量财务风险，源于固定利息 <i>I<\/i>（课件 L586–599 缺）", "scene": "飞跃鞋厂 · 债务放大", "question": "接上题飞跃鞋厂（EBIT = 30 万元），每年固定债务利息 10 万元，无优先股。求 DFL。", "givens": ["EBIT = 30 万", "I = 10 万"], "steps_html": "<div class=\"step-item\"><i>DFL<\/i> = <span class=\"frac\"><span class=\"num\">30<\/span><span class=\"den\">30 − 10<\/span><\/span> = <span class=\"frac\"><span class=\"num\">30<\/span><span class=\"den\">20<\/span><\/span> = <strong>1.50<\/strong><\/div>", "answer": "1.50", "tip": "EBIT 每变动 1%，每股收益 EPS 同向波动 1.50%。没有债时 DFL = 1。"}, {"id": "dtl", "group": "lev", "name": "联合杠杆系数（DTL）", "supplemented": false, "table_formula_html": "<i>DTL<\/i> = <i>DOL<\/i> × <i>DFL<\/i>", "alt_html": "<span class=\"frac\"><span class=\"num\"><i>MC<\/i><\/span><span class=\"den\"><i>EBIT<\/i> − <i>I<\/i><\/span><\/span> = <span class=\"frac\"><span class=\"num\">Δ<i>EPS<\/i>/<i>EPS<\/i><\/span><span class=\"den\">Δ<i>Q<\/i>/<i>Q<\/i><\/span><\/span>", "desc": "衡量企业总风险（Q5、Q45、Q57）", "scene": "飞跃鞋厂 · 双重叠加", "question": "接上题飞跃鞋厂（MC = 80 万，EBIT = 30 万，I = 10 万），计算联合杠杆系数 DTL。", "givens": ["DOL ≈ 2.67", "DFL = 1.50"], "steps_html": "<div class=\"step-item\"><i>DTL<\/i> = <span class=\"frac\"><span class=\"num\">80<\/span><span class=\"den\">30<\/span><\/span> × <span class=\"frac\"><span class=\"num\">30<\/span><span class=\"den\">20<\/span><\/span> = <span class=\"frac\"><span class=\"num\">80<\/span><span class=\"den\">20<\/span><\/span> = <strong>4.00<\/strong><\/div>", "answer": "4.00", "tip": "销量变动 1%，最终每股收益 EPS 放大 4 倍波动——这就是双重杠杆的力量！"}, {"id": "ebit_eps", "group": "dec", "name": "EPS 无差别点方程", "supplemented": false, "table_formula_html": "<span class=\"frac\"><span class=\"num\">(<i>EBIT<\/i>−<i>I<\/i><sub>1<\/sub>)(1−<i>T<\/i>)<\/span><span class=\"den\"><i>N<\/i><sub>1<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"num\">(<i>EBIT<\/i>−<i>I<\/i><sub>2<\/sub>)(1−<i>T<\/i>)<\/span><span class=\"den\"><i>N<\/i><sub>2<\/sub><\/span><\/span>", "alt_html": "无优先股时可约去 (1−<i>T<\/i>)", "desc": "预计 EBIT &gt; 无差别点选债，否则选股（Q15、Q31）", "scene": "选债选股 · 临界利润", "question": "债务方案年利息 120 万元、股数 1,000 万股；股权方案无利息、股数 1,200 万股。求无差别点 EBIT*。", "givens": ["I₁=120万, N₁=1000万", "I₂=0, N₂=1200万"], "steps_html": "<div class=\"step-item\">约去 (1−T)：<span class=\"frac\"><span class=\"num\">EBIT − 120<\/span><span class=\"den\">1,000<\/span><\/span> = <span class=\"frac\"><span class=\"num\">EBIT<\/span><span class=\"den\">1,200<\/span><\/span><\/div><div class=\"step-item\">1.2(<i>EBIT<\/i> − 120) = <i>EBIT<\/i> → 0.2<i>EBIT<\/i> = 144 → <strong><i>EBIT<\/i>* = 720 万元<\/strong><\/div>", "answer": "720 万元", "tip": "如果公司预计未来 EBIT 能稳定超过 720 万，借债筹资能带来更高的每股收益。"}, {"id": "val_comp", "group": "dec", "name": "公司价值比较法", "supplemented": false, "table_formula_html": "<i>V<\/i> = <i>B<\/i> + <i>S<\/i>", "alt_html": "<i>S<\/i> = <span class=\"frac\"><span class=\"num\">(<i>EBIT<\/i> − <i>I<\/i>)(1 − <i>T<\/i>)<\/span><span class=\"den\"><i>K<\/i><sub><i>s<\/i><\/sub><\/span><\/span>", "desc": "选总价值 V 最大（且 WACC 最低）方案（Q2、Q74）", "scene": "价值评估 · 债股相加", "question": "某公司债务市场价值 8,000 万元，EBIT = 2,600 万元，利息 600 万元，税率 25%，股权成本 10%。求公司总价值。", "givens": ["B = 8,000 万", "EBIT−I = 2,000 万", "T = 25%, K_s = 10%"], "steps_html": "<div class=\"step-item\">股权价值 <i>S<\/i> = <span class=\"frac\"><span class=\"num\">2,000 × 0.75<\/span><span class=\"den\">10%<\/span><\/span> = <strong>15,000 万元<\/strong><\/div><div class=\"step-item\">总价值 <i>V<\/i> = 8,000 + 15,000 = <strong>23,000 万元（2.30 亿元）<\/strong><\/div>", "answer": "23,000 万元（2.30 亿元）", "tip": "公司价值比较法兼顾收益、税盾与股权风险定价，是最完善的决策方法。"}, {"id": "mm_tax", "group": "dec", "name": "修正 MM 有税企业价值", "supplemented": true, "table_formula_html": "<i>V<\/i><sub><i>L<\/i><\/sub> = <i>V<\/i><sub><i>U<\/i><\/sub> + <i>T<\/i><sub><i>c<\/i><\/sub> · <i>B<\/i>", "alt_html": "税盾现值 = <i>T<\/i><sub><i>c<\/i><\/sub> × 永久债务 <i>B<\/i>", "desc": "考虑企业所得税后的杠杆企业理论价值", "scene": "MM 税盾 · 省税增值", "question": "无负债公司价值 V_U = 10,000 万元，现借入永久性债务 4,000 万元，所得税率 25%。求杠杆公司价值 V_L。", "givens": ["V_U = 10,000 万", "B = 4,000 万", "T_c = 25%"], "steps_html": "<div class=\"step-item\"><i>V<\/i><sub><i>L<\/i><\/sub> = 10,000 + 25% × 4,000 = 10,000 + 1,000 = <strong>11,000 万元<\/strong><\/div>", "answer": "11,000 万元（税盾增值 1,000 万）", "tip": "现实中不能无限借债，是因为高负债会带来财务困境与破产成本（权衡理论）。"}, {"id": "fcff_v", "group": "dec", "name": "永续自由现金流估值", "supplemented": true, "table_formula_html": "<i>V<\/i> = <span class=\"frac\"><span class=\"num\"><i>FCFF<\/i><\/span><span class=\"den\"><i>WACC<\/i><\/span><\/span>", "alt_html": "<i>FCFF<\/i> 恒定时，<i>WACC<\/i> 越低价值越高", "desc": "直接对应题库 Q1 企业价值增量测算", "scene": "降本增效 · 价值跃升", "question": "公司每年恒定产生自由现金流 600 万元，优化资本结构后 WACC 从 10% 降至 8%。求公司价值增加额。", "givens": ["FCFF = 600 万/年", "WACC: 10% → 8%"], "steps_html": "<div class=\"step-item\">原价值：<span class=\"frac\"><span class=\"num\">600<\/span><span class=\"den\">10%<\/span><\/span> = 6,000 万；新价值：<span class=\"frac\"><span class=\"num\">600<\/span><span class=\"den\">8%<\/span><\/span> = 7,500 万<\/div><div class=\"step-item\">增值：7,500 − 6,000 = <strong>+1,500 万元<\/strong><\/div>", "answer": "增加 1,500 万元", "tip": "这就是“降低 WACC 就是提升企业价值”的直接数学表达！"}];
+  const modal = document.getElementById("formulaModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBadges = document.getElementById("modalBadges");
+  const modalFormula = document.getElementById("modalFormula");
+  const modalQuestion = document.getElementById("modalQuestion");
+  const modalGivens = document.getElementById("modalGivens");
+  const toggleSolBtn = document.getElementById("toggleSolBtn");
+  const modalSolution = document.getElementById("modalSolution");
+  const modalSteps = document.getElementById("modalSteps");
+  const modalAnswer = document.getElementById("modalAnswer");
+  const modalTip = document.getElementById("modalTip");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const prevBtn = document.getElementById("prevFormulaBtn");
+  const nextBtn = document.getElementById("nextFormulaBtn");
+
+  let currentIdx = -1;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    const f = FORMULAS[idx];
+    if (!f) return;
+    currentIdx = idx;
+
+    const badges = [
+      `<span class="badge badge-demo">[自编演示题]</span>`,
+      `<span class="badge badge-scene">${f.scene}</span>`
+    ];
+    if (f.supplemented) {
+      badges.unshift(`<span class="badge badge-sup">[补全]</span>`);
+    }
+    modalBadges.innerHTML = badges.join("");
+    modalTitle.textContent = f.name;
+    modalFormula.innerHTML = f.modal_formula_html || f.table_formula_html;
+    modalQuestion.innerHTML = f.question;
+    modalGivens.innerHTML = f.givens.map(g => `<span class="given-chip">${g}</span>`).join("");
+
+    modalSolution.classList.remove("show");
+    toggleSolBtn.textContent = "显示分步解析";
+
+    modalSteps.innerHTML = f.steps_html;
+    modalAnswer.innerHTML = "最终答案：" + f.answer;
+    modalTip.innerHTML = "直觉提示：" + f.tip;
+
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= FORMULAS.length - 1;
+  }
+
+  function openModalById(fid, triggerEl) {
+    const idx = FORMULAS.findIndex(item => item.id === fid);
+    if (idx === -1) return;
+    lastTrigger = triggerEl || null;
+    renderModal(idx);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", () => openModalById(row.dataset.fid, row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModalById(row.dataset.fid, row);
+      }
+    });
+  });
+
+  toggleSolBtn.addEventListener("click", () => {
+    const opened = modalSolution.classList.toggle("show");
+    toggleSolBtn.textContent = opened ? "收起分步解析" : "显示分步解析";
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIdx > 0) renderModal(currentIdx - 1);
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft" && currentIdx > 0) renderModal(currentIdx - 1);
+    if (e.key === "ArrowRight" && currentIdx < FORMULAS.length - 1) renderModal(currentIdx + 1);
+  });
+
+  const allDetails = () => document.querySelectorAll("details.ans-box");
+  const expandBtn = document.getElementById("expandAllBtn");
+  const collapseBtn = document.getElementById("collapseAllBtn");
+  if (expandBtn) expandBtn.addEventListener("click", () => allDetails().forEach(d => d.open = true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => allDetails().forEach(d => d.open = false));
+
+  // Mask Formula Recall Toggle
+  const formulasSec = document.getElementById("formulas");
+  const maskToggleBtn = document.getElementById("maskToggleBtn");
+  if (formulasSec && maskToggleBtn) {
+    const maskCells = () => formulasSec.querySelectorAll(".formula-row td.col-formula, .formula-row td.col-alt");
+    maskToggleBtn.addEventListener("click", () => {
+      const on = formulasSec.classList.toggle("mask-on");
+      maskToggleBtn.classList.toggle("active", on);
+      maskToggleBtn.setAttribute("aria-pressed", String(on));
+      maskToggleBtn.textContent = on ? "退出遮盖自测" : "遮盖公式自测";
+      maskCells().forEach(td => td.classList.remove("revealed"));
+    });
+    maskCells().forEach(td => {
+      td.addEventListener("click", e => {
+        if (!formulasSec.classList.contains("mask-on")) return;
+        e.stopPropagation();
+        td.classList.toggle("revealed");
+      });
+    });
+  }
+
+  // Leverage Sandbox (DOL / DFL / DTL) + Fixed-Axis SVG Bar Chart (0–10x)
+  const lvQ = document.getElementById("lvQ");
+  const lvCM = document.getElementById("lvCM");
+  const lvF = document.getElementById("lvF");
+  const lvI = document.getElementById("lvI");
+  const lvResetBtn = document.getElementById("lvResetBtn");
+  const lvQVal = document.getElementById("lvQVal");
+  const lvCMVal = document.getElementById("lvCMVal");
+  const lvFVal = document.getElementById("lvFVal");
+  const lvIVal = document.getElementById("lvIVal");
+  const lvEBIT = document.getElementById("lvEBIT");
+  const lvMC = document.getElementById("lvMC");
+  const lvDOL = document.getElementById("lvDOL");
+  const lvDFL = document.getElementById("lvDFL");
+  const lvDTL = document.getElementById("lvDTL");
+  const lvHint = document.getElementById("lvHint");
+
+  const levGrid = document.getElementById("levGrid");
+  const lvBarDOL = document.getElementById("lvBarDOL");
+  const lvBarDFL = document.getElementById("lvBarDFL");
+  const lvBarDTL = document.getElementById("lvBarDTL");
+  const lvBaseDOL = document.getElementById("lvBaseDOL");
+  const lvBaseDFL = document.getElementById("lvBaseDFL");
+  const lvBaseDTL = document.getElementById("lvBaseDTL");
+  const lvValDOL = document.getElementById("lvValDOL");
+  const lvValDFL = document.getElementById("lvValDFL");
+  const lvValDTL = document.getElementById("lvValDTL");
+
+  const LEV_DEFAULTS = { Q: 10000, cm: 80, F: 500000, I: 100000 };
+  const LEV_BASE_VALS = { dol: 800000 / 300000, dfl: 300000 / 200000, dtl: 800000 / 200000 };
+  const LEV_PLOT = { yTop: 20, yBot: 168, yMax: 10 };
+
+  function levPy(val) {
+    const { yTop, yBot, yMax } = LEV_PLOT;
+    return yBot - (Math.max(0, Math.min(val, yMax)) / yMax) * (yBot - yTop);
+  }
+
+  function initLevSvg() {
+    const parts = [];
+    for (const tv of [0, 2, 4, 6, 8, 10]) {
+      const gy = levPy(tv).toFixed(1);
+      if (tv > 0) {
+        parts.push(`<line x1="64" y1="${gy}" x2="644" y2="${gy}" stroke="#efeae2" stroke-width="1"/>`);
+      }
+      parts.push(`<text x="56" y="${(Number(gy) + 3.5).toFixed(1)}" font-size="10" fill="#8b877f" text-anchor="end">${tv}×</text>`);
+    }
+    levGrid.innerHTML = parts.join("");
+
+    const bd = levPy(LEV_BASE_VALS.dol).toFixed(1);
+    const bf = levPy(LEV_BASE_VALS.dfl).toFixed(1);
+    const bt = levPy(LEV_BASE_VALS.dtl).toFixed(1);
+    lvBaseDOL.setAttribute("y1", bd); lvBaseDOL.setAttribute("y2", bd);
+    lvBaseDFL.setAttribute("y1", bf); lvBaseDFL.setAttribute("y2", bf);
+    lvBaseDTL.setAttribute("y1", bt); lvBaseDTL.setAttribute("y2", bt);
+  }
+
+  function setBar(rectEl, labelEl, val, invalidText) {
+    const { yTop, yBot, yMax } = LEV_PLOT;
+    if (val === null || !Number.isFinite(val)) {
+      rectEl.setAttribute("y", String(yBot));
+      rectEl.setAttribute("height", "0");
+      labelEl.setAttribute("y", String(yBot - 8));
+      labelEl.textContent = invalidText;
+      return;
+    }
+    const y = levPy(val);
+    const h = Math.max(0, yBot - y);
+    rectEl.setAttribute("y", y.toFixed(1));
+    rectEl.setAttribute("height", h.toFixed(1));
+    const capped = val > yMax;
+    labelEl.setAttribute("y", (capped ? yTop + 13 : Math.max(yTop + 13, y - 6)).toFixed(1));
+    labelEl.textContent = capped ? `${val.toFixed(2)}× (超框)` : `${val.toFixed(2)}×`;
+    labelEl.setAttribute("fill", capped ? "#ffffff" : (rectEl === lvBarDTL ? "#a9583e" : (rectEl === lvBarDFL ? "#9b6b2f" : "#3d3d3a")));
+  }
+
+  function updateLev() {
+    const Q = Number(lvQ.value);
+    const cm = Number(lvCM.value);
+    const F = Number(lvF.value);
+    const I = Number(lvI.value);
+    const mc = Q * cm;
+    const ebit = mc - F;
+    const ebt = ebit - I;
+
+    lvQVal.textContent = Q.toLocaleString("zh-CN") + " 件";
+    lvCMVal.textContent = cm + " 元";
+    lvFVal.textContent = F.toLocaleString("zh-CN") + " 元";
+    lvIVal.textContent = I.toLocaleString("zh-CN") + " 元";
+    lvEBIT.textContent = (ebit / 10000).toFixed(2) + " 万";
+    lvMC.textContent = "MC = " + (mc / 10000).toFixed(2) + " 万";
+
+    if (ebit <= 0) {
+      lvDOL.textContent = "亏损区";
+      lvDFL.textContent = "—";
+      lvDTL.textContent = "—";
+      setBar(lvBarDOL, lvValDOL, null, "亏损区");
+      setBar(lvBarDFL, lvValDFL, null, "—");
+      setBar(lvBarDTL, lvValDTL, null, "—");
+      lvHint.textContent = "当前 EBIT ≤ 0（经营亏损，未过盈亏平衡点），杠杆系数分母无效；请提高销量 Q 或降低固定成本 F。";
+      return;
+    }
+    const dol = mc / ebit;
+    lvDOL.textContent = dol.toFixed(2);
+    setBar(lvBarDOL, lvValDOL, dol, "—");
+
+    if (ebt <= 0) {
+      lvDFL.textContent = "偿息不足";
+      lvDTL.textContent = "—";
+      setBar(lvBarDFL, lvValDFL, null, "偿息不足");
+      setBar(lvBarDTL, lvValDTL, null, "—");
+      lvHint.textContent = `当前 EBIT（${(ebit / 10000).toFixed(1)} 万）≤ 利息 I（${(I / 10000).toFixed(1)} 万），DFL/DTL 分母 ≤ 0，财务风险极高。`;
+      return;
+    }
+    const dfl = ebit / ebt;
+    const dtl = mc / ebt;
+    lvDFL.textContent = dfl.toFixed(2);
+    lvDTL.textContent = dtl.toFixed(2);
+    setBar(lvBarDFL, lvValDFL, dfl, "—");
+    setBar(lvBarDTL, lvValDTL, dtl, "—");
+
+    const driver = dol >= dfl ? "固定经营成本 F（营业杠杆）" : "固定利息 I（财务杠杆）";
+    const eqHint = I === 0 ? "无负债时 DFL = 1。" : "预计 EBIT 远高于盈亏平衡与利息线时，适度借债可放大 EPS。";
+    lvHint.textContent = `销量每变动 1%，EPS 同向波动 ${dtl.toFixed(2)}%｜当前主要放大器：${driver}。${eqHint}`;
+  }
+
+  initLevSvg();
+  [lvQ, lvCM, lvF, lvI].forEach(el => el.addEventListener("input", updateLev));
+  if (lvResetBtn) {
+    lvResetBtn.addEventListener("click", () => {
+      lvQ.value = String(LEV_DEFAULTS.Q);
+      lvCM.value = String(LEV_DEFAULTS.cm);
+      lvF.value = String(LEV_DEFAULTS.F);
+      lvI.value = String(LEV_DEFAULTS.I);
+      updateLev();
+    });
+  }
+  updateLev();
+
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 4;
+  const QB_STORAGE_KEY = "cfnote_qb_ch4";
+  const QB_REV_TAGS = 1;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "假设某公司预期未来每年的自由现金流(FCFF)恒定为1000万元，目前其加权平均资本成本(WACC)为10%。若公司通过调整资本结构使WACC降至8%，在自由现金流不变的假设下，公司价值将增加( )万元。", "options": {"A": "2000", "B": "2500", "C": "4500", "D": "无法计算"}, "answer": "B", "analysis": "V₁=1000÷10%=10000万元，V₂=1000÷8%=12500万元，增加2500万元。", "is_revised": false}, {"id": 2, "type": "单选", "stem": "公司价值比较法进行资本结构决策时，其核心决策标准是( )。", "options": {"A": "加权平均资本成本(WACC)最低", "B": "预期每股收益(EPS)最大", "C": "公司总价值最大，且WACC最低", "D": "负债比例最高，以充分发挥财务杠杆效应"}, "answer": "C", "analysis": "公司价值比较法以公司总价值最大化为核心，同时要求加权平均资本成本最低。", "is_revised": false}, {"id": 3, "type": "单选", "stem": "相比于资本成本比较法，公司价值比较法在测算时引入的关键变量是( )。", "options": {"A": "所得税税率", "B": "财务困境成本和代理成本", "C": "息税前利润(EBIT)", "D": "权益资本成本"}, "answer": "B", "analysis": "公司价值比较法把财务困境成本和代理成本纳入负债价值的权衡，这是它与资本成本比较法的关键区别。", "is_revised": false}, {"id": 4, "type": "单选", "stem": "在资本结构的调整方法中不属于存量调整的是( )。", "options": {"A": "债转股", "B": "增发新股偿还债务", "C": "优先股转为普通股", "D": "进行融资租赁"}, "answer": "D", "analysis": "存量调整是在现有资本总量内调整结构（债转股、增发新股还债、优先股转普通股）；融资租赁属于增量调整。", "is_revised": false}, {"id": 5, "type": "单选", "stem": "某企业销售收入800万元，变动成本率为40%.经营杠杆系数为2,总杠杆系数为3。假设固定成本增加80万元，其他条件不变，企业没有融资租赁和优先股，则总杠杆系数变为( )。", "options": {"A": "3", "B": "4", "C": "5", "D": "6"}, "answer": "D", "analysis": "原边际贡献=800×(1−40%)=480，由DOL=2得F=240、EBIT=240；由DTL=3得利息I=80。固定成本增至320后EBIT=160，DTL=480÷(160−80)=6。", "is_revised": false}, {"id": 6, "type": "单选", "stem": "以下关于资本成本率的说法，错误的是（）", "options": {"A": "资本成本率是企业为筹集和使用资金而付出的代价", "B": "资本成本率是评价投资项目可行性的重要标准", "C": "资本成本率与企业的风险水平成反比", "D": "资本成本率是企业确定最优资本结构的重要依据"}, "answer": "C", "analysis": "资本成本率与企业风险水平同向变化，风险越大要求报酬率越高，C说反了。", "is_revised": false}, {"id": 7, "type": "单选", "stem": "在筹资总额和筹资方式一定的条件下，为使资本成本适应投资报酬率的要求，决策者应进行( )。", "options": {"A": "追加筹资决策", "B": "筹资方式比较决策", "C": "资本结构决策", "D": "投资可行性决策"}, "answer": "C", "analysis": "筹资总额和方式既定，要调整资本成本以适应投资报酬率，属于资本结构决策。", "is_revised": false}, {"id": 8, "type": "单选", "stem": "某企业有两个筹资方案，加权平均资本成本分别为10.5%和11.2%，其他条件相同。按资本成本比较法应选择（ ）", "options": {"A": "前者，因为其资本成本较低", "B": "后者，因为其资本成本较高", "C": "两者无差异", "D": "无法判断"}, "answer": "A", "analysis": "两个方案其他条件相同时，应选加权平均资本成本较低的方案。", "is_revised": false}, {"id": 9, "type": "单选", "stem": "如果预计企业的资本报酬率高于借款的利率，则应( )。", "options": {"A": "提高负债比例", "B": "降低负债比例", "C": "提高股利支付率", "D": "降低股利支付率"}, "answer": "A", "analysis": "资本报酬率高于借款利率时有正的财务杠杆效应，提高负债比例可增加股东收益。", "is_revised": false}, {"id": 10, "type": "单选", "stem": "如果企业的股东或经理人员不愿承担风险，则股东或管理人员可能尽量采用的增资方式是( )。", "options": {"A": "发行债券", "B": "融资租赁", "C": "发行股票", "D": "向银行借款"}, "answer": "C", "analysis": "股东和经理不愿承担风险时倾向权益筹资，发行股票没有还本付息的硬性压力。", "is_revised": false}, {"id": 11, "type": "单选", "stem": "D公司欲从银行取得一笔长期借款500万元，手续费率0.2%,年利率6%,期限2年，每年结息一次，到期一次还本。公司所得税税率为25%。这笔借款的资本成本率为( )。", "options": {"A": "3.5%", "B": "3.75%", "C": "4.25%", "D": "4.51%"}, "answer": "D", "analysis": "K=6%×(1−25%)÷(1−0.2%)≈4.51%。", "is_revised": false}, {"id": 12, "type": "单选", "stem": "下列说法中，错误的是( )。", "options": {"A": "单项资产的β系数反映单项资产所含的系统风险对市场组合平均风险的影响程度", "B": "某项资产的β=某项资产的风险报酬率÷市场组合的风险报酬率", "C": "某项资产的β=1,说明该资产的系统风险与市场组合风险一致", "D": "某项资产的β=0.5,说明如果整个市场投资组合的风险收益率上升5%,则该项资产的风险收益率上升10%"}, "answer": "D", "analysis": "β=0.5时资产风险收益率随市场同向变动0.5倍，市场升5%资产只升2.5%，D错。", "is_revised": false}, {"id": 13, "type": "单选", "stem": "根据MM资本结构的基本理论，企业总价值不受( )影响。", "options": {"A": "财务结构", "B": "资本结构", "C": "负债结构", "D": "经营风险"}, "answer": "B", "analysis": "MM无税理论认为公司总价值与资本结构无关。", "is_revised": false}, {"id": 14, "type": "单选", "stem": "一般来说，在企业的各种资金来源中，资本成本最高的是( )。", "options": {"A": "优先股", "B": "普通股", "C": "债券", "D": "长期借款"}, "answer": "B", "analysis": "普通股股东承担风险最大，要求的报酬最高，而股利不能抵税，资本成本最高。", "is_revised": false}, {"id": 15, "type": "单选", "stem": "利用无差别点进行企业资本结构分析时，当预计销售额高于无差别点时，采用( )筹资更有利。", "options": {"A": "留用利润", "B": "股权", "C": "债务", "D": "内部"}, "answer": "C", "analysis": "预计销售额高于无差别点时，负债筹资的每股收益更高，采用债务筹资更有利。", "is_revised": false}, {"id": 16, "type": "单选", "stem": "经营杠杆产生的原因是企业存在( )", "options": {"A": "固定营业成本", "B": "销售费用", "C": "财务费用", "D": "管理费用"}, "answer": "A", "analysis": "经营杠杆源于固定营业成本：销量增加时单位产品分摊的固定成本下降，EBIT增幅更大。", "is_revised": false}, {"id": 17, "type": "单选", "stem": "甲、乙两方案加权平均资本成本相同，但甲方案资产负债率显著高于乙方案。仅依据资本成本比较法进行决策，可能存在的问题是（ ）。", "options": {"A": "会高估甲方案的资本成本", "B": "无法反映甲方案更高的财务风险", "C": "会低估乙方案的权益成本", "D": "会高估两方案的综合资本成本"}, "answer": "B", "analysis": "资本成本比较法只比成本，不能反映甲方案高负债带来的高财务风险。", "is_revised": false}, {"id": 18, "type": "单选", "stem": "假定企业的股权资本与债务资本的比例为60:40,据此可断定该企业( )。", "options": {"A": "只存在经营风险", "B": "经营风险大于财务风险", "C": "经营风险小于财务风险", "D": "同时存在经营风险和财务风险"}, "answer": "D", "analysis": "企业有负债就存在财务风险，有固定经营成本就存在经营风险，二者同时存在。", "is_revised": false}, {"id": 19, "type": "单选", "stem": "如果企业的资金来源全部为自有资金，且没有优先股存在，则企业财务杠杆系数为( )", "options": {"A": "等于0", "B": "小于1", "C": "大于1", "D": "等于1"}, "answer": "D", "analysis": "没有债务和优先股，固定财务费用为零，财务杠杆系数等于1。", "is_revised": false}, {"id": 20, "type": "单选", "stem": "下列资金结构调整的方法中，属于减量调整的是( )", "options": {"A": "债转股", "B": "发行新债", "C": "提前归还借款", "D": "增发新股偿还债务"}, "answer": "C", "analysis": "提前归还借款会减少资金总量，属于减量调整。", "is_revised": false}, {"id": 21, "type": "单选", "stem": "下列关于资本成本比较法优点的表述中，正确的是（ ）", "options": {"A": "能够充分考虑不同方案的财务风险差异", "B": "测算过程简单，决策直观，便于快速筛选方案", "C": "能够精确反映权益资本的真实成本", "D": "能自动兼顾企业价值最大化目标"}, "answer": "B", "analysis": "资本成本比较法优点是测算简单、决策直观、便于快速筛选方案。", "is_revised": false}, {"id": 22, "type": "单选", "stem": "资本成本比较法进行资本结构决策的基本思路是（ ）", "options": {"A": "选择综合资本成本最低的筹资方案", "B": "选择财务风险最低的筹资方案", "C": "选择每股收益最大的筹资方案", "D": "选择负债比例最高的筹资方案"}, "answer": "A", "analysis": "资本成本比较法选择综合资本成本（WACC）最低的方案。", "is_revised": false}, {"id": 23, "type": "单选", "stem": "B公司拟发行优先股40万股，发行总价200万元，预计年股利率5%,发行费用10万元。B公司该优先股的资本成本率为( )。", "options": {"A": "4.31%", "B": "5.26%", "C": "5.63%", "D": "6.23%"}, "answer": "B", "analysis": "K=200×5%÷(200−10)=10÷190≈5.26%。", "is_revised": false}, {"id": 24, "type": "单选", "stem": "与经营杠杆系数同方向变化的是( )。", "options": {"A": "产品价格", "B": "单位变动成本", "C": "销售量", "D": "企业的利息费用"}, "answer": "B", "analysis": "单位变动成本与经营杠杆系数同向变化；产品价格、销量、利息费用与DOL反向或无关。", "is_revised": false}, {"id": 25, "type": "单选", "stem": "如果企业一定期间内的固定生成成本和固定财务费用均不为0，则由上述因素共同作用而的杠杆效应属于( )", "options": {"A": "经营杠杆效应", "B": "财务杠杆效应", "C": "联合杠杆效应", "D": "风险杠杆效应"}, "answer": "C", "analysis": "固定经营成本产生经营杠杆，固定财务费用产生财务杠杆，共同作用形成联合杠杆效应。", "is_revised": false}, {"id": 26, "type": "单选", "stem": "某企业发行5年期债券，债券面值为1000元，票面利率10%，每年付息1次，发行价格为1100元，筹资费率3%，所得税税率25%，则该债券的资本成本是( )", "options": {"A": "9.37%", "B": "7.03%", "C": "7.36%", "D": "6.66%"}, "answer": "B", "analysis": "K=1000×10%×(1−25%)÷[1100×(1−3%)]=75÷1067≈7.03%。", "is_revised": false}, {"id": 27, "type": "单选", "stem": "某企业某年的财务杠杆系数为2.5,息税前利润(EBIT)的计划增长率为10%,假定其他因素不变，则该年普通股每股收益(EPS)的增长率为( )。", "options": {"A": "4%", "B": "5%", "C": "20%", "D": "25%"}, "answer": "D", "analysis": "EPS增长率=财务杠杆系数×EBIT增长率=2.5×10%=25%。", "is_revised": false}, {"id": 28, "type": "单选", "stem": "债券成本一般要低于普通股成本，这主要是因为( )。", "options": {"A": "债券的发行量小", "B": "债券的利息固定", "C": "债券风险较小，其利息具有抵税效应", "D": "债券的筹资费用少"}, "answer": "C", "analysis": "债券风险小于股票，且利息可税前扣除，所以债券成本低于普通股成本。", "is_revised": false}, {"id": 29, "type": "单选", "stem": "某公司普通股目前的股价为10元/股，筹资费率为8%,刚刚支付的每股股利为2元，股利固定增长率3%,则该股票的资金成本为( )。", "options": {"A": "22.39%", "B": "21.74%", "C": "24.74%", "D": "25.39%"}, "answer": "D", "analysis": "K=2×(1+3%)÷[10×(1−8%)]+3%=2.06÷9.2+3%≈22.39%+3%=25.39%。", "is_revised": false}, {"id": 30, "type": "单选", "stem": "某企业2019年的销售额为1000万元，变动成本600万元，固定经营成本200万元，利息费用10万元，没有融资租赁和优先股，预计2020年息税前利润增长率为10%,则2020年的每股利润增长率为( )", "options": {"A": "10%", "B": "10.5%", "C": "15%", "D": "12%"}, "answer": "B", "analysis": "DOL=(1000−600)÷200=2；DFL=200÷(200−10)≈1.053；EBIT增长10%时EPS增长=10%×1.053≈10.5%。", "is_revised": false}, {"id": 31, "type": "单选", "stem": "无差别点是指使不同资本结构的每股收益相等时的( )。", "options": {"A": "销售收入", "B": "变动成本", "C": "固定成本", "D": "息税前利润"}, "answer": "D", "analysis": "每股收益无差别点是两种方案EPS相等时的息税前利润（EBIT）。", "is_revised": false}, {"id": 32, "type": "单选", "stem": "下列各项中，运用普通股每股收益无差别点确定最佳资本结构时，需计算的指标是( )。", "options": {"A": "息税前利润", "B": "营业利润", "C": "净利润", "D": "利润总额"}, "answer": "A", "analysis": "每股收益无差别点法需要计算息税前利润（EBIT）无差别点。", "is_revised": false}, {"id": 33, "type": "单选", "stem": "某股票当前的市场价格为20元/股，每股股利1元，预期股利增长率为4%,则其资本成本率为( )。", "options": {"A": "4%", "B": "5%", "C": "9.2%", "D": "9%"}, "answer": "D", "analysis": "K=1÷20+4%=9%。", "is_revised": false}, {"id": 34, "type": "单选", "stem": "在某企业的资金总额中，债券筹集的资金占40%;已知债券筹集的资金在500万元以下时其资本成本为4%,在500万元以上时其资本成本为6%,则在债券筹资方式下企业的筹资总额分界点是( )万元。", "options": {"A": "1000", "B": "1250", "C": "1500", "D": "1650"}, "answer": "B", "analysis": "筹资总额分界点=某一方式的成本分界点÷该方式在资本中的比重=500÷40%=1250万元。", "is_revised": false}, {"id": 35, "type": "单选", "stem": "在个别资本成本的计算中，不必考虑筹资费用影响因素的是( )。", "options": {"A": "长期借款成本", "B": "债券成本", "C": "留用利润成本", "D": "普通股成本"}, "answer": "C", "analysis": "留用利润是企业内部留存收益，没有筹资费用，其成本是股东放弃股利的机会成本。", "is_revised": false}, {"id": 36, "type": "单选", "stem": "下列筹资活动中，不会加大财务杠杆作用的是( )", "options": {"A": "增发普通股", "B": "增发优先股", "C": "增发公司债券", "D": "增加银行借款"}, "answer": "A", "analysis": "增发普通股不增加固定财务费用，不会加大财务杠杆；优先股、债券、借款都会增加。", "is_revised": false}, {"id": 37, "type": "单选", "stem": "E公司全部长期资本为5000万元，债务资本比率为0.3,债务年利率为7%,公司所得税税率为25%。在息税前利润为600万元时，税后利润为371.25万元，则其财务杠杆系数为( )。", "options": {"A": "1.09", "B": "1.21", "C": "1.32", "D": "1.45"}, "answer": "B", "analysis": "利息=5000×0.3×7%=105万元，息税前利润600万元，所得税税率25%，税后利润=(600−105)×(1−25%)=371.25万元，DFL=600÷(600−105)≈1.21。【修订】原题干税后利润300万元与数据矛盾，已改为371.25万元。", "is_revised": true}, {"id": 38, "type": "单选", "stem": "企业向银行取得借款100万元，年利率5%,期限3年。每年付息一次，到期还本，所得税税率25%,手续费忽略不计，则该项借款的资本成本为( )", "options": {"A": "3.75%", "B": "5%", "C": "4.5%", "D": "3%"}, "answer": "A", "analysis": "K=5%×(1−25%)=3.75%。", "is_revised": false}, {"id": 39, "type": "单选", "stem": "下列关于最佳资本结构的表述中，错误的是( )", "options": {"A": "最佳资本结构在理论上是存在的", "B": "资本结构优化的目标是提高企业价值", "C": "企业平均资本成本最低时资本结构最佳", "D": "企业的最佳资本结构应当长期固定不变"}, "answer": "D", "analysis": "最佳资本结构是动态的，会随企业内外部条件变化而调整，不是长期固定不变。", "is_revised": false}, {"id": 40, "type": "单选", "stem": "某企业2019年的销售额1000万元，变动成本600万元，固定经营成本200万元，预计2020年固定成本不变，则2020年的经营杠杆系数为( )", "options": {"A": "2", "B": "3", "C": "4", "D": "无法计算"}, "answer": "A", "analysis": "DOL=(1000−600)÷(1000−600−200)=400÷200=2。", "is_revised": false}, {"id": 41, "type": "单选", "stem": "下列说法中正确的是( )。", "options": {"A": "企业的资本结构就是企业的财务结构", "B": "企业的财务结构不包括短期负债", "C": "狭义的资本结构中不包括短期负债", "D": "资本结构又称为杠杆资本结构"}, "answer": "C", "analysis": "狭义资本结构只包括长期债务与股权资本，不包括短期负债；A、B、D表述错误。", "is_revised": false}, {"id": 42, "type": "多选", "stem": "关于资本成本比较法、每股收益分析法(EBIT-EPS)与公司价值比较法，下列说法中正确的有( )。", "options": {"A": "资本成本比较法忽视了不同方案财务风险的差异", "B": "每股收益分析法本质上追求的是会计利润最大化", "C": "当预计未来EBIT极度不稳定、行业周期性极强时，公司价值比较法的结论通常比EPS法更稳健", "D": "公司价值比较法在理论上最为完善，因此在所有实务场景下都应完全替代前两者", "E": "只有公司价值比较法将财务困境成本纳入了考量范畴"}, "answer": "ABCE", "analysis": "成本比较法忽视财务风险差异，A对；EPS法追求会计利润最大化，B对；价值比较法更适合EBIT波动大的企业，C对；D过于绝对，错误。", "is_revised": false}, {"id": 43, "type": "多选", "stem": "与资本成本比较法相比，公司价值比较法具有的显著优点包括( )。", "options": {"A": "能够直接反映企业整体的市场公允价值", "B": "充分考虑了高负债带来的财务困境成本等风险因素", "C": "计算过程极其简单，不需要预测未来现金流", "D": "符合“股东财富最大化”的现代企业财务管理目标", "E": "彻底消除了参数估计的主观性，结果绝对精确"}, "answer": "ABD", "analysis": "价值比较法反映整体公允价值、考虑财务困境成本、符合股东财富最大化目标；计算并不简单也不绝对精确，C、E错。", "is_revised": false}, {"id": 44, "type": "多选", "stem": "在实际操作中，公司价值比较法面临的主要局限性体现在( )。", "options": {"A": "未来自由现金流(FCFF)的预测存在极大的不确定性", "B": "财务困境成本和代理成本难以准确量化", "C": "完全无法体现负债的税盾效应(利息抵税)", "D": "折现率(WACC)的确定依赖于较多的市场假设和估计", "E": "只适用于没有负债的完全权益企业"}, "answer": "ABD", "analysis": "价值比较法局限在于未来FCFF预测不确定、财务困境与代理成本难量化、WACC依赖假设；它体现了税盾效应，C错。", "is_revised": false}, {"id": 45, "type": "多选", "stem": "以下各项中，反映联合杠杆作用的有( )。", "options": {"A": "说明普通股每股收益的变动幅度", "B": "预测普通股每股收益", "C": "衡量企业的总体风险", "D": "说明企业财务状况", "E": "反映企业的获利能力"}, "answer": "ABC", "analysis": "联合杠杆可说明EPS变动幅度、预测EPS、衡量企业总体风险；D、E不是其主要作用。", "is_revised": false}, {"id": 46, "type": "多选", "stem": "资本结构分析所指的资本包括( )。", "options": {"A": "长期债务", "B": "优先股", "C": "普通股", "D": "短期借款", "E": "应付账款"}, "answer": "ABC", "analysis": "资本结构中的资本指长期债务、优先股和普通股，不包括短期借款和应付账款。", "is_revised": false}, {"id": 47, "type": "多选", "stem": "以下关于经营杠杆的表述中，正确的是：", "options": {"A": "经营杠杆高的企业，息税前利润对销售量的变动更敏感。", "B": "在销售额下降时，高经营杠杆会加剧企业的亏损风险。", "C": "经营杠杆系数越大，企业的经营风险越低。", "D": "固定成本占比越高，经营杠杆效应越显著。", "E": "企业可通过减少固定成本投入来降低经营杠杆。"}, "answer": "ABDE", "analysis": "经营杠杆高则EBIT对销量敏感、销量下降时亏损风险大、固定成本占比高杠杆大、减少固定成本可降低杠杆；C说法相反。", "is_revised": false}, {"id": 48, "type": "多选", "stem": "如果不考虑优先股，筹资决策中联合杠杆系数的性质包括( )。", "options": {"A": "联合杠杆系数越大，企业的经营风险越大", "B": "联合杠杆系数越大，企业的财务风险越大", "C": "联合杠杆系数能够起到财务杠杆和经营杠杆的综合作用", "D": "联合杠杆系数能够表达企业边际贡献与税前利润的比率", "E": "联合杠杆系数能够估计出销售额变动对每股收益的影响"}, "answer": "CDE", "analysis": "联合杠杆综合了经营与财务杠杆，等于边际贡献÷税前利润，可估计销售额变动对EPS的影响；A、B把总体风险片面归为某一种风险。", "is_revised": false}, {"id": 49, "type": "多选", "stem": "资本成本比较法的主要缺点包括( )。", "options": {"A": "只比较资本成本，忽视不同方案财务风险的差异", "B": "权益资本成本等个别资本成本难以准确确定", "C": "计算过程过于复杂，不具可操作性", "D": "两个方案WACC相同时无法区分其风险高低", "E": "完全不能用于任何企业的资本结构决策"}, "answer": "ABD", "analysis": "资本成本比较法缺点：只看成本忽视风险、个别资本成本难准确确定、WACC相同时无法区分风险；计算并不复杂，C、E错。", "is_revised": false}, {"id": 50, "type": "多选", "stem": "下列属于资本成本比较法优点的有( )。", "options": {"A": "测算过程相对简单", "B": "决策标准直观，便于比较", "C": "能充分考虑各方案的财务风险差异", "D": "便于在多个备选方案中快速筛选", "E": "能精确确定权益资本成本"}, "answer": "ABD", "analysis": "优点是测算简单、标准直观、便于快速筛选；不能充分考虑财务风险差异，也不能精确确定权益成本，C、E错。", "is_revised": false}, {"id": 51, "type": "多选", "stem": "决定资本成本高低的因素有( )。", "options": {"A": "资本供求关系变化", "B": "预期通货膨胀率高低", "C": "证券市场价格波动程度", "D": "企业风险的大小", "E": "企业对资本的需求量"}, "answer": "ABCDE", "analysis": "资本成本受资本供求、预期通胀、证券市场价格波动、企业风险大小及资本需求量等因素影响。", "is_revised": false}, {"id": 52, "type": "多选", "stem": "最佳资本结构是指( )", "options": {"A": "企业价值最大", "B": "加权平均资本成本最低", "C": "每股收益最大", "D": "净资产值最大", "E": "净利润值最大"}, "answer": "AB", "analysis": "最佳资本结构是企业价值最大、加权平均资本成本最低时的资本结构。", "is_revised": false}, {"id": 53, "type": "多选", "stem": "资本结构决策的每股收益分析法体现的目标包括( )。", "options": {"A": "股东权益最大化", "B": "股票价值最大化", "C": "公司价值最大化", "D": "利润最大化", "E": "资本最大化"}, "answer": "D", "analysis": "每股收益分析法以每股收益（利润）最大化为决策目标。", "is_revised": false}, {"id": 54, "type": "多选", "stem": "以下各项中，属于资本成本率中用资费用的有（）", "options": {"A": "债券利息", "B": "股票股利", "C": "借款手续费", "D": "律师费", "E": "发行注册费"}, "answer": "AB", "analysis": "用资费用是使用资金支付的代价，如债券利息、股票股利；手续费、律师费、注册费属于筹资费用。", "is_revised": false}, {"id": 55, "type": "多选", "stem": "关于资本价值的计量基础，下列说法正确的有（）", "options": {"A": "账面价值基础适用于评价过去业绩，但可能不符合公司当前实际筹资风险", "B": "市场价值基础最能反映当前筹资的边际资本成本，适合在资本市场有效时使用", "C": "目标价值基础能够避免因市场价值波动而频繁调整资本结构，但目标值的确定存在主观性", "D": "当公司股价与账面价值严重偏离时，采用账面价值计算WACC可能导致投资决策失误", "E": "杠杆租赁的本金偿还属于用资费用，应在目标价值权重中予以体现"}, "answer": "ABCD", "analysis": "账面价值、市场价值、目标价值基础各有适用条件与局限；杠杆租赁本金偿还是还本，不属于用资费用，E错。", "is_revised": false}, {"id": 56, "type": "多选", "stem": "影响企业综合资本成本率的因素有（）", "options": {"A": "个别资本成本率", "B": "资本结构", "C": "企业所得税税率", "D": "筹资规模", "E": "筹资期限的长短"}, "answer": "AB", "analysis": "综合资本成本=Σ（个别资本成本率×该资本比重），主要取决于个别资本成本率和资本结构。", "is_revised": false}, {"id": 57, "type": "多选", "stem": "下列关于联合杠杆的描述中，正确的有( )。", "options": {"A": "用来估计销售量变动对息税前利润的影响", "B": "用来估计营业收入变动对每股收益造成的影响", "C": "揭示经营杠杆与财务杠杆之间的相互关系", "D": "揭示企业面临的风险对企业投资的影响", "E": "为达到某一个既定的总杠杆系数，经营杠杆和财务杠杆可以有很多不同的组合"}, "answer": "BCE", "analysis": "联合杠杆估计营业收入变动对EPS的影响，揭示经营杠杆与财务杠杆的关系，二者有多种组合；A是经营杠杆的作用，D错误。", "is_revised": false}, {"id": 58, "type": "多选", "stem": "下列情形中，较适合采用资本成本比较法进行资本结构决策的有( )。", "options": {"A": "融资渠道简单、主要在银行贷款与少量股权融资间选择的小型企业", "B": "处于充分竞争行业、对融资成本高度敏感、利润率较薄的企业", "C": "负债率已很高、备选方案间负债水平差异巨大的企业", "D": "需要在复杂决策初期快速排除成本明显过高方案的企业", "E": "备选方案财务风险差异显著、需重点评估破产概率的企业"}, "answer": "ABD", "analysis": "资本成本比较法适合融资简单的小企业、成本敏感薄利企业及决策初期快速筛选；负债率已高或风险差异大的方案不宜只用成本比较。", "is_revised": false}, {"id": 59, "type": "多选", "stem": "下列资本结构观点中，属于早期的资本结构理论的有( )。", "options": {"A": "净收益观点", "B": "代理理论", "C": "净营业收益观点", "D": "传统折中观点", "E": "信号传递理论"}, "answer": "ACD", "analysis": "早期资本结构理论包括净收益观点、净营业收益观点和传统折中观点；代理理论、信号传递理论属于现代资本结构理论。", "is_revised": false}, {"id": 60, "type": "多选", "stem": "下列关于财务杠杆的论述中，正确的有( )。", "options": {"A": "在资本总额及负债比率不变的情况下，财务杠杆系数越高，每股收益增长越快", "B": "财务杠杆利益指利用债务筹资给企业自有资本带来的额外收益", "C": "财务杠杆系数反映财务杠杆的作用程度", "D": "财务杠杆系数越大，财务风险越大", "E": "财务风险是指全部资本中债务资本比率的变化带来的风险"}, "answer": "ABCDE", "analysis": "财务杠杆系数越高EPS增长越快、其反映杠杆利益与作用程度、系数越大财务风险越大，财务风险源于债务资本比率变化。", "is_revised": false}, {"id": 61, "type": "多选", "stem": "下列表述中，符合MM资本结构理论假设的有( )。", "options": {"A": "公司在无税收的环境中经营", "B": "公司营业风险的高低由息税前利润标准差来衡量，公司营业风险决定其风险等级;投资者对所有公司未来盈利及风险的预期相同", "C": "投资者不支付证券交易成本，所有债务利率相同", "D": "公司为零增长公司，即年平均盈利额不变", "E": "个人和公司均可发行无风险债券，并有无风险利率"}, "answer": "ABCDE", "analysis": "MM理论的假设包括无税收、营业风险决定风险等级、无交易成本、零增长、个人与公司均可按无风险利率借债等。", "is_revised": false}, {"id": 62, "type": "多选", "stem": "下列关于经营杠杆系数的表述中，正确的有( )。", "options": {"A": "在固定成本不变的情况下，经营杠杆系数说明了销售额变动所引起息税前利润变动的幅度", "B": "在固定成本不变的情况下，营业收入越大，经营杠杆系数越大，经营风险就越小", "C": "在固定成本不变的情况下，营业收入越大，经营杠杆系数越小，经营风险就越小", "D": "当销售额达到盈亏临界点时，经营杠杆系数趋近于无穷大", "E": "企业一般可以通过增加营业收入、降低产品单位变动成本、降低固定成本总额等措施使经营风险降低"}, "answer": "ACDE", "analysis": "营业收入越大经营杠杆系数越小、经营风险越小，B错；A、C、D、E均正确描述了经营杠杆系数。", "is_revised": false}, {"id": 63, "type": "多选", "stem": "资本成本包括用资费用和筹资费用两部分，其中属于用资费用的有( )", "options": {"A": "向股东支付的股利", "B": "向债权人支付的利息", "C": "借款手续费", "D": "债券发行费", "E": "杠杆租赁的本金"}, "answer": "AB", "analysis": "用资费用包括向股东支付的股利和向债权人支付的利息；手续费、发行费属于筹资费用，本金不是费用。", "is_revised": false}, {"id": 64, "type": "判断", "stem": "在一定的产销规模内，固定成本总额相对保持不变。如果产销规模超出了一定的限度，固定成本总额也会发生一定的变动。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "固定成本在相关范围内总额不变，超过一定产销规模后会阶梯式变动。", "is_revised": false}, {"id": 65, "type": "判断", "stem": "净收益观点认为，在公司的资本结构中，债务资本的比例越小，公司的净收益或税后利润越多，公司的价值就越高。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "净收益观点认为债务比例越高公司价值越高，题目说反了。", "is_revised": false}, {"id": 66, "type": "判断", "stem": "一般而言，从投资者的角度，股票投资的风险高于债券，因此，股票投资的必要报酬率可以在债券利率的基础上再加上股票投资高于债券投资的风险报酬率。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股票风险高于债券，必要报酬率=债券利率+股票高于债券的风险报酬率。", "is_revised": false}, {"id": 67, "type": "判断", "stem": "根据企业所得税法的规定，公司以税后利润向股东分派股利，故股权资本成本没有抵税利益。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "股利从税后利润中支付，不能税前扣除，所以股权资本成本没有抵税利益。", "is_revised": false}, {"id": 68, "type": "判断", "stem": "当资本结构不变时，个别资本成本率越低，则综合资本成本率越高;反之，个别资本成本率越高，则综合资本成本率越低。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "资本结构不变时，个别资本成本率越低，综合资本成本率越低，题目说反了。", "is_revised": false}, {"id": 69, "type": "判断", "stem": "在企业一定的营业规模内，变动成本随营业总额的增加而增加，固定成本也是因营业总额的增加而增加，而不是保持固定不变。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "固定成本在相关范围内不随营业额增加而增加，保持相对固定。", "is_revised": false}, {"id": 70, "type": "判断", "stem": "资本成本比较法一般适用于资本规模较大、资本结构较为复杂的非股份制企业。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "资本成本比较法适用于资本规模较小、结构较简单的企业，题目说反了。", "is_revised": false}, {"id": 71, "type": "判断", "stem": "净营业收入观点认为，在公司的资本结构中，债务资本的比例越高，公司的价值就越高。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "净营业收益观点认为资本结构不影响公司价值；认为负债越多价值越高的是净收益观点。", "is_revised": false}, {"id": 72, "type": "判断", "stem": "企业的整个经营业绩可以用企业全部投资的利润率来衡量，并可与与企业全部资本的成本率相比较，如果利润率高于成本率，可以认为企业经营有利。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "全部投资利润率高于全部资本成本率说明经营有利，反之则不利。", "is_revised": false}, {"id": 73, "type": "判断", "stem": "资本成本率是企业实际支付的成本率。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "资本成本率是投资者要求的必要报酬率（机会成本），不是企业实际支付的成本率。", "is_revised": false}, {"id": 74, "type": "判断", "stem": "公司价值比较法充分考虑了公司的财务风险和资本成本等因素的影响，进行资本结构的决策以公司价值最大化为标准，通常用于资本规模较大的上市公司。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "公司价值比较法考虑财务风险和资本成本，以公司价值最大化为标准，适用于资本规模较大的上市公司。", "is_revised": false}, {"id": 75, "type": "判断", "stem": "F公司准备发行一批优先股，每股发行价格111元，每股发行费用1元，预计年股息为每股15元，则其资本成本率约为13.64%。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "K=15÷(111−1)=15÷110≈13.64%。", "is_revised": false}, {"id": 76, "type": "判断", "stem": "一般而言，一个投资项目只有当期投资报酬率低于其资本成本率时，在经济上才是合理的;否则，该项目将无利可图，甚至会发生亏损。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "投资项目报酬率高于资本成本率时才合理，题目说反了。", "is_revised": false}, {"id": 77, "type": "判断", "stem": "某种资本的用资费用高，其成本率就高;反之，用资费用低，其成本率就低。（ ）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "在筹资额和筹资费用既定时，用资费用越高，资本成本率越高。", "is_revised": false}, {"id": 78, "type": "判断", "stem": "每股收益分析法的决策目标是股东财富最大化或股票价值最大化，而不是公司价值最大化。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "每股收益分析法的决策目标是利润最大化（每股收益最大化），不是股东财富最大化。", "is_revised": false}, {"id": 79, "type": "判断", "stem": "根据企业所得税法的规定，企业债务的利息不允许从税前利润中扣除。（ ）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "债务利息允许在税前扣除，具有抵税效应。", "is_revised": false}, {"id": 80, "type": "简答", "stem": "试说明每股收益分析法的基本原理和决策标准。", "options": {}, "answer": "原理：把资本结构优化转化为每股收益（EPS）最大化，计算两种或多种筹资方案EPS相等时的息税前利润无差别点，据此判断不同EBIT水平下的最优方案。决策标准：预计EBIT高于无差别点时选负债筹资，低于时选股权筹资，等于时两者均可。", "analysis": "核心是“算无差别点、比预计EBIT”，注意它追求的是每股收益最大而非公司价值最大。", "is_revised": false}, {"id": 81, "type": "简答", "stem": "简述资本结构的价值基础。", "options": {}, "answer": "资本结构的价值基础有三种：账面价值基础（以账面数为权数，资料易得但可能脱离现时实际）、市场价值基础（以市场价为基础，反映现时资本成本和风险，适用于市场有效时）、目标价值基础（以目标资本结构权数计算，体现未来目标但目标值确定带主观性）。", "analysis": "账面、市场、目标三种基础，各自回答“权数按什么价值确定”。", "is_revised": false}, {"id": 82, "type": "简答", "stem": "试说明广义资本结构与狭义资本结构的区别。", "options": {}, "answer": "广义资本结构指企业全部资本的构成及其比例关系，包括长期资本和短期负债；狭义资本结构仅指长期债务资本与股权资本的构成比例，不包括短期负债。财务管理通常使用狭义资本结构。", "analysis": "区别就在“是否包含短期负债”，广义全包，狭义只看长期。", "is_revised": false}, {"id": 83, "type": "简答", "stem": "试说明公司价值比较法的基本原理和决策标准。", "options": {}, "answer": "原理：公司价值=股权价值+债务价值，股权价值按未来预期收益（或自由现金流）折现，债务价值按面值或市场价值；同时计算综合资本成本。决策标准：选择公司总价值最大、同时加权平均资本成本最低的资本结构。", "analysis": "以“公司价值最大化”为标准，兼顾风险和资本成本，理论上最完善。", "is_revised": false}, {"id": 84, "type": "简答", "stem": "试分析资本成本对企业财务管理的作用。", "options": {}, "answer": "①资本成本是选择筹资方式、进行资本结构决策的依据；②是评价投资项目可行性的标准（投资报酬率需高于资本成本率）；③是衡量企业经营成果的基准（全部投资利润率应高于资本成本率）；④是分配利润时确定最低留存收益要求的参考。", "analysis": "四条作用：筹资依据、投资标准、业绩基准、分配参考。", "is_revised": false}, {"id": 85, "type": "简答", "stem": "简述资本结构的意义。", "options": {}, "answer": "意义：有利于合理安排筹资结构、降低资本成本；有利于发挥财务杠杆作用、提高股东收益；有利于合理配置资源、提高企业价值；有利于增强企业抗风险能力和财务稳定性。", "analysis": "围绕“降成本、用杠杆、提价值、控风险”作答。", "is_revised": false}, {"id": 86, "type": "简答", "stem": "简述资本结构的种类。", "options": {}, "answer": "资本结构种类：①按是否包含短期负债分为广义资本结构和狭义资本结构；②按决策目标分为最优资本结构和一般资本结构；③按价值基础分为账面价值、市场价值和目标价值资本结构。", "analysis": "三种分类角度：范围、目标、价值基础。", "is_revised": false}, {"id": 87, "type": "简答", "stem": "试说明资本成本中用资费用和筹资费用的不同特性。", "options": {}, "answer": "用资费用是企业在使用资金过程中支付的经常性费用（如利息、股息、股利），与资金使用时间长短有关，属于变动性费用；筹资费用是企业在筹集资金过程中一次性支付的费用（如手续费、发行费、律师费、注册费），与筹资次数有关，属于固定性费用，作为筹资额的扣除项处理。", "analysis": "用资费“经常发生、与时间有关”，筹资费“一次性、与次数有关”。", "is_revised": false}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+
+  let state = {
+    answers: {},     // qid -> { chosen: "A" | "AD" | "self", correct: true|false }
+    flagged: {},     // qid -> true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {
+      // Ignore offline file:// localStorage restrictions gracefully
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz"; // "quiz" | "memo"
+  const multiDraft = {};  // qid -> Set of chosen option keys
+  const subjOpen = {};    // qid -> true
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtText(str) {
+    return escHtml(str).replace(/\r?\n/g, "<br>");
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") {
+      return chosen === getJudgeLetter(q);
+    }
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    const done = ansKeys.length;
+    let objDone = 0, objOk = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++;
+        if (rec.correct) objOk++;
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML =
+      `已做 <strong>${done} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) {
+        typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+      }
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterType = btn.dataset.type;
+        renderAll();
+      });
+    });
+    document.getElementById("qbRevBtn").addEventListener("click", () => {
+      onlyRevised = !onlyRevised;
+      renderAll();
+    });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => {
+      onlyFlagged = !onlyFlagged;
+      renderAll();
+    });
+
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) {
+      badges += `<span class="badge badge-rev">【修订】</span>`;
+    }
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded
+        ? new Set(String(rec.chosen || "").toUpperCase().split(""))
+        : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) {
+          if (correctLetters.has(k)) cls += " correct";
+        } else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) {
+          cls += " selected";
+        }
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span>` +
+          `</div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions">` +
+          `<button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button>` +
+          `</div>`;
+      }
+    } else {
+      // Subjective: 简答 / 计算
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) {
+        bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      }
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button>` +
+        `</div>`;
+    }
+
+    // Feedback / Analysis
+    let fbCls = "qb-feedback";
+    if (showAns) fbCls += " show";
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const fbHtml = `<div class="${fbCls}">` +
+      `<div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div>` +
+      `<div>${fmtText(q.analysis || "暂无解析")}</div>` +
+      `</div>`;
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head">` +
+      `<div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button>` +
+      `</div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      bodyHtml + fbHtml + `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    // Bind option clicks
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    // Bind multi submit
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) {
+          alert("请先至少勾选一个选项再提交核对。");
+          return;
+        }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind redo
+    listEl.querySelectorAll("[data-redo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.redo);
+        delete state.answers[qid];
+        delete multiDraft[qid];
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind subjective toggle
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.toggleSubj);
+        subjOpen[qid] = !subjOpen[qid];
+        renderAll();
+      });
+    });
+
+    // Bind self-rating (已掌握 / 待二刷)
+    listEl.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.rate);
+        const ok = btn.dataset.val === "ok";
+        state.answers[qid] = { chosen: "self", correct: ok };
+        if (ok) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Bind manual flag button
+    listEl.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.flag);
+        if (state.flagged[qid]) delete state.flagged[qid];
+        else state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+  }
+
+  // Mode toggle
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+
+  // Reset progress with confirmation
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Dual tab switch
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  // Init
+  loadState();
+  updateStats();
+  renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+<div class="cf-kbd-pop" id="cfKbdPop" data-cf-ux="kbd-help">
+  <div class="cf-kbd-pop-title"><span>题库快捷键</span><button type="button" class="cf-kbd-pop-close" id="cfKbdClose">ESC</button></div>
+  <div class="cf-kbd-row"><span>选择选项（判断 1/A=对，2/B=错）</span><span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="cf-kbd-row"><span>展开 / 收起当前题解析</span><span><kbd>Space</kbd></span></div>
+  <div class="cf-kbd-row"><span>提交多选 / 跳至下一题</span><span><kbd>Enter</kbd></span></div>
+  <div class="cf-kbd-row"><span>上一题 / 下一题</span><span><kbd>K</kbd>/<kbd>J</kbd> · <kbd>↑</kbd>/<kbd>↓</kbd></span></div>
+  <div class="cf-kbd-row"><span>开关此帮助</span><span><kbd>?</kbd></span></div>
+</div>
+<script data-cf-ux="kbd">
+(function () {
+  var listEl = document.getElementById("qbList");
+  var popEl = document.getElementById("cfKbdPop");
+  var closeBtn = document.getElementById("cfKbdClose");
+  if (!listEl) return;
+
+  var focusedId = null;
+
+  function getCards() {
+    return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card"));
+  }
+
+  function applyFocus(scroll) {
+    var cards = getCards();
+    if (!cards.length) return null;
+    var target = null;
+    if (focusedId) {
+      target = cards.find(function (c) { return c.id === focusedId; }) || null;
+    }
+    if (!target) {
+      target = cards[0];
+      focusedId = target.id;
+    }
+    cards.forEach(function (c) { c.classList.toggle("cf-kbd-focus", c === target); });
+    if (scroll) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return target;
+  }
+
+  function stepFocus(delta) {
+    var cards = getCards();
+    if (!cards.length) return;
+    var idx = cards.findIndex(function (c) { return c.id === focusedId; });
+    if (idx === -1) idx = 0;
+    else idx = Math.max(0, Math.min(cards.length - 1, idx + delta));
+    focusedId = cards[idx].id;
+    applyFocus(true);
+  }
+
+  listEl.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (!card) return;
+    focusedId = card.id;
+    applyFocus(false);
+  });
+
+  if (typeof MutationObserver === "function") {
+    var obs = new MutationObserver(function () {
+      if (document.body.classList.contains("mode-qb")) applyFocus(false);
+    });
+    obs.observe(listEl, { childList: true });
+  }
+
+  if (closeBtn && popEl) {
+    closeBtn.addEventListener("click", function () { popEl.classList.remove("open"); });
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("mode-qb")) return;
+    var active = document.activeElement;
+    var tag = active && active.tagName ? active.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (active && active.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Escape") {
+      if (popEl && popEl.classList.contains("open")) {
+        popEl.classList.remove("open");
+        e.preventDefault();
+      }
+      return;
+    }
+    if (e.key === "?") {
+      if (popEl) { e.preventDefault(); popEl.classList.toggle("open"); }
+      return;
+    }
+
+    var cards = getCards();
+    if (!cards.length) return;
+    var card = applyFocus(false);
+    if (!card) return;
+    var k = e.key.toLowerCase();
+
+    if (k === "j" || e.key === "ArrowDown") {
+      e.preventDefault();
+      stepFocus(1);
+      return;
+    }
+    if (k === "k" || e.key === "ArrowUp") {
+      e.preventDefault();
+      stepFocus(-1);
+      return;
+    }
+    if (e.key === " ") {
+      e.preventDefault();
+      var subjBtn = card.querySelector("[data-toggle-subj]");
+      if (subjBtn) {
+        subjBtn.click();
+      } else {
+        var fb = card.querySelector(".qb-feedback");
+        if (fb) fb.classList.toggle("show");
+      }
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var multiBtn = card.querySelector("[data-submit-multi]");
+      if (multiBtn && card.querySelector(".qb-opt.selected")) {
+        multiBtn.click();
+      } else {
+        stepFocus(1);
+      }
+      return;
+    }
+
+    var numMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+    var letter = numMap[k] || (["a", "b", "c", "d"].indexOf(k) !== -1 ? k.toUpperCase() : null);
+    if (letter) {
+      var opts = Array.prototype.slice.call(card.querySelectorAll(".qb-opt:not(:disabled)"));
+      if (!opts.length) return;
+      var target = null;
+      if (opts.length === 2) {
+        // True / False alignment by actual option label
+        if (letter === "A") target = opts.find(function (b) { return /对|正确/.test(b.textContent); }) || opts[0];
+        if (letter === "B") target = opts.find(function (b) { return /错|错误/.test(b.textContent); }) || opts[1];
+      } else {
+        target = opts.find(function (b) { return b.dataset.opt === letter; }) || null;
+      }
+      if (target) {
+        e.preventDefault();
+        target.click();
+      }
+    }
+  });
+})();
+</script>
+<script data-cf-pwa="sw">
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
