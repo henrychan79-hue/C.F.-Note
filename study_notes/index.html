@@ -1219,6 +1219,148 @@ html.view-list .cf-sig-gallery { display: none; }
   }
   .cf-sig-list { opacity: 1 !important; color: #666666 !important; }
 }
+/* Batch 1: Mistakes inline link, nav badge & progress backup modal */
+.nav-btn.nav-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.nav-err-cnt {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 11.5px;
+  color: var(--accent-dark);
+}
+.prog-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+  font-weight: 400;
+}
+.mistake-inline-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(204, 120, 92, 0.35);
+  transition: color 0.16s, border-color 0.16s;
+}
+.mistake-inline-link:hover {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent-dark);
+}
+.gallery-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+.gallery-hint-row .gallery-hint {
+  margin-top: 0;
+}
+.backup-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--caption);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s, border-color 0.16s;
+}
+.backup-trigger:hover {
+  color: var(--ink);
+  border-bottom-color: var(--hairline-strong);
+}
+.backup-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(46, 41, 37, 0.28);
+  padding: 18px;
+}
+.backup-modal-overlay.open { display: flex; }
+.backup-modal-card {
+  width: min(460px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 46px rgba(46, 41, 37, 0.16);
+}
+.bm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.bm-head h3 { margin: 0; font-size: 16px; color: var(--ink); font-weight: 600; }
+.bm-close {
+  border: 1px solid var(--hairline);
+  background: none;
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+.bm-sec { padding: 12px 0; border-top: 1px solid var(--hairline); }
+.bm-sec p { margin: 4px 0 10px; font-size: 12.8px; color: var(--muted); line-height: 1.65; }
+.bm-btn {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bm-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.bm-preview {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--stone);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.bm-preview.show { display: block; }
+.bm-radios { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; font-size: 12.5px; }
+.bm-err { font-size: 12.2px; margin-top: 8px; color: #9c4242; }
+.idx-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 120;
+  background: #2e2925;
+  color: #faf9f5;
+  font-size: 12.8px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.idx-toast.show { opacity: 0.94; transform: translateX(-50%) translateY(0); }
+@media (max-width: 819px) {
+  .nav-row { gap: 11px; }
+  .gallery-hint-row { display: none; }
+}
+@media print {
+  .backup-trigger, .backup-modal-overlay, .idx-toast { display: none !important; }
+}
 </style>
 <meta name="author" content="Beria">
 </head>
@@ -1237,6 +1379,7 @@ html.view-list .cf-sig-gallery { display: none; }
     <button type="button" class="nav-btn" id="navSup">补全公式</button>
     <button type="button" class="nav-btn" id="navSearch">检索</button>
     <button type="button" class="nav-btn" id="navDate">考试日期</button>
+    <a class="nav-btn nav-link" id="navMistakes" href="./mistakes.html">错题本</a>
   </nav>
 </header>
 
@@ -1286,7 +1429,10 @@ html.view-list .cf-sig-gallery { display: none; }
       <span id="totalProgText">已做 0 / 680 题 · 待二刷 0</span>
       <span class="exam-countdown" id="examCountdown"></span>
     </div>
-    <div class="gallery-hint">滚轮 / 拖拽 / ↑↓ 切换 · Enter 进入 · / 检索</div>
+    <div class="gallery-hint-row">
+      <div class="gallery-hint">滚轮 / 拖拽 / ↑↓ 切换 · Enter 进入 · / 检索</div>
+      <button type="button" class="backup-trigger" data-open-backup="1">导出 / 导入进度</button>
+    </div>
   </footer>
   <div class="cf-sig cf-sig-gallery" data-cf-sig="beria" aria-hidden="true">— Beria</div>
 </main>
@@ -1299,7 +1445,10 @@ html.view-list .cf-sig-gallery { display: none; }
   </div>
   <div class="list-summary-strip">
     <span id="listProgText">全书 <strong>680 题</strong> · 含 <strong>14 道【修订】题（15 处标记）</strong></span>
-    <span id="listExamText" class="exam-countdown"></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <button type="button" class="backup-trigger" data-open-backup="1">导出 / 导入进度</button>
+      <span id="listExamText" class="exam-countdown"></span>
+    </span>
   </div>
   <div class="chapter-grid" id="chapterGrid"></div>
 
@@ -1336,6 +1485,36 @@ html.view-list .cf-sig-gallery { display: none; }
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
+<!-- Progress Export / Import Modal -->
+<div class="backup-modal-overlay" id="backupModal" role="dialog" aria-modal="true" aria-label="导出或导入进度">
+  <div class="backup-modal-card">
+    <div class="bm-head">
+      <h3>导出 / 导入学习进度</h3>
+      <button type="button" class="bm-close" id="bmClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="bm-sec">
+      <strong style="font-size:13.2px;color:var(--ink);">导出为 JSON 备份</strong>
+      <p>打包全部 <code>cfnote_*</code> 本地进度（7 章作答、待二刷、错题连对状态及考试日期）。</p>
+      <button type="button" class="bm-btn" id="bmExportBtn">下载进度 JSON</button>
+    </div>
+    <div class="bm-sec">
+      <strong style="font-size:13.2px;color:var(--ink);">从 JSON 文件导入</strong>
+      <p>仅接受 <code>cfnote_*</code> 白名单键，导入前会校验格式并展示摘要。</p>
+      <input type="file" id="bmFileInput" accept=".json,application/json">
+      <div class="bm-err" id="bmErr"></div>
+      <div class="bm-preview" id="bmPreview">
+        <div id="bmSummary"></div>
+        <div class="bm-radios">
+          <label><input type="radio" name="bmMode" value="merge" checked> 合并保留更高 / 较新进度（推荐）</label>
+          <label><input type="radio" name="bmMode" value="overwrite"> 完全覆盖本地记录</label>
+        </div>
+        <button type="button" class="bm-btn" id="bmConfirmBtn">确认导入</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="idx-toast" id="idxToast"></div>
+
 <script>
 (function () {
   const DATA = {"chapters": [{"ch": 1, "num": "01", "title": "财务管理概论", "en": "Financial Management Overview", "category": "概念", "spine": "#8E8B82", "stars": "★★★★☆", "summary": "财务活动与六大关系、目标演进与委托-代理协调、企业组织形式及利率五因子。", "keywords": "概论 财务活动 财务关系 利润最大化 股东财富 企业价值 代理冲突 委托代理 独资 合伙 公司制 金融市场 货币市场 资本市场 利率 纯利率 通胀 违约 流动性 期限 政策性银行", "key": "cfnote_qb_ch1", "href": "./第1章_财务管理概论_交互版.html", "total": 85, "types": {"单选": 29, "多选": 23, "判断": 27, "简答": 6}, "revQ": 0, "revTags": 0, "revLabel": "0 修订"}, {"ch": 2, "num": "02", "title": "货币时间价值", "en": "Time Value of Money", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "复利与单利、普通/先付/递延/永续年金、有效年利率、风险报酬及 CAPM 模型。", "keywords": "货币时间价值 复利 单利 终值 现值 普通年金 先付年金 预付年金 递延年金 永续年金 偿债基金 资本回收额 EAR 有效年利率 标准差 离散系数 CAPM 风险报酬率 贝塔 β", "key": "cfnote_qb_ch2", "href": "./第2章_货币时间价值_交互版.html", "total": 115, "types": {"单选": 40, "多选": 23, "判断": 43, "简答": 9}, "revQ": 3, "revTags": 3, "revLabel": "3 题修订"}, {"ch": 3, "num": "03", "title": "长期筹资方式", "en": "Long-Term Financing", "category": "筹资", "spine": "#467353", "stars": "★★★★☆", "summary": "吸收直投与普通股、公司债券定价、银行长期借款、融资租赁与优先股/可转债。", "keywords": "长期筹资 筹资动机 直接筹资 间接筹资 吸收直接投资 投入资本 普通股 公司法 溢价发行 折价发行 债券 发行价格 长期借款 信用条件 补偿性余额 融资租赁 经营租赁 优先股 永续债 可转债 认股权证 销售百分比 EFN", "key": "cfnote_qb_ch3", "href": "./第3章_长期筹资方式_交互版.html", "total": 92, "types": {"单选": 23, "多选": 22, "判断": 36, "简答": 11}, "revQ": 2, "revTags": 2, "revLabel": "2 题修订"}, {"ch": 4, "num": "04", "title": "资本结构决策", "en": "Capital Structure", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "个别/综合资本成本 WACC、突破点 BP、营业/财务/联合杠杆及三大决策方法。", "keywords": "资本结构 个别资本成本 长期借款 债券成本 优先股 普通股 留存收益 WACC 加权平均 边际资本成本 MCC 突破点 BP DOL DFL DTL 营业杠杆 财务杠杆 联合杠杆 EPS无差别点 公司价值比较法 MM理论 权衡理论 净收益 净经营收益 FCFF", "key": "cfnote_qb_ch4", "href": "./第4章_资本结构决策_交互版.html", "total": 87, "types": {"单选": 41, "多选": 22, "判断": 16, "简答": 8}, "revQ": 1, "revTags": 1, "revLabel": "1 题修订"}, {"ch": 5, "num": "05", "title": "投资决策（原理+实务）", "en": "Investment Decisions", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "增量现金流、OCF 三算法、NPV/PI/IRR/回收期，含 7 道综合计算大题全拆解。", "keywords": "投资决策 增量现金流 沉没成本 机会成本 营业现金流量 OCF 折旧税盾 残值 净现值 NPV 获利指数 PI 内含报酬率 IRR 插值法 内插法 回收期 PP 动态回收期 DPP AAR 平均报酬率 装置能力指数 肯定当量 风险调整 敏感性分析 决策树 更新改造 EAA Q85 Q86 Q87 Q88 Q89 Q90 Q91", "key": "cfnote_qb_ch5", "href": "./第5章_投资决策（原理+实务）_交互版.html", "total": 91, "types": {"单选": 30, "多选": 24, "判断": 23, "简答": 7, "计算": 7}, "revQ": 2, "revTags": 2, "revLabel": "2 题修订"}, {"ch": 6, "num": "06", "title": "营运资本管理", "en": "Working Capital Management", "category": "计算", "spine": "#CC785C", "stars": "★★★★★", "summary": "流动资产/筹资配合、鲍曼与米勒-奥尔模型、CCC、信用 5C、EOQ 与商业信用。", "keywords": "营运资本 营运资金 流动资产 配合型 激进型 稳健型 现金持有 成本分析 鲍曼 存货模型 米勒奥尔 随机模型 现金周转期 CCC 应收账款 5C 信用政策 保理 存货 EOQ 经济批量 再订货点 保险储备 ABC分类 JIT 放弃现金折扣 票据贴现 短期融资券 抵押 质押", "key": "cfnote_qb_ch6", "href": "./第6章_营运资本管理_交互版.html", "total": 139, "types": {"单选": 38, "多选": 43, "判断": 50, "简答": 8}, "revQ": 3, "revTags": 3, "revLabel": "3 题修订"}, {"ch": 7, "num": "07", "title": "利润分配", "en": "Profit Distribution", "category": "概念", "spine": "#8E8B82", "stars": "★★★★☆", "summary": "法定分配顺序与公积金红线、股利理论与五大政策、关键日期、送股/分割/回购。", "keywords": "利润分配 弥补亏损 法定公积金 任意公积金 股利理论 MM无关 一鸟在手 税收差别 信号传递 代理理论 顾客效应 剩余股利 固定股利 稳定增长 固定支付率 低正常 宣告日 股权登记日 除息日 发放日 股票股利 资本公积转增 股票分割 拆股 股票回购 库藏股", "key": "cfnote_qb_ch7", "href": "./第7章_利润分配_交互版.html", "total": 71, "types": {"单选": 16, "多选": 16, "判断": 32, "简答": 7}, "revQ": 3, "revTags": 4, "revLabel": "3 题 / 4 处修订"}], "revisions": [{"ch": 2, "q": "Q32", "type": "单选", "tags": 1, "ans": "A", "note": "原选项 A 少一位数，已修正为 163,797.50。"}, {"ch": 2, "q": "Q52", "type": "多选", "tags": 1, "ans": "AD", "note": "原 D 误写 FVIFA(i,n)−A 且解析括号有误，已改正。"}, {"ch": 2, "q": "Q90", "type": "判断", "tags": 1, "ans": "正确", "note": "补充“没有通货膨胀”这一关键前提。"}, {"ch": 3, "q": "Q45", "type": "多选", "tags": 1, "ans": "ABC", "note": "现行《公司法》已取消“溢价发行须经批准”，删除原 D 项。"}, {"ch": 3, "q": "Q47", "type": "判断", "tags": 1, "ans": "错误", "note": "投入资本面向非股份制，与发行股票并列，原“对”冲突改“错”。"}, {"ch": 4, "q": "Q37", "type": "单选", "tags": 1, "ans": "B", "note": "原题干税后利润 300 万与数据矛盾，已改为 371.25 万（DFL ≈ 1.21）。"}, {"ch": 5, "q": "Q8", "type": "单选", "tags": 1, "ans": "C", "note": "原 C 为 17.66% 与线性内插不符，已改为 17.32%。"}, {"ch": 5, "q": "Q34", "type": "多选", "tags": 1, "ans": "BCD", "note": "原 C/D 仅写严格大于，已改为含等号：NPV≥0、PI≥1、IRR≥k。"}, {"ch": 6, "q": "Q23", "type": "单选", "tags": 1, "ans": "D", "note": "B 原写“手续费”不准确，已改为“预扣的贴现利息”。"}, {"ch": 6, "q": "Q40", "type": "多选", "tags": 1, "ans": "ABCDEFGJK", "note": "11 选项多选，原答案漏选 D“存货”，已补入。"}, {"ch": 6, "q": "Q102", "type": "判断", "tags": 1, "ans": "错误", "note": "与 Q23 口径冲突，年贴现率包含期限因素，改为“错”。"}, {"ch": 7, "q": "Q5", "type": "单选", "tags": 1, "ans": "B", "note": "原 B“提高每股收益”属回购动机，已替换为“增加公司注册资本”。"}, {"ch": 7, "q": "Q35", "type": "判断", "tags": 1, "ans": "正确", "note": "上市公司回购股份可注销或作库藏股持有，原“错”改为“对”。"}, {"ch": 7, "q": "Q70", "type": "简答", "tags": 2, "ans": "重写", "note": "含答案与解析 2 处标记：原答误写“股票股利 vs 转增”，已重写为“股票分割 vs 股票股利”。"}], "supplements": [{"ch": 1, "items": [{"name": "财务管理五项原则与政策性银行名单", "src": "教材补全（Q39 / Q58）"}, {"name": "金融市场主体广义口径提示", "src": "课件 L413 简写与题库 Q66 / Q75 口径对齐"}]}, {"ch": 2, "items": [{"name": "复利 / 单利终值与现值全套公式", "src": "课件公式提取缺失，由题库与教材补全"}, {"name": "普通 / 先付 / 递延 / 永续年金（含偿债基金、资本回收额）", "src": "课件缺失，补全系数简写与口诀（Q52 修订）"}, {"name": "有效年利率 EAR、期望值、标准差、离散系数与 CAPM", "src": "统一补全标准 LaTeX 与离线分式排版"}]}, {"ch": 3, "items": [{"name": "债券发行价格定价公式（年付 / 半年付 / 到期一次 / 零息）", "src": "原课件 L710–715 缺公式，重点反补（Q9 / Q11）"}, {"name": "外部筹资需求额（EFN）、补偿性余额有效年利率", "src": "教材拓展补全（对应 Q90 信用条件）"}, {"name": "融资租赁等额租金、优先股价值与可转债转换比率", "src": "教材补全（原课件重复章节已去重）"}]}, {"ch": 4, "items": [{"name": "个别资本成本率基本测算通式 K = D / [P(1−F)]", "src": "原课件 L152–157 缺公式，重点反补"}, {"name": "营业杠杆系数 DOL = Q(P−V) / [Q(P−V)−F]", "src": "原课件 L487–505 缺公式，重点反补"}, {"name": "财务杠杆系数 DFL = EBIT / (EBIT−I)", "src": "原课件 L586–599 缺主公式，重点反补"}, {"name": "留存收益成本、修正 MM 有税价值、永续 FCFF 估值", "src": "对应题库 Q1 / Q35 补充"}]}, {"ch": 5, "items": [{"name": "固定资产处置/残值净现金流（亏抵税 / 赚缴税）", "src": "教材补全（Q7 / Q59 / Q90 / Q91 核心）"}, {"name": "内含报酬率 IRR 线性内插法、动态回收期 DPP、AAR", "src": "课件缺插值步骤（Q8 修订）；Project A IRR 纠偏 13.62%→14.49%"}, {"name": "装置能力指数法、肯定当量法 NPV、等额年净现值 EAA", "src": "对应题库 Q11 / Q17 / Q61 / Q89 补充"}, {"name": "重排课件 L134–148 相关成本表与 L304–331 回收期表", "src": "修复多栏断行错位"}]}, {"ch": 6, "items": [{"name": "最佳现金持有量：鲍曼存货模型与最小总成本", "src": "原课件 L401–414 缺公式与例题解答，重点反补"}, {"name": "米勒-奥尔随机模型（回归点 R、上限 U、平均余额）", "src": "原课件 L415–423 缺公式，重点反补"}, {"name": "存货经济订货批量 EOQ、订货次数与周期、保险储备", "src": "原课件 L840–853 缺本体，重点反补"}, {"name": "修复“恒远公司成本分析模型表”（重复列名方案 C / 错位）", "src": "原课件 L383–399 表头与 46/48 纠偏"}, {"name": "应收账款平均余额、年票据贴现率与贴现净额", "src": "对齐 Q23 / Q102 修订口径"}]}, {"ch": 7, "items": [{"name": "剩余股利可发总额、股利支付率", "src": "对应题库 Q4 / Q15 / Q58 补全"}, {"name": "除息参考价、送股除权价、股票分割价、回购后 EPS", "src": "教材补全（联动模拟器与 Q5 / Q70 修订）"}]}]};
@@ -1350,6 +1529,12 @@ html.view-list .cf-sig-gallery { display: none; }
   const VIEW_KEY = "cfnote_index_view";
   const CH_KEY = "cfnote_index_chapter";
   const EXAM_KEY = "cfnote_exam_date";
+  const META_KEY = "cfnote_mistake_meta_v1";
+  const ALLOWED_BACKUP_KEYS = new Set([
+    VIEW_KEY, CH_KEY, EXAM_KEY, META_KEY,
+    "cfnote_qb_ch1", "cfnote_qb_ch2", "cfnote_qb_ch3", "cfnote_qb_ch4",
+    "cfnote_qb_ch5", "cfnote_qb_ch6", "cfnote_qb_ch7"
+  ]);
   const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const TYPE_COLORS = {
@@ -1372,17 +1557,59 @@ html.view-list .cf-sig-gallery { display: none; }
     try { localStorage.removeItem(k); } catch (e) {}
   }
 
+  function readMistakeMeta() {
+    try {
+      const raw = lsGet(META_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === "object" && obj.items && typeof obj.items === "object") return obj;
+      }
+    } catch (e) {}
+    return { version: 1, items: {} };
+  }
+
   function readChapterProgress(ch) {
     const raw = lsGet(ch.key);
-    if (!raw) return { done: 0, flagged: 0, hasData: false };
+    if (!raw) return { done: 0, flagged: 0, objDone: 0, objOk: 0, accuracy: null, wrong: 0, hasData: false };
     try {
       const s = JSON.parse(raw);
-      const done = s && s.answers ? Object.keys(s.answers).length : 0;
-      const flagged = s && s.flagged ? Object.keys(s.flagged).filter(k => s.flagged[k]).length : 0;
-      return { done, flagged, hasData: done > 0 || flagged > 0 };
+      const ans = s && s.answers && typeof s.answers === "object" ? s.answers : {};
+      const flg = s && s.flagged && typeof s.flagged === "object" ? s.flagged : {};
+      const ansKeys = Object.keys(ans);
+      const done = ansKeys.length;
+      const flagged = Object.keys(flg).filter(k => flg[k]).length;
+      let objDone = 0, objOk = 0;
+      const mistakeIds = new Set();
+      ansKeys.forEach(k => {
+        const rec = ans[k];
+        if (rec && typeof rec.correct === "boolean") {
+          objDone++;
+          if (rec.correct) objOk++;
+          else mistakeIds.add(String(k));
+        }
+      });
+      Object.keys(flg).forEach(k => { if (flg[k]) mistakeIds.add(String(k)); });
+      const meta = readMistakeMeta();
+      let wrong = 0;
+      mistakeIds.forEach(qid => {
+        const m = meta.items[ch.ch + ":" + qid];
+        if (!(m && m.mastered)) wrong++;
+      });
+      const accuracy = objDone > 0 ? Math.round((objOk / objDone) * 100) : null;
+      return { done, flagged, objDone, objOk, accuracy, wrong, hasData: done > 0 || flagged > 0 };
     } catch (e) {
-      return { done: 0, flagged: 0, hasData: false };
+      return { done: 0, flagged: 0, objDone: 0, objOk: 0, accuracy: null, wrong: 0, hasData: false };
     }
+  }
+
+  function formatChapterProgHtml(ch, p, prefix) {
+    if (!p.hasData) return prefix ? `${prefix}未开始` : "未开始";
+    const parts = [`${prefix || ""}已刷 <span class="prog-num">${p.done}/${ch.total}</span>`];
+    if (p.accuracy !== null) parts.push(`正确率 <span class="prog-num">${p.accuracy}%</span>`);
+    if (p.wrong > 0) {
+      parts.push(`<a class="mistake-inline-link" href="./mistakes.html?ch=${ch.ch}">错题 <span class="prog-num" style="color:inherit">${p.wrong}</span></a>`);
+    }
+    return parts.join(" · ");
   }
 
   function escHtml(s) {
@@ -1431,19 +1658,26 @@ html.view-list .cf-sig-gallery { display: none; }
     return `考试已过 ${Math.abs(diff)} 天`;
   }
 
-  // Refresh total progress bars & exam date across both views
+  // Refresh total progress bars, mistake nav badge & exam date across both views
   function refreshTotals() {
-    let totDone = 0, totFlag = 0;
+    let totDone = 0, totFlag = 0, totWrong = 0;
     CHAPTERS.forEach(ch => {
       const p = readChapterProgress(ch);
       totDone += p.done;
       totFlag += p.flagged;
+      totWrong += p.wrong;
     });
     const pct = (totDone / 680) * 100;
     document.getElementById("totalProgFill").style.width = `${Math.min(100, pct).toFixed(2)}%`;
     document.getElementById("totalProgText").textContent = `已做 ${totDone} / 680 题 · 待二刷 ${totFlag}`;
     document.getElementById("listProgText").innerHTML =
       `全书 <strong>680 题</strong> · 已做 <strong>${totDone}</strong> · 待二刷 <strong>${totFlag}</strong> · 含 <strong>14 道【修订】题（15 处标记）</strong>`;
+    const navM = document.getElementById("navMistakes");
+    if (navM) {
+      navM.innerHTML = totWrong > 0
+        ? `错题本<span class="nav-err-cnt">· ${totWrong}</span>`
+        : "错题本";
+    }
 
     const cd = getExamCountdown();
     document.getElementById("examCountdown").textContent = cd;
@@ -1638,9 +1872,7 @@ html.view-list .cf-sig-gallery { display: none; }
       gTypeBar.innerHTML = buildTypeBarHtml(ch.types, ch.total);
       gTypeLegend.innerHTML = buildTypeLegendHtml(ch.types);
       const prog = readChapterProgress(ch);
-      gProgress.innerHTML = prog.hasData
-        ? `本机进度：已做 <strong>${prog.done} / ${ch.total}</strong> · 待二刷 <strong>${prog.flagged}</strong>`
-        : `本机进度：未开始`;
+      gProgress.innerHTML = formatChapterProgHtml(ch, prog, "本机进度：");
       gCta.href = ch.href;
     };
     tickEls.forEach((tb, i) => tb.classList.toggle("active", i === idx));
@@ -1764,7 +1996,8 @@ html.view-list .cf-sig-gallery { display: none; }
   }
 
   function overlayOpen() {
-    return drawer.classList.contains("open") || datePopover.classList.contains("open");
+    const bm = document.getElementById("backupModal");
+    return drawer.classList.contains("open") || datePopover.classList.contains("open") || (bm && bm.classList.contains("open"));
   }
 
   // Wheel gesture (skip when overlay open or in list view)
@@ -1840,6 +2073,8 @@ html.view-list .cf-sig-gallery { display: none; }
     if (e.key === "Escape") {
       if (drawer.classList.contains("open")) { closeDrawer(); return; }
       if (datePopover.classList.contains("open")) { datePopover.classList.remove("open"); return; }
+      const bmEl = document.getElementById("backupModal");
+      if (bmEl && bmEl.classList.contains("open")) { bmEl.classList.remove("open"); return; }
       if (currentView === "list" && listSearchInput.value) {
         listSearchInput.value = "";
         renderListView();
@@ -1895,7 +2130,7 @@ html.view-list .cf-sig-gallery { display: none; }
     } else {
       chapterGrid.innerHTML = matchedCh.map(ch => {
         const p = readChapterProgress(ch);
-        const progStr = p.hasData ? `已做 ${p.done} / ${ch.total} · 待二刷 ${p.flagged}` : "未开始";
+        const progStr = formatChapterProgHtml(ch, p, "");
         return `
           <article class="list-card" style="border-left-color:${ch.spine}">
             <div class="lc-head">
@@ -2130,6 +2365,143 @@ html.view-list .cf-sig-gallery { display: none; }
     refreshTotals();
     if (activeIdx >= 0) updateInfoPanel(activeIdx, true);
     if (currentView === "list") renderListView();
+  });
+
+  // Progress Export / Import Modal
+  const bmModal = document.getElementById("backupModal");
+  const bmFileInput = document.getElementById("bmFileInput");
+  const bmErr = document.getElementById("bmErr");
+  const bmPreview = document.getElementById("bmPreview");
+  const bmSummary = document.getElementById("bmSummary");
+  const idxToast = document.getElementById("idxToast");
+  let bmPending = null;
+  let toastT = null;
+
+  function showIdxToast(msg) {
+    idxToast.textContent = msg;
+    idxToast.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => idxToast.classList.remove("show"), 2200);
+  }
+
+  document.querySelectorAll("[data-open-backup]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      closeDrawer();
+      datePopover.classList.remove("open");
+      bmErr.textContent = "";
+      bmPreview.classList.remove("show");
+      bmFileInput.value = "";
+      bmPending = null;
+      bmModal.classList.add("open");
+    });
+  });
+  document.getElementById("bmClose").addEventListener("click", () => bmModal.classList.remove("open"));
+  bmModal.addEventListener("click", (e) => { if (e.target === bmModal) bmModal.classList.remove("open"); });
+
+  document.getElementById("bmExportBtn").addEventListener("click", () => {
+    const data = {};
+    ALLOWED_BACKUP_KEYS.forEach(k => {
+      const v = lsGet(k);
+      if (v !== null) data[k] = v;
+    });
+    const payload = {
+      schemaVersion: 1,
+      app: "cf-note",
+      exportedAt: new Date().toISOString(),
+      data
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `cf-note-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showIdxToast("已下载进度备份 JSON");
+  });
+
+  bmFileInput.addEventListener("change", () => {
+    bmErr.textContent = "";
+    bmPreview.classList.remove("show");
+    bmPending = null;
+    const file = bmFileInput.files && bmFileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result || ""));
+        if (!obj || typeof obj !== "object" || !obj.data || typeof obj.data !== "object") {
+          throw new Error("备份文件缺少有效的 data 对象。");
+        }
+        if (obj.app && obj.app !== "cf-note") {
+          throw new Error("非本复习站导出的备份文件。");
+        }
+        const clean = {};
+        let chCnt = 0, ansCnt = 0, flagCnt = 0;
+        Object.keys(obj.data).forEach(k => {
+          if (!ALLOWED_BACKUP_KEYS.has(k)) return;
+          clean[k] = typeof obj.data[k] === "string" ? obj.data[k] : JSON.stringify(obj.data[k]);
+          if (k.startsWith("cfnote_qb_ch")) {
+            chCnt++;
+            try {
+              const s = JSON.parse(clean[k]);
+              ansCnt += s && s.answers ? Object.keys(s.answers).length : 0;
+              flagCnt += s && s.flagged ? Object.keys(s.flagged).filter(x => s.flagged[x]).length : 0;
+            } catch (e) {}
+          }
+        });
+        if (!Object.keys(clean).length) throw new Error("未检测到可导入的 cfnote_* 进度键。");
+        bmPending = clean;
+        bmSummary.innerHTML = `检测到 <strong>${chCnt}</strong> 章记录 · 共 <strong>${ansCnt}</strong> 条作答 · <strong>${flagCnt}</strong> 条待二刷标记`;
+        bmPreview.classList.add("show");
+      } catch (err) {
+        bmErr.textContent = "导入校验失败：" + (err && err.message ? err.message : "JSON 格式错误");
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  document.getElementById("bmConfirmBtn").addEventListener("click", () => {
+    if (!bmPending) return;
+    const mode = document.querySelector('input[name="bmMode"]:checked').value;
+    if (mode === "overwrite") {
+      ALLOWED_BACKUP_KEYS.forEach(k => lsDel(k));
+      Object.entries(bmPending).forEach(([k, v]) => lsSet(k, v));
+    } else {
+      Object.entries(bmPending).forEach(([k, v]) => {
+        if (k.startsWith("cfnote_qb_ch")) {
+          const curRaw = lsGet(k);
+          let cur = { answers: {}, flagged: {} };
+          if (curRaw) { try { cur = JSON.parse(curRaw) || cur; } catch (e) {} }
+          try {
+            const inc = JSON.parse(v);
+            lsSet(k, JSON.stringify({
+              answers: Object.assign({}, cur.answers || {}, inc.answers || {}),
+              flagged: Object.assign({}, cur.flagged || {}, inc.flagged || {})
+            }));
+          } catch (e) {}
+        } else if (k === META_KEY) {
+          const cur = readMistakeMeta();
+          try {
+            const inc = JSON.parse(v);
+            const items = Object.assign({}, cur.items);
+            Object.entries(inc.items || {}).forEach(([mk, mv]) => {
+              if (!items[mk] || Number(mv.lastTs || 0) >= Number(items[mk].lastTs || 0)) items[mk] = mv;
+            });
+            lsSet(META_KEY, JSON.stringify({ version: 1, items }));
+          } catch (e) {}
+        } else {
+          lsSet(k, v);
+        }
+      });
+    }
+    bmModal.classList.remove("open");
+    refreshTotals();
+    if (activeIdx >= 0) updateInfoPanel(activeIdx, true);
+    if (currentView === "list") renderListView();
+    showIdxToast(mode === "overwrite" ? "已覆盖导入本地进度" : "已合并导入本地进度");
   });
 
   // ==========================================================================
