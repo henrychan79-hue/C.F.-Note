@@ -1378,22 +1378,10 @@ html.view-list .cf-sig-gallery { display: none; }
     <button type="button" class="nav-btn" id="navRev">修订口径</button>
     <button type="button" class="nav-btn" id="navSup">补全公式</button>
     <button type="button" class="nav-btn" id="navSearch">检索</button>
-    <button type="button" class="nav-btn" id="navDate">考试日期</button>
+    <a class="nav-btn nav-link" id="navExam" href="./exam.html">模拟考</a>
     <a class="nav-btn nav-link" id="navMistakes" href="./mistakes.html">错题本</a>
   </nav>
 </header>
-
-<!-- Minimal Exam Date Popover -->
-<div class="date-popover" id="datePopover" role="dialog" aria-label="设置考试日期">
-  <div class="date-pop-title">设置考试日期（仅保存在本机浏览器）</div>
-  <div class="date-pop-row">
-    <input type="date" id="examDateInput" aria-label="考试日期">
-  </div>
-  <div class="date-pop-actions">
-    <span id="datePopStatus">未设置（默认隐藏倒计时）</span>
-    <button type="button" class="text-link-btn" id="dateClearBtn">清除</button>
-  </div>
-</div>
 
 <!-- VIEW 1: VALLE WARM-STONE GALLERY + 3D INFINITE DRUM -->
 <main id="galleryView" aria-label="章节画廊视图">
@@ -1494,7 +1482,7 @@ html.view-list .cf-sig-gallery { display: none; }
     </div>
     <div class="bm-sec">
       <strong style="font-size:13.2px;color:var(--ink);">导出为 JSON 备份</strong>
-      <p>打包全部 <code>cfnote_*</code> 本地进度（7 章作答、待二刷、错题连对状态及考试日期）。</p>
+      <p>打包全部 <code>cfnote_*</code> 本地进度（7 章作答、待二刷、错题连对状态、模拟考历史、变式练习统计及旧考试日期）。</p>
       <button type="button" class="bm-btn" id="bmExportBtn">下载进度 JSON</button>
     </div>
     <div class="bm-sec">
@@ -1529,9 +1517,11 @@ html.view-list .cf-sig-gallery { display: none; }
   const VIEW_KEY = "cfnote_index_view";
   const CH_KEY = "cfnote_index_chapter";
   const EXAM_KEY = "cfnote_exam_date";
+  const EXAM_HIST_KEY = "cfnote_exam_history_v1";
+  const DRILL_STATS_KEY = "cfnote_drill_stats_v1";
   const META_KEY = "cfnote_mistake_meta_v1";
   const ALLOWED_BACKUP_KEYS = new Set([
-    VIEW_KEY, CH_KEY, EXAM_KEY, META_KEY,
+    VIEW_KEY, CH_KEY, EXAM_KEY, META_KEY, EXAM_HIST_KEY, DRILL_STATS_KEY,
     "cfnote_qb_ch1", "cfnote_qb_ch2", "cfnote_qb_ch3", "cfnote_qb_ch4",
     "cfnote_qb_ch5", "cfnote_qb_ch6", "cfnote_qb_ch7"
   ]);
@@ -1644,21 +1634,22 @@ html.view-list .cf-sig-gallery { display: none; }
     }).join("");
   }
 
-  // Exam countdown
-  function getExamCountdown() {
-    const dStr = lsGet(EXAM_KEY);
-    if (!dStr) return "";
-    const target = new Date(dStr + "T00:00:00");
-    if (Number.isNaN(target.getTime())) return "";
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diff = Math.round((target - today) / 86400000);
-    if (diff > 0) return `距考试 ${diff} 天`;
-    if (diff === 0) return "今天考试";
-    return `考试已过 ${Math.abs(diff)} 天`;
+  // Last mock exam score helper (muted inline hint; blank if no history)
+  function getLastExamLabel() {
+    try {
+      const raw = lsGet(EXAM_HIST_KEY);
+      if (!raw) return "";
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || !arr.length) return "";
+      const last = arr[0];
+      const sc = last && typeof last.score === "number" ? last.score : null;
+      return sc === null ? "" : `上次 ${sc} 分`;
+    } catch (e) {
+      return "";
+    }
   }
 
-  // Refresh total progress bars, mistake nav badge & exam date across both views
+  // Refresh total progress bars, mistake nav badge & last mock exam score
   function refreshTotals() {
     let totDone = 0, totFlag = 0, totWrong = 0;
     CHAPTERS.forEach(ch => {
@@ -1679,10 +1670,11 @@ html.view-list .cf-sig-gallery { display: none; }
         : "错题本";
     }
 
-    const cd = getExamCountdown();
-    document.getElementById("examCountdown").textContent = cd;
-    document.getElementById("listExamText").textContent = cd;
-    document.getElementById("datePopStatus").textContent = cd || "未设置（默认隐藏倒计时）";
+    const lastExam = getLastExamLabel();
+    const ec = document.getElementById("examCountdown");
+    const le = document.getElementById("listExamText");
+    if (ec) ec.textContent = lastExam;
+    if (le) le.textContent = lastExam;
   }
 
   // ==========================================================================
@@ -1702,7 +1694,6 @@ html.view-list .cf-sig-gallery { display: none; }
   const navRev = document.getElementById("navRev");
   const navSup = document.getElementById("navSup");
   const navSearch = document.getElementById("navSearch");
-  const navDate = document.getElementById("navDate");
 
   function setView(view, persist = true) {
     currentView = view;
@@ -1997,7 +1988,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
   function overlayOpen() {
     const bm = document.getElementById("backupModal");
-    return drawer.classList.contains("open") || datePopover.classList.contains("open") || (bm && bm.classList.contains("open"));
+    return drawer.classList.contains("open") || (bm && bm.classList.contains("open"));
   }
 
   // Wheel gesture (skip when overlay open or in list view)
@@ -2072,7 +2063,6 @@ html.view-list .cf-sig-gallery { display: none; }
     const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
     if (e.key === "Escape") {
       if (drawer.classList.contains("open")) { closeDrawer(); return; }
-      if (datePopover.classList.contains("open")) { datePopover.classList.remove("open"); return; }
       const bmEl = document.getElementById("backupModal");
       if (bmEl && bmEl.classList.contains("open")) { bmEl.classList.remove("open"); return; }
       if (currentView === "list" && listSearchInput.value) {
@@ -2226,7 +2216,6 @@ html.view-list .cf-sig-gallery { display: none; }
 
   function openDrawer(tab, focusSearch) {
     drawerTab = tab || drawerTab;
-    datePopover.classList.remove("open");
     document.querySelectorAll(".drawer-tabs .ref-tab").forEach(b => b.classList.toggle("active", b.dataset.dtab === drawerTab));
     drawer.classList.add("open");
     drawerScrim.classList.add("open");
@@ -2299,24 +2288,8 @@ html.view-list .cf-sig-gallery { display: none; }
   });
 
   // ==========================================================================
-  // TOP NAV & EXAM DATE POPOVER
+  // TOP NAV
   // ==========================================================================
-  const datePopover = document.getElementById("datePopover");
-  const examDateInput = document.getElementById("examDateInput");
-  const dateClearBtn = document.getElementById("dateClearBtn");
-
-  examDateInput.value = lsGet(EXAM_KEY) || "";
-  examDateInput.addEventListener("change", () => {
-    if (examDateInput.value) lsSet(EXAM_KEY, examDateInput.value);
-    else lsDel(EXAM_KEY);
-    refreshTotals();
-  });
-  dateClearBtn.addEventListener("click", () => {
-    examDateInput.value = "";
-    lsDel(EXAM_KEY);
-    refreshTotals();
-  });
-
   navGallery.addEventListener("click", () => setView("gallery"));
   navList.addEventListener("click", () => setView("list"));
   navRev.addEventListener("click", () => {
@@ -2341,16 +2314,6 @@ html.view-list .cf-sig-gallery { display: none; }
       setTimeout(() => listSearchInput.focus(), 120);
     } else {
       openDrawer(drawerTab, true);
-    }
-  });
-  navDate.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeDrawer();
-    datePopover.classList.toggle("open");
-  });
-  document.addEventListener("click", (e) => {
-    if (datePopover.classList.contains("open") && !datePopover.contains(e.target) && e.target !== navDate) {
-      datePopover.classList.remove("open");
     }
   });
 
@@ -2387,7 +2350,6 @@ html.view-list .cf-sig-gallery { display: none; }
   document.querySelectorAll("[data-open-backup]").forEach(btn => {
     btn.addEventListener("click", () => {
       closeDrawer();
-      datePopover.classList.remove("open");
       bmErr.textContent = "";
       bmPreview.classList.remove("show");
       bmFileInput.value = "";

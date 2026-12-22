@@ -666,7 +666,7 @@ footer.cf-sig-footer {
     </div>
     <div class="backup-section">
       <strong style="font-size:13.5px;color:var(--ink);">导出为 JSON 备份</strong>
-      <p>打包全部 <code>cfnote_*</code> 本地进度（含 7 章作答、待二刷、错题连对状态及考试日期）。</p>
+      <p>打包全部 <code>cfnote_*</code> 本地进度（含 7 章作答、待二刷、错题连对状态、模拟考历史、变式练习统计及考试日期）。</p>
       <button type="button" class="btn-primary" id="btnExportJson">下载进度 JSON</button>
     </div>
     <div class="backup-section">
@@ -701,7 +701,7 @@ footer.cf-sig-footer {
   const META_KEY = "cfnote_mistake_meta_v1";
   const ALLOWED_KEYS = new Set([
     "cfnote_index_view", "cfnote_index_chapter", "cfnote_exam_date",
-    "cfnote_mistake_meta_v1",
+    "cfnote_mistake_meta_v1", "cfnote_exam_history_v1", "cfnote_drill_stats_v1",
     "cfnote_qb_ch1", "cfnote_qb_ch2", "cfnote_qb_ch3", "cfnote_qb_ch4",
     "cfnote_qb_ch5", "cfnote_qb_ch6", "cfnote_qb_ch7",
   ]);
